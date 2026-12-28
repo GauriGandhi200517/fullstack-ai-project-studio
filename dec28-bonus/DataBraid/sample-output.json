@@ -1,0 +1,66 @@
+{
+  "headers": [
+    "L.order",
+    "L.customer",
+    "L.item",
+    "R.id",
+    "R.city",
+    "R.tier"
+  ],
+  "rows": [
+    [
+      "A01",
+      "C01",
+      "Notebook",
+      "C01",
+      "Delhi",
+      "Standard"
+    ],
+    [
+      "A02",
+      "C02",
+      "Pen",
+      "C02",
+      "Pune",
+      "Premium"
+    ],
+    [
+      "A02",
+      "C02",
+      "Pen",
+      "C02",
+      "Mumbai",
+      "Trial"
+    ],
+    [
+      "A03",
+      "C03",
+      "Folder",
+      "",
+      "",
+      ""
+    ],
+    [
+      "A04",
+      "",
+      "Clip",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "leftRows": 4,
+  "rightRows": 4,
+  "outputRows": 5,
+  "unmatchedLeft": [
+    3,
+    4
+  ],
+  "unmatchedRight": [
+    4
+  ],
+  "duplicateRightKeys": [
+    "C02"
+  ],
+  "extraRowsFromDuplicates": 1
+}

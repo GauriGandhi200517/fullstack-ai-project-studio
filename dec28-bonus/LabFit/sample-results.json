@@ -1,0 +1,72 @@
+{
+  "slope": 2.01178571,
+  "intercept": 0.09607143,
+  "r2": 0.99929811,
+  "rmse": 0.10663451,
+  "flagged": 0,
+  "tolerance": 0.24,
+  "predict_x": 3.5,
+  "predicted": 7.13732143,
+  "extrapolation": false,
+  "fit_line": [
+    [
+      0,
+      0.09607143
+    ],
+    [
+      6,
+      12.16678571
+    ]
+  ],
+  "samples": [
+    {
+      "x": 0,
+      "reference": 0.1,
+      "fitted": 0.09607143,
+      "residual": 0.00392857,
+      "flagged": false
+    },
+    {
+      "x": 1,
+      "reference": 2.15,
+      "fitted": 2.10785714,
+      "residual": 0.04214286,
+      "flagged": false
+    },
+    {
+      "x": 2,
+      "reference": 4.12,
+      "fitted": 4.11964286,
+      "residual": 0.00035714,
+      "flagged": false
+    },
+    {
+      "x": 3,
+      "reference": 6.05,
+      "fitted": 6.13142857,
+      "residual": -0.08142857,
+      "flagged": false
+    },
+    {
+      "x": 4,
+      "reference": 8.25,
+      "fitted": 8.14321429,
+      "residual": 0.10678571,
+      "flagged": false
+    },
+    {
+      "x": 5,
+      "reference": 9.95,
+      "fitted": 10.155,
+      "residual": -0.205,
+      "flagged": false
+    },
+    {
+      "x": 6,
+      "reference": 12.3,
+      "fitted": 12.16678571,
+      "residual": 0.13321429,
+      "flagged": false
+    }
+  ]
+}

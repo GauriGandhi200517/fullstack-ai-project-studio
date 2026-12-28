@@ -1,0 +1,9 @@
+{
+  "paperWidth": 210,
+  "paperHeight": 297,
+  "cardWidth": 85,
+  "cardHeight": 55,
+  "margin": 10,
+  "gap": 3,
+  "quantity": 125
+}

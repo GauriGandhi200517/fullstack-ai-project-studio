@@ -1,0 +1,6 @@
+{
+  "states": "Idle\nReview\nApproved\nRejected\nArchived\nOrphan",
+  "start": "Idle",
+  "transitions": "Idle | submit | Review\nReview | approve | Approved\nReview | reject | Rejected\nApproved | archive | Archived\nRejected | submit | Review",
+  "events": "submit\napprove\narchive"
+}

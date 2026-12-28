@@ -1,0 +1,68 @@
+{
+  "slug": "HabitOrbit",
+  "badge": "HO",
+  "eyebrow": "SMALL WINS JOURNAL",
+  "tag": "Progress without pressure",
+  "subtitle": "See your routines grow through consistent, gentle check-ins.",
+  "accent": "#7951a5",
+  "soft": "#eae0fb",
+  "bg": "#f8f4ff",
+  "ink": "#312147",
+  "contrast": "#fff",
+  "fields": [
+    [
+      "habit",
+      "Habit",
+      "Read"
+    ],
+    [
+      "day",
+      "Check-in date",
+      "2026-12-28"
+    ],
+    [
+      "status",
+      "Status (done / skipped)",
+      "done"
+    ]
+  ],
+  "date": true,
+  "sample": [
+    [
+      "Read",
+      "2026-12-28",
+      "done"
+    ],
+    [
+      "Read",
+      "2026-12-27",
+      "done"
+    ],
+    [
+      "Read",
+      "2026-12-26",
+      "done"
+    ],
+    [
+      "Read",
+      "2026-12-25",
+      "skipped"
+    ],
+    [
+      "Sketch",
+      "2026-12-28",
+      "done"
+    ],
+    [
+      "Sketch",
+      "2026-12-27",
+      "skipped"
+    ],
+    [
+      "Sketch",
+      "2026-12-26",
+      "done"
+    ]
+  ],
+  "desc": "Computes current and best daily streaks and completion ratios across check-ins. Missing dates interrupt streaks. It is a gentle planning tool, not a clinical or mental-health assessment."
+}

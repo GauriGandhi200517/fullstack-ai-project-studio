@@ -1,0 +1,57 @@
+{
+  "threshold_percent": 15,
+  "baseline": [
+    {
+      "route": "/demo",
+      "ms": 80,
+      "ok": true
+    },
+    {
+      "route": "/demo",
+      "ms": 100,
+      "ok": true
+    },
+    {
+      "route": "/demo",
+      "ms": 110,
+      "ok": true
+    },
+    {
+      "route": "/search",
+      "ms": 150,
+      "ok": true
+    },
+    {
+      "route": "/search",
+      "ms": 180,
+      "ok": true
+    }
+  ],
+  "candidate": [
+    {
+      "route": "/demo",
+      "ms": 85,
+      "ok": true
+    },
+    {
+      "route": "/demo",
+      "ms": 105,
+      "ok": true
+    },
+    {
+      "route": "/demo",
+      "ms": 120,
+      "ok": true
+    },
+    {
+      "route": "/search",
+      "ms": 190,
+      "ok": true
+    },
+    {
+      "route": "/search",
+      "ms": 250,
+      "ok": false
+    }
+  ]
+}

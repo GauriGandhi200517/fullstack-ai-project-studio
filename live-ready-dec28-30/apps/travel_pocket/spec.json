@@ -1,0 +1,74 @@
+{
+  "slug": "TravelPocket",
+  "badge": "TP",
+  "eyebrow": "TRIP & BUDGET BOARD",
+  "tag": "Go light, go prepared",
+  "subtitle": "Track what to pack and what your itinerary might cost.",
+  "accent": "#2459aa",
+  "soft": "#dce9fc",
+  "bg": "#f1f6fc",
+  "ink": "#17304f",
+  "contrast": "#fff",
+  "fields": [
+    [
+      "kind",
+      "Type (item / expense)",
+      "item"
+    ],
+    [
+      "name",
+      "Packing item or expense",
+      "Charger"
+    ],
+    [
+      "amount",
+      "Estimated amount (USD)",
+      "0"
+    ],
+    [
+      "status",
+      "Status (packed / pending / planned)",
+      "pending"
+    ]
+  ],
+  "budget": true,
+  "sample": [
+    [
+      "item",
+      "Phone charger",
+      "0",
+      "packed"
+    ],
+    [
+      "item",
+      "Raincoat",
+      "0",
+      "pending"
+    ],
+    [
+      "item",
+      "Passport pouch",
+      "0",
+      "pending"
+    ],
+    [
+      "expense",
+      "Local transport",
+      "25.50",
+      "planned"
+    ],
+    [
+      "expense",
+      "Museum ticket",
+      "18",
+      "planned"
+    ],
+    [
+      "expense",
+      "Hotel estimate",
+      "150",
+      "planned"
+    ]
+  ],
+  "desc": "Calculates estimated itinerary costs and budget headroom using exact decimal currency, and tracks your packing progress. No bookings, live prices or currency conversion."
+}

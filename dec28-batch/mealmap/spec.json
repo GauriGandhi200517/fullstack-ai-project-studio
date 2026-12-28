@@ -1,0 +1,63 @@
+{
+  "slug": "MealMap",
+  "badge": "MM",
+  "eyebrow": "PANTRY & MEAL PLANNER",
+  "tag": "Use what you have",
+  "subtitle": "Plan a meal around ingredients already in your kitchen.",
+  "accent": "#196244",
+  "soft": "#e4f0d8",
+  "bg": "#f7f8ef",
+  "ink": "#1a2b20",
+  "contrast": "#fff",
+  "fields": [
+    [
+      "ingredient",
+      "Ingredient",
+      "Rice"
+    ],
+    [
+      "quantity",
+      "Quantity",
+      "2 cups"
+    ],
+    [
+      "expiry",
+      "Best-before date",
+      "2026-12-30"
+    ]
+  ],
+  "date": true,
+  "sample": [
+    [
+      "Rice",
+      "2 cups",
+      "2027-01-10"
+    ],
+    [
+      "Tomato",
+      "3 pcs",
+      "2026-12-29"
+    ],
+    [
+      "Spinach",
+      "1 bunch",
+      "2026-12-30"
+    ],
+    [
+      "Egg",
+      "4 pcs",
+      "2027-01-05"
+    ],
+    [
+      "Beans",
+      "1 can",
+      "2027-01-08"
+    ],
+    [
+      "Bread",
+      "4 slices",
+      "2026-12-27"
+    ]
+  ],
+  "desc": "Ranks meal ideas from a small built-in recipe ingredient list and flags entries with approaching or past dates. Dates do not determine food safety; use ordinary safety guidance."
+}

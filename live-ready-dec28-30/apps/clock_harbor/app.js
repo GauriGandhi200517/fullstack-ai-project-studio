@@ -1,0 +1,25 @@
+
+const $=id=>document.getElementById(id), out=$("results"), status=$("status");
+function el(tag, text, cls){const node=document.createElement(tag); if(text!==undefined)node.textContent=String(text); if(cls)node.className=cls;return node}
+function metrics(items){const box=el("div",undefined,"metrics");for(const [label,value] of items){const card=el("div",undefined,"metric");card.append(el("span",label),el("strong",value));box.append(card)}out.append(box)}
+function table(headers,rows){const wrap=el("div",undefined,"tablewrap"),t=el("table"),head=el("thead"),hr=el("tr"),body=el("tbody");for(const h of headers){const x=el("th",h);x.scope="col";hr.append(x)}head.append(hr);t.append(head,body);for(const row of rows){const tr=el("tr");for(const cell of row)tr.append(el("td",cell==null?"—":cell));body.append(tr)}wrap.append(t);out.append(wrap)}
+function note(text){out.append(el("p",text,"notice"))}
+function section(title){out.append(el("h3",title))}
+function svgNode(name, attrs, content){const n=document.createElementNS("http://www.w3.org/2000/svg",name); for(const [key,value] of Object.entries(attrs||{}))n.setAttribute(key,String(value));if(content!==undefined)n.textContent=content;return n}
+function svg(viewBox,label){const n=svgNode("svg",{viewBox,role:"img","aria-label":label,class:"chart"});out.append(n);return n}
+let seq=0;
+async function run(e){e?.preventDefault();const marker=++seq;$("run").disabled=true;status.className="status";status.textContent="Computing on the demo backend…";try{const res=await fetch("./api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});const data=await res.json();if(marker!==seq)return;if(!res.ok)throw new Error(data.error||"Request failed.");out.replaceChildren();render(data);status.textContent="Computed successfully."}catch(err){if(marker!==seq)return;out.replaceChildren();status.textContent=err.message;status.className="status error"}finally{if(marker===seq)$("run").disabled=false}}
+
+
+const initial=[{name:"Delhi",tz:"Asia/Kolkata",day:"2026-12-29",start:"09:00",end:"20:30"},{name:"London",tz:"Europe/London",day:"2026-12-29",start:"09:00",end:"17:00"},{name:"New York",tz:"America/New_York",day:"2026-12-29",start:"08:00",end:"15:00"}];
+function person(data){const box=el("fieldset"),legend=el("legend","Participant");box.append(legend);const add=(label,field,type,value,parent)=>{const l=el("label",label),input=el("input");input.type=type;input.dataset.field=field;input.value=value;input.required=true;l.append(input);parent.append(l)};let pair=el("div",undefined,"dual");add("Name","name","text",data.name,pair);add("IANA zone","tz","text",data.tz,pair);box.append(pair);add("Local day","day","date",data.day,box);pair=el("div",undefined,"dual");add("Start","start","time",data.start,pair);add("End","end","time",data.end,pair);box.append(pair);const rm=el("button","Remove","secondary");rm.type="button";rm.addEventListener("click",()=>{if($("people").children.length>2)box.remove()});box.append(rm);$("people").append(box)}
+$("add").addEventListener("click",()=>{if($("people").children.length<6)person({name:"New participant",tz:"Asia/Kolkata",day:"2026-12-29",start:"09:00",end:"18:00"})});
+function fillSample(){$("people").replaceChildren();initial.forEach(person);$("duration").value=60}
+function payload(){return {people:[...$("people").children].map(box=>Object.fromEntries([...box.querySelectorAll("input")].map(x=>[x.dataset.field,x.value]))),duration:Number($("duration").value)}}
+function fmt(v){return v==null?"—":v.replace("T"," ")}
+function render(r){metrics([["Overlap",r.overlapMinutes+" min"],["Fits",r.possible?"Yes":"No"],["Slots shown",r.slots.length]]);section("Work windows · UTC");const lo=Math.min(...r.windows.map(x=>Date.parse(x.startUTC))),hi=Math.max(...r.windows.map(x=>Date.parse(x.endUTC))),scale=(x)=>100+(Date.parse(x)-lo)/(hi-lo)*280;const graph=svg("0 0 400 "+(r.windows.length*44+38),"Participant work windows");r.windows.forEach((v,i)=>{const y=20+i*44;graph.append(svgNode("text",{x:8,y:y+17,fill:"#32295c","font-size":11},v.name.slice(0,14)));graph.append(svgNode("rect",{x:scale(v.startUTC),y,width:scale(v.endUTC)-scale(v.startUTC),height:25,rx:8,fill:"#a99bdc"}));if(r.startUTC)graph.append(svgNode("rect",{x:scale(r.startUTC),y,width:scale(r.endUTC)-scale(r.startUTC),height:25,rx:8,fill:"#4a3485"}));});
+table(["Participant","Start UTC","End UTC"],r.windows.map(v=>[v.name,fmt(v.startUTC),fmt(v.endUTC)]));section("Candidate slots · local times");for(const slot of r.slots){const card=el("article",undefined,"slot");card.append(el("strong",fmt(slot.utc)+" UTC"));for(const row of slot.local)card.append(el("div",row.name+": "+fmt(row.start)+" → "+fmt(row.end),"muted"));out.append(card)}if(!r.possible)note("No shared window fits the requested duration; adjust one or more local windows.");else note("First 12 candidates, anchored at shared start, every 15 minutes. No event is booked.");}
+
+$("form").addEventListener("submit",run);
+$("sample").addEventListener("click",()=>{fillSample();run()});
+fillSample();run();

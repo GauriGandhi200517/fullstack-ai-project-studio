@@ -1,0 +1,41 @@
+{
+  "requirements": [
+    {
+      "id": "R1",
+      "name": "Sign in",
+      "conditions": [
+        "valid",
+        "invalid",
+        "timeout"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Export",
+      "conditions": [
+        "empty",
+        "populated"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "T1",
+      "requirement": "R1",
+      "condition": "valid",
+      "status": "pass"
+    },
+    {
+      "id": "T2",
+      "requirement": "R1",
+      "condition": "invalid",
+      "status": "fail"
+    },
+    {
+      "id": "T3",
+      "requirement": "R2",
+      "condition": "populated",
+      "status": "pass"
+    }
+  ]
+}

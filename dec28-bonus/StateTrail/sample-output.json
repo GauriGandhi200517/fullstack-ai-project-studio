@@ -1,0 +1,88 @@
+{
+  "states": [
+    {
+      "name": "Idle",
+      "reachable": true,
+      "terminal": false
+    },
+    {
+      "name": "Review",
+      "reachable": true,
+      "terminal": false
+    },
+    {
+      "name": "Approved",
+      "reachable": true,
+      "terminal": false
+    },
+    {
+      "name": "Rejected",
+      "reachable": true,
+      "terminal": false
+    },
+    {
+      "name": "Archived",
+      "reachable": true,
+      "terminal": true
+    },
+    {
+      "name": "Orphan",
+      "reachable": false,
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    [
+      "Idle",
+      "submit",
+      "Review"
+    ],
+    [
+      "Review",
+      "approve",
+      "Approved"
+    ],
+    [
+      "Review",
+      "reject",
+      "Rejected"
+    ],
+    [
+      "Approved",
+      "archive",
+      "Archived"
+    ],
+    [
+      "Rejected",
+      "submit",
+      "Review"
+    ]
+  ],
+  "initial": "Idle",
+  "final": "Archived",
+  "trace": [
+    {
+      "source": "Idle",
+      "event": "submit",
+      "destination": "Review",
+      "accepted": true
+    },
+    {
+      "source": "Review",
+      "event": "approve",
+      "destination": "Approved",
+      "accepted": true
+    },
+    {
+      "source": "Approved",
+      "event": "archive",
+      "destination": "Archived",
+      "accepted": true
+    }
+  ],
+  "reachable": 5,
+  "unreachable": [
+    "Orphan"
+  ],
+  "accepted": true
+}

@@ -1,0 +1,180 @@
+{
+  "total_kwh": 12.7,
+  "baseline_cost": 100.87,
+  "scenario_cost": 86.25,
+  "difference": 14.62,
+  "moved_kwh": 3.4,
+  "start": 16,
+  "end": 21,
+  "target": 11,
+  "hours": [
+    {
+      "hour": 0,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 1,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 2,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 3,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 4,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 5,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 6,
+      "peak": false,
+      "baseline": 1.2,
+      "scenario": 1.2,
+      "rate": 5.2
+    },
+    {
+      "hour": 7,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 8,
+      "peak": false,
+      "baseline": 1.6,
+      "scenario": 1.6,
+      "rate": 5.2
+    },
+    {
+      "hour": 9,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 10,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 11,
+      "peak": false,
+      "baseline": 0.8,
+      "scenario": 4.2,
+      "rate": 5.2
+    },
+    {
+      "hour": 12,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 13,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 14,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 15,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 16,
+      "peak": true,
+      "baseline": 1.5,
+      "scenario": 0.9,
+      "rate": 9.5
+    },
+    {
+      "hour": 17,
+      "peak": true,
+      "baseline": 2.4,
+      "scenario": 1.6,
+      "rate": 9.5
+    },
+    {
+      "hour": 18,
+      "peak": true,
+      "baseline": 3,
+      "scenario": 1.5,
+      "rate": 9.5
+    },
+    {
+      "hour": 19,
+      "peak": true,
+      "baseline": 1.2,
+      "scenario": 0.7,
+      "rate": 9.5
+    },
+    {
+      "hour": 20,
+      "peak": true,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 9.5
+    },
+    {
+      "hour": 21,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    },
+    {
+      "hour": 22,
+      "peak": false,
+      "baseline": 1,
+      "scenario": 1,
+      "rate": 5.2
+    },
+    {
+      "hour": 23,
+      "peak": false,
+      "baseline": 0,
+      "scenario": 0,
+      "rate": 5.2
+    }
+  ]
+}

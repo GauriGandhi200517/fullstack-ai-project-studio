@@ -1,0 +1,97 @@
+{
+  "paperWidth": 210.0,
+  "paperHeight": 297.0,
+  "margin": 10.0,
+  "gap": 3.0,
+  "quantity": 125,
+  "options": [
+    {
+      "orientation": "Upright",
+      "width": 85.0,
+      "height": 55.0,
+      "columns": 2,
+      "rows": 4,
+      "perSheet": 8,
+      "sheets": 16,
+      "coverage": 59.96
+    },
+    {
+      "orientation": "Rotated",
+      "width": 55.0,
+      "height": 85.0,
+      "columns": 3,
+      "rows": 3,
+      "perSheet": 9,
+      "sheets": 14,
+      "coverage": 67.46
+    }
+  ],
+  "best": {
+    "orientation": "Rotated",
+    "width": 55.0,
+    "height": 85.0,
+    "columns": 3,
+    "rows": 3,
+    "perSheet": 9,
+    "sheets": 14,
+    "coverage": 67.46
+  },
+  "unusedLastSheet": 1,
+  "preview": [
+    {
+      "x": 10.0,
+      "y": 10.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 68.0,
+      "y": 10.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 126.0,
+      "y": 10.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 10.0,
+      "y": 98.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 68.0,
+      "y": 98.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 126.0,
+      "y": 98.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 10.0,
+      "y": 186.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 68.0,
+      "y": 186.0,
+      "width": 55.0,
+      "height": 85.0
+    },
+    {
+      "x": 126.0,
+      "y": 186.0,
+      "width": 55.0,
+      "height": 85.0
+    }
+  ],
+  "previewTruncated": false
+}

@@ -1,0 +1,38 @@
+{
+  "total_weight": 10,
+  "round_count": 2,
+  "winner": null,
+  "outcome": "lowest-place tie requires rule",
+  "rounds": [
+    {
+      "number": 1,
+      "counts": {
+        "Workshop": 4,
+        "Book club": 3,
+        "Garden meetup": 2,
+        "Game night": 1
+      },
+      "exhausted": 0,
+      "active_weight": 10,
+      "majority_required": 6,
+      "eliminated": "Game night",
+      "tie": []
+    },
+    {
+      "number": 2,
+      "counts": {
+        "Workshop": 4,
+        "Book club": 3,
+        "Garden meetup": 3
+      },
+      "exhausted": 0,
+      "active_weight": 10,
+      "majority_required": 6,
+      "eliminated": null,
+      "tie": [
+        "Book club",
+        "Garden meetup"
+      ]
+    }
+  ]
+}

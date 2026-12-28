@@ -1,0 +1,7 @@
+{
+  "left": "order,customer,item\nA01,C01,Notebook\nA02,C02,Pen\nA03,C03,Folder\nA04,,Clip",
+  "right": "id,city,tier\nC01,Delhi,Standard\nC02,Pune,Premium\nC02,Mumbai,Trial\nC04,Jaipur,Standard",
+  "leftKey": "customer",
+  "rightKey": "id",
+  "mode": "left"
+}

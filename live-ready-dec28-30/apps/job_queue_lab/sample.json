@@ -1,0 +1,26 @@
+{
+  "backoff": 2,
+  "jobs": [
+    {
+      "id": "Import",
+      "arrival": 0,
+      "duration": 3,
+      "failures": 1,
+      "max_retries": 2
+    },
+    {
+      "id": "Index",
+      "arrival": 1,
+      "duration": 4,
+      "failures": 0,
+      "max_retries": 0
+    },
+    {
+      "id": "Notify",
+      "arrival": 2,
+      "duration": 1,
+      "failures": 2,
+      "max_retries": 1
+    }
+  ]
+}

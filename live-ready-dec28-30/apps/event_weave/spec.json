@@ -1,0 +1,92 @@
+{
+  "slug": "EventWeave",
+  "badge": "EW",
+  "eyebrow": "EVENT WORKSPACE",
+  "tag": "Make room for everything",
+  "subtitle": "Review session clashes and place guest parties together.",
+  "accent": "#a04b6b",
+  "soft": "#fce2ec",
+  "bg": "#fff5f8",
+  "ink": "#462b38",
+  "contrast": "#fff",
+  "fields": [
+    [
+      "kind",
+      "Type (session / party)",
+      "session"
+    ],
+    [
+      "name",
+      "Session / party name",
+      "Welcome"
+    ],
+    [
+      "space",
+      "Venue (session only)",
+      "Hall A"
+    ],
+    [
+      "start",
+      "Start time HH:MM (session)",
+      "10:00"
+    ],
+    [
+      "amount",
+      "Duration minutes / party size",
+      "45"
+    ]
+  ],
+  "capacity": true,
+  "sample": [
+    [
+      "session",
+      "Welcome",
+      "Hall A",
+      "10:00",
+      "45"
+    ],
+    [
+      "session",
+      "Workshop",
+      "Hall A",
+      "10:30",
+      "30"
+    ],
+    [
+      "session",
+      "Exhibit",
+      "Hall B",
+      "10:20",
+      "55"
+    ],
+    [
+      "party",
+      "Guest party A",
+      "",
+      "",
+      "4"
+    ],
+    [
+      "party",
+      "Guest party B",
+      "",
+      "",
+      "3"
+    ],
+    [
+      "party",
+      "Guest party C",
+      "",
+      "",
+      "2"
+    ],
+    [
+      "party",
+      "Guest party D",
+      "",
+      "",
+      "5"
+    ]
+  ],
+  "desc": "Flags overlapping sessions in the same venue and assigns whole guest parties to the first available table using a deterministic seating heuristic. No invitations, notifications or bookings."
+}

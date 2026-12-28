@@ -1,0 +1,6 @@
+{
+  "width": 120,
+  "height": 80,
+  "gap": 2,
+  "pieces": "A,45,25,2,yes\nB,36,28,2,yes\nC,22,20,3,no\nD,65,18,1,yes\nE,18,14,2,yes"
+}

@@ -1,0 +1,100 @@
+{
+  "sheet_width": 120,
+  "sheet_height": 80,
+  "gap": 2,
+  "total": 10,
+  "packed": 9,
+  "unplaced_count": 1,
+  "occupancy_percent": 71.04,
+  "shelves": 3,
+  "placed": [
+    {
+      "id": "D-1",
+      "type": "D",
+      "x": 0,
+      "y": 0,
+      "w": 65,
+      "h": 18,
+      "rotated": false
+    },
+    {
+      "id": "A-1",
+      "type": "A",
+      "x": 0,
+      "y": 20,
+      "w": 45,
+      "h": 25,
+      "rotated": false
+    },
+    {
+      "id": "A-2",
+      "type": "A",
+      "x": 47,
+      "y": 20,
+      "w": 45,
+      "h": 25,
+      "rotated": false
+    },
+    {
+      "id": "B-1",
+      "type": "B",
+      "x": 0,
+      "y": 47,
+      "w": 36,
+      "h": 28,
+      "rotated": false
+    },
+    {
+      "id": "B-2",
+      "type": "B",
+      "x": 38,
+      "y": 47,
+      "w": 36,
+      "h": 28,
+      "rotated": false
+    },
+    {
+      "id": "C-1",
+      "type": "C",
+      "x": 94,
+      "y": 20,
+      "w": 22,
+      "h": 20,
+      "rotated": false
+    },
+    {
+      "id": "C-2",
+      "type": "C",
+      "x": 76,
+      "y": 47,
+      "w": 22,
+      "h": 20,
+      "rotated": false
+    },
+    {
+      "id": "E-1",
+      "type": "E",
+      "x": 67,
+      "y": 0,
+      "w": 14,
+      "h": 18,
+      "rotated": true
+    },
+    {
+      "id": "E-2",
+      "type": "E",
+      "x": 83,
+      "y": 0,
+      "w": 14,
+      "h": 18,
+      "rotated": true
+    }
+  ],
+  "unplaced": [
+    {
+      "id": "C-3",
+      "w": 22,
+      "h": 20
+    }
+  ]
+}

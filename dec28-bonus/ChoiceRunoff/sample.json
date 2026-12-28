@@ -1,0 +1,4 @@
+{
+  "choices": "Workshop\nBook club\nGarden meetup\nGame night",
+  "ballots": "4,Workshop>Book club>Game night\n3,Book club>Workshop\n2,Garden meetup>Workshop\n1,Game night>Garden meetup>Workshop"
+}

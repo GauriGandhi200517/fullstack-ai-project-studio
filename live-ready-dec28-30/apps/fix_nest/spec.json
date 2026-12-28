@@ -1,0 +1,71 @@
+{
+  "slug": "FixNest",
+  "badge": "FN",
+  "eyebrow": "HOME CARE WORKSPACE",
+  "tag": "A calmer home calendar",
+  "subtitle": "Keep track of household upkeep and prioritize what's next.",
+  "accent": "#a14a34",
+  "soft": "#f5e0d3",
+  "bg": "#fcf7f2",
+  "ink": "#442b25",
+  "contrast": "#fff",
+  "fields": [
+    [
+      "name",
+      "Maintenance task",
+      "Clean cupboard"
+    ],
+    [
+      "room",
+      "Area",
+      "Kitchen"
+    ],
+    [
+      "due",
+      "Due date",
+      "2026-12-30"
+    ],
+    [
+      "interval",
+      "Repeat every (days)",
+      "30"
+    ],
+    [
+      "status",
+      "Status (open / done)",
+      "open"
+    ]
+  ],
+  "date": true,
+  "sample": [
+    [
+      "Replace smoke alarm battery (per manual)",
+      "Hall",
+      "2026-12-27",
+      "365",
+      "open"
+    ],
+    [
+      "Organize pantry",
+      "Kitchen",
+      "2026-12-29",
+      "30",
+      "open"
+    ],
+    [
+      "Check window seals",
+      "Living room",
+      "2027-01-01",
+      "90",
+      "open"
+    ],
+    [
+      "Clean shelf",
+      "Bedroom",
+      "2026-12-26",
+      "30",
+      "done"
+    ]
+  ],
+  "desc": "Sorts maintenance tasks by due date, flags overdue and upcoming work, and calculates a repeat date for completed tasks. No diagnostic or repair instructions."
+}

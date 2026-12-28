@@ -34,3 +34,11 @@ Open a project folder and follow its README. Python applications require Python 
 ## 👩‍💻 Creator
 
 **Gauri Gandhi** — AI-assisted personal portfolio prototypes, designed to explore practical full-stack engineering.
+
+## December 28 — 30 additional independent prototypes
+
+- [Twenty full-stack applications](dec28-batch/README.md) — 136 local automated checks passed.
+- [Ten specialty applications](dec28-bonus/README.md) — 151 local automated checks passed.
+- [Optional shared deployment adapter](live-ready-dec28-30/README.md) — the same 30 projects (not additional portfolio entries), with 30 loopback HTTP workflows and eight adapter/security tests passed. Public hosting and graphical-browser verification remain pending. No live URLs are claimed.
+
+All 30 use synthetic inputs; no client work, third-party credentials, paid APIs or production readiness is claimed. The ten original projects above retain their original verification notes.

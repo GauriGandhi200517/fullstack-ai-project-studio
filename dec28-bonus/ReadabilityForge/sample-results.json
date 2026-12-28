@@ -1,0 +1,88 @@
+{
+  "words": 49,
+  "sentences": 5,
+  "paragraphs": 3,
+  "avg_words": 9.8,
+  "estimated_syllables": 107,
+  "reading_ease": 12.1,
+  "grade_estimate": 14,
+  "long_sentences": 1,
+  "limit": 22,
+  "details": [
+    {
+      "sentence": "A clear report tells readers what happened.",
+      "words": 7,
+      "flagged": false
+    },
+    {
+      "sentence": "Start with the result, then describe the evidence behind it.",
+      "words": 10,
+      "flagged": false
+    },
+    {
+      "sentence": "The project coordination committee is undertaking an extensive review of administrative procedures in order to identify potential opportunities for effective organizational communication and operational improvement.",
+      "words": 25,
+      "flagged": true
+    },
+    {
+      "sentence": "Use examples.",
+      "words": 2,
+      "flagged": false
+    },
+    {
+      "sentence": "Keep the audience in mind.",
+      "words": 5,
+      "flagged": false
+    }
+  ],
+  "terms": [
+    {
+      "term": "clear",
+      "count": 1
+    },
+    {
+      "term": "report",
+      "count": 1
+    },
+    {
+      "term": "tells",
+      "count": 1
+    },
+    {
+      "term": "readers",
+      "count": 1
+    },
+    {
+      "term": "happened",
+      "count": 1
+    },
+    {
+      "term": "start",
+      "count": 1
+    },
+    {
+      "term": "result",
+      "count": 1
+    },
+    {
+      "term": "describe",
+      "count": 1
+    },
+    {
+      "term": "evidence",
+      "count": 1
+    },
+    {
+      "term": "behind",
+      "count": 1
+    },
+    {
+      "term": "project",
+      "count": 1
+    },
+    {
+      "term": "coordination",
+      "count": 1
+    }
+  ]
+}

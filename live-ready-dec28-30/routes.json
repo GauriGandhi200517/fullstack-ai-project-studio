@@ -1,0 +1,271 @@
+{
+  "cash-flow-canvas": {
+    "module": "cash_flow_canvas",
+    "kind": "business",
+    "limit": 32768,
+    "title": "CashFlowCanvas",
+    "category": "business"
+  },
+  "freight-lens": {
+    "module": "freight_lens",
+    "kind": "business",
+    "limit": 32768,
+    "title": "FreightLens",
+    "category": "business"
+  },
+  "lease-ledger": {
+    "module": "lease_ledger",
+    "kind": "business",
+    "limit": 32768,
+    "title": "LeaseLedger",
+    "category": "business"
+  },
+  "return-reason": {
+    "module": "return_reason",
+    "kind": "business",
+    "limit": 32768,
+    "title": "ReturnReason",
+    "category": "business"
+  },
+  "service-scope": {
+    "module": "service_scope",
+    "kind": "business",
+    "limit": 32768,
+    "title": "ServiceScope",
+    "category": "business"
+  },
+  "api-latency-lab": {
+    "module": "api_latency_lab",
+    "kind": "developer-json",
+    "limit": 120000,
+    "title": "ApiLatencyLab",
+    "category": "developer"
+  },
+  "config-harbor": {
+    "module": "config_harbor",
+    "kind": "developer-json",
+    "limit": 120000,
+    "title": "ConfigHarbor",
+    "category": "developer"
+  },
+  "diff-digest": {
+    "module": "diff_digest",
+    "kind": "developer-text",
+    "limit": 120000,
+    "title": "DiffDigest",
+    "category": "developer"
+  },
+  "job-queue-lab": {
+    "module": "job_queue_lab",
+    "kind": "developer-json",
+    "limit": 120000,
+    "title": "JobQueueLab",
+    "category": "developer"
+  },
+  "test-matrix": {
+    "module": "test_matrix",
+    "kind": "developer-json",
+    "limit": 120000,
+    "title": "TestMatrix",
+    "category": "developer"
+  },
+  "event-weave": {
+    "module": "event_weave",
+    "kind": "everyday",
+    "limit": 32768,
+    "title": "EventWeave",
+    "category": "everyday"
+  },
+  "fix-nest": {
+    "module": "fix_nest",
+    "kind": "everyday",
+    "limit": 32768,
+    "title": "FixNest",
+    "category": "everyday"
+  },
+  "habit-orbit": {
+    "module": "habit_orbit",
+    "kind": "everyday",
+    "limit": 32768,
+    "title": "HabitOrbit",
+    "category": "everyday"
+  },
+  "meal-map": {
+    "module": "meal_map",
+    "kind": "everyday",
+    "limit": 32768,
+    "title": "MealMap",
+    "category": "everyday"
+  },
+  "travel-pocket": {
+    "module": "travel_pocket",
+    "kind": "everyday",
+    "limit": 32768,
+    "title": "TravelPocket",
+    "category": "everyday"
+  },
+  "feedback-folio": {
+    "module": "feedback_folio",
+    "kind": "knowledge",
+    "limit": 65536,
+    "title": "FeedbackFolio",
+    "category": "knowledge"
+  },
+  "meeting-mint": {
+    "module": "meeting_mint",
+    "kind": "knowledge",
+    "limit": 65536,
+    "title": "MeetingMint",
+    "category": "knowledge"
+  },
+  "research-radar": {
+    "module": "research_radar",
+    "kind": "knowledge",
+    "limit": 65536,
+    "title": "ResearchRadar",
+    "category": "knowledge"
+  },
+  "skill-bridge": {
+    "module": "skill_bridge",
+    "kind": "knowledge",
+    "limit": 65536,
+    "title": "SkillBridge",
+    "category": "knowledge"
+  },
+  "source-trail": {
+    "module": "source_trail",
+    "kind": "knowledge",
+    "limit": 65536,
+    "title": "SourceTrail",
+    "category": "knowledge"
+  },
+  "choice-runoff": {
+    "module": "choice_runoff",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "ChoiceRunoff",
+    "category": "Specialty analysis",
+    "keys": [
+      "ballots",
+      "choices"
+    ]
+  },
+  "energy-window": {
+    "module": "energy_window",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "EnergyWindow",
+    "category": "Specialty analysis",
+    "keys": [
+      "loads",
+      "off_rate",
+      "peak_end",
+      "peak_rate",
+      "peak_start",
+      "shift_to"
+    ]
+  },
+  "lab-fit": {
+    "module": "lab_fit",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "LabFit",
+    "category": "Specialty analysis",
+    "keys": [
+      "points",
+      "predict",
+      "tolerance"
+    ]
+  },
+  "readability-forge": {
+    "module": "readability_forge",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "ReadabilityForge",
+    "category": "Specialty analysis",
+    "keys": [
+      "limit",
+      "text"
+    ]
+  },
+  "space-pack": {
+    "module": "space_pack",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "SpacePack",
+    "category": "Specialty analysis",
+    "keys": [
+      "gap",
+      "height",
+      "pieces",
+      "width"
+    ]
+  },
+  "clock-harbor": {
+    "module": "clock_harbor",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "ClockHarbor",
+    "category": "Data and utility",
+    "keys": [
+      "duration",
+      "people"
+    ]
+  },
+  "data-braid": {
+    "module": "data_braid",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "DataBraid",
+    "category": "Data and utility",
+    "keys": [
+      "left",
+      "leftKey",
+      "mode",
+      "right",
+      "rightKey"
+    ]
+  },
+  "sheet-nest": {
+    "module": "sheet_nest",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "SheetNest",
+    "category": "Data and utility",
+    "keys": [
+      "cardHeight",
+      "cardWidth",
+      "gap",
+      "margin",
+      "paperHeight",
+      "paperWidth",
+      "quantity"
+    ]
+  },
+  "state-trail": {
+    "module": "state_trail",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "StateTrail",
+    "category": "Data and utility",
+    "keys": [
+      "events",
+      "start",
+      "states",
+      "transitions"
+    ]
+  },
+  "version-lens": {
+    "module": "version_lens",
+    "kind": "direct-json",
+    "limit": 65536,
+    "title": "VersionLens",
+    "category": "Data and utility",
+    "keys": [
+      "constraints",
+      "current",
+      "includePrerelease",
+      "versions"
+    ]
+  }
+}
