@@ -1,0 +1,367 @@
+{
+  "metrics": [
+    {
+      "label": "True positive",
+      "value": 4,
+      "detail": ""
+    },
+    {
+      "label": "False positive",
+      "value": 2,
+      "detail": ""
+    },
+    {
+      "label": "True negative",
+      "value": 4,
+      "detail": ""
+    },
+    {
+      "label": "False negative",
+      "value": 2,
+      "detail": ""
+    },
+    {
+      "label": "Accuracy",
+      "value": 0.666667,
+      "detail": ""
+    },
+    {
+      "label": "F1",
+      "value": 0.666667,
+      "detail": ""
+    },
+    {
+      "label": "Brier score",
+      "value": 0.158917,
+      "detail": "lower is better"
+    },
+    {
+      "label": "Calibration ECE",
+      "value": 0.091667,
+      "detail": "weighted absolute gap"
+    }
+  ],
+  "warnings": [
+    "Small sample: calibration frequencies and rates are descriptive, not reliable population estimates."
+  ],
+  "charts": [
+    {
+      "label": "0.00–0.20",
+      "a": 0.095,
+      "b": 0
+    },
+    {
+      "label": "0.20–0.40",
+      "a": 0.29,
+      "b": 0.333333
+    },
+    {
+      "label": "0.40–0.60",
+      "a": 0.525,
+      "b": 0.5
+    },
+    {
+      "label": "0.60–0.80",
+      "a": 0.695,
+      "b": 0.5
+    },
+    {
+      "label": "0.80–1.00",
+      "a": 0.886667,
+      "b": 1.0
+    }
+  ],
+  "legend": [
+    "Mean score",
+    "Positive fraction"
+  ],
+  "chart_max": 1,
+  "tables": [
+    {
+      "title": "Threshold sweep",
+      "columns": [
+        "Threshold",
+        "TP",
+        "FP",
+        "TN",
+        "FN",
+        "Precision",
+        "Recall",
+        "F1"
+      ],
+      "rows": [
+        [
+          0.0,
+          6,
+          6,
+          0,
+          0,
+          0.5,
+          1.0,
+          0.666667
+        ],
+        [
+          0.1,
+          6,
+          5,
+          1,
+          0,
+          0.545455,
+          1.0,
+          0.705882
+        ],
+        [
+          0.2,
+          6,
+          4,
+          2,
+          0,
+          0.6,
+          1.0,
+          0.75
+        ],
+        [
+          0.3,
+          6,
+          3,
+          3,
+          0,
+          0.666667,
+          1.0,
+          0.8
+        ],
+        [
+          0.4,
+          5,
+          2,
+          4,
+          1,
+          0.714286,
+          0.833333,
+          0.769231
+        ],
+        [
+          0.5,
+          4,
+          2,
+          4,
+          2,
+          0.666667,
+          0.666667,
+          0.666667
+        ],
+        [
+          0.6,
+          4,
+          1,
+          5,
+          2,
+          0.8,
+          0.666667,
+          0.727273
+        ],
+        [
+          0.7,
+          3,
+          1,
+          5,
+          3,
+          0.75,
+          0.5,
+          0.6
+        ],
+        [
+          0.8,
+          3,
+          0,
+          6,
+          3,
+          1.0,
+          0.5,
+          0.666667
+        ],
+        [
+          0.9,
+          1,
+          0,
+          6,
+          5,
+          1.0,
+          0.166667,
+          0.285714
+        ],
+        [
+          1.0,
+          0,
+          0,
+          6,
+          6,
+          null,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "title": "Calibration",
+      "columns": [
+        "Score interval",
+        "Count",
+        "Mean score",
+        "Positive fraction",
+        "Gap"
+      ],
+      "rows": [
+        [
+          "0.00–0.20",
+          2,
+          0.095,
+          0.0,
+          0.095
+        ],
+        [
+          "0.20–0.40",
+          3,
+          0.29,
+          0.333333,
+          0.043333
+        ],
+        [
+          "0.40–0.60",
+          2,
+          0.525,
+          0.5,
+          0.025
+        ],
+        [
+          "0.60–0.80",
+          2,
+          0.695,
+          0.5,
+          0.195
+        ],
+        [
+          "0.80–1.00",
+          3,
+          0.886667,
+          1.0,
+          0.113333
+        ]
+      ]
+    },
+    {
+      "title": "Decisions",
+      "columns": [
+        "ID",
+        "Actual",
+        "Score",
+        "Prediction",
+        "Outcome"
+      ],
+      "rows": [
+        [
+          "P01",
+          1,
+          0.95,
+          1,
+          "correct"
+        ],
+        [
+          "P02",
+          1,
+          0.83,
+          1,
+          "correct"
+        ],
+        [
+          "P03",
+          0,
+          0.71,
+          1,
+          "incorrect"
+        ],
+        [
+          "P04",
+          1,
+          0.68,
+          1,
+          "correct"
+        ],
+        [
+          "P05",
+          0,
+          0.57,
+          1,
+          "incorrect"
+        ],
+        [
+          "P06",
+          1,
+          0.48,
+          0,
+          "incorrect"
+        ],
+        [
+          "P07",
+          0,
+          0.34,
+          0,
+          "correct"
+        ],
+        [
+          "P08",
+          1,
+          0.31,
+          0,
+          "incorrect"
+        ],
+        [
+          "P09",
+          0,
+          0.22,
+          0,
+          "correct"
+        ],
+        [
+          "P10",
+          0,
+          0.12,
+          0,
+          "correct"
+        ],
+        [
+          "P11",
+          0,
+          0.07,
+          0,
+          "correct"
+        ],
+        [
+          "P12",
+          1,
+          0.88,
+          1,
+          "correct"
+        ]
+      ]
+    },
+    {
+      "title": "At selected threshold",
+      "columns": [
+        "Precision",
+        "Recall",
+        "Specificity",
+        "Balanced accuracy"
+      ],
+      "rows": [
+        [
+          0.666667,
+          0.666667,
+          0.666667,
+          0.666667
+        ]
+      ]
+    }
+  ],
+  "summary": "Scores ≥ 0.50 are predicted positive. Undefined ratios remain null."
+}

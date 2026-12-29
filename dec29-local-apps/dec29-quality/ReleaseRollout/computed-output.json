@@ -1,0 +1,55 @@
+{
+  "summary": "Review for next stage. Advisory only; the app never deploys software or changes traffic.",
+  "metrics": [
+    {
+      "label": "Stable error",
+      "value": "0.500%"
+    },
+    {
+      "label": "Candidate error",
+      "value": "0.600%"
+    },
+    {
+      "label": "Difference",
+      "value": "+0.100 pp"
+    }
+  ],
+  "rows": [
+    [
+      0,
+      "Completed"
+    ],
+    [
+      5,
+      "Completed"
+    ],
+    [
+      10,
+      "Current"
+    ],
+    [
+      25,
+      "Next review"
+    ],
+    [
+      50,
+      "Pending"
+    ],
+    [
+      100,
+      "Pending"
+    ]
+  ],
+  "bars": [
+    {
+      "label": "Stable",
+      "value": 0.5,
+      "flag": false
+    },
+    {
+      "label": "Candidate",
+      "value": 0.6,
+      "flag": false
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "metrics": [
+    {
+      "label": "Net retained sales",
+      "value": 6778.79,
+      "format": "money"
+    },
+    {
+      "label": "Contribution",
+      "value": 2138.85,
+      "format": "money"
+    },
+    {
+      "label": "Scenario change",
+      "value": -180.27,
+      "format": "money"
+    },
+    {
+      "label": "Margin rate",
+      "value": 31.6,
+      "format": "percent"
+    }
+  ],
+  "records": [
+    {
+      "name": "Moss tote",
+      "net": 3855.48,
+      "cost": 2038.41,
+      "margin": 1817.07,
+      "rate": 47.1,
+      "delta": -120.52,
+      "signal": "Positive"
+    },
+    {
+      "name": "Lumen desk mat",
+      "net": 2335.79,
+      "cost": 1880.33,
+      "margin": 455.46,
+      "rate": 19.5,
+      "delta": -51.61,
+      "signal": "Positive"
+    },
+    {
+      "name": "Oak cable tray",
+      "net": 587.52,
+      "cost": 721.2,
+      "margin": -133.68,
+      "rate": -22.8,
+      "delta": -8.14,
+      "signal": "Loss"
+    }
+  ],
+  "chart": [
+    {
+      "name": "Moss tote",
+      "value": 1817.07
+    },
+    {
+      "name": "Lumen desk mat",
+      "value": 455.46
+    },
+    {
+      "name": "Oak cable tray",
+      "value": -133.68
+    }
+  ],
+  "note": "Expected values; assumes returned units recover saleable COGS. No fixed overhead, tax or marketplace policy advice."
+}

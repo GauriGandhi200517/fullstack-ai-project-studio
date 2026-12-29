@@ -1,0 +1,39 @@
+{
+  "summary": "Fixed-width, non-overlapping search. Offsets are Python Unicode character positions; end is exclusive. First 150 matches shown.",
+  "metrics": [
+    {
+      "label": "Matches",
+      "value": 3
+    },
+    {
+      "label": "Token width",
+      "value": 7
+    },
+    {
+      "label": "Text characters",
+      "value": 90
+    }
+  ],
+  "columns": [
+    "Start",
+    "End",
+    "Matched text"
+  ],
+  "rows": [
+    [
+      17,
+      24,
+      "ERR-503"
+    ],
+    [
+      53,
+      60,
+      "ERR-404"
+    ],
+    [
+      71,
+      78,
+      "ERR-200"
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "today": "2026-12-29",
+  "horizon": 120,
+  "items": [
+    {
+      "name": "Folio design library",
+      "amount": 13.99,
+      "next": "2026-12-31",
+      "frequency": "Monthly",
+      "notice": 5
+    },
+    {
+      "name": "Studio mail",
+      "amount": 65,
+      "next": "2027-01-15",
+      "frequency": "Quarterly",
+      "notice": 14
+    },
+    {
+      "name": "Desk notes",
+      "amount": 42,
+      "next": "2027-02-28",
+      "frequency": "Yearly",
+      "notice": 21
+    },
+    {
+      "name": "Pixel toolkit",
+      "amount": 9,
+      "next": "2027-01-09",
+      "frequency": "Monthly",
+      "notice": 3
+    }
+  ]
+}

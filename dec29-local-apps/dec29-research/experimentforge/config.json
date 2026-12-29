@@ -1,0 +1,105 @@
+{
+  "name": "ExperimentForge",
+  "mark": "⚗",
+  "tag": "Research design simulator",
+  "kicker": "Seeded blocked randomization",
+  "headline": "Balance blocks before comparing groups.",
+  "intro": "Allocate synthetic units to treatment/control with a reproducible seed and transparent rounding. Review output before using any research plan.",
+  "inputHeading": "Simulation design",
+  "guide": "Change the seed or treatment target. Each block is shuffled independently; no real participant data.",
+  "outputHeading": "Allocation balance",
+  "detailHeading": "Unit assignment",
+  "rowKey": "units",
+  "maxRows": 120,
+  "scalars": [
+    {
+      "key": "seed",
+      "label": "Random seed",
+      "type": "number",
+      "min": 0,
+      "max": 2147483647,
+      "step": 1,
+      "default": 42,
+      "required": true
+    },
+    {
+      "key": "ratio",
+      "label": "Treatment (%)",
+      "type": "number",
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "default": 50,
+      "required": true
+    }
+  ],
+  "columns": [
+    {
+      "key": "unit",
+      "label": "Unit ID",
+      "type": "text",
+      "default": "Unit",
+      "maxLength": 80,
+      "required": true
+    },
+    {
+      "key": "block",
+      "label": "Block",
+      "type": "text",
+      "default": "Group A",
+      "maxLength": 80,
+      "required": true
+    }
+  ],
+  "demo": {
+    "seed": 42,
+    "ratio": 50,
+    "units": [
+      {
+        "unit": "U-01",
+        "block": "Batch A"
+      },
+      {
+        "unit": "U-02",
+        "block": "Batch A"
+      },
+      {
+        "unit": "U-03",
+        "block": "Batch A"
+      },
+      {
+        "unit": "U-04",
+        "block": "Batch A"
+      },
+      {
+        "unit": "U-05",
+        "block": "Batch B"
+      },
+      {
+        "unit": "U-06",
+        "block": "Batch B"
+      },
+      {
+        "unit": "U-07",
+        "block": "Batch B"
+      },
+      {
+        "unit": "U-08",
+        "block": "Batch B"
+      },
+      {
+        "unit": "U-09",
+        "block": "Batch C"
+      },
+      {
+        "unit": "U-10",
+        "block": "Batch C"
+      },
+      {
+        "unit": "U-11",
+        "block": "Batch C"
+      }
+    ]
+  },
+  "slug": "experimentforge"
+}

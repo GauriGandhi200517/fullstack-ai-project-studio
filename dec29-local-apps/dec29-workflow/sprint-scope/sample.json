@@ -1,0 +1,36 @@
+{
+  "capacity": 24,
+  "buffer": 15,
+  "rows": [
+    {
+      "title": "Account settings screen",
+      "points": 5,
+      "tier": "Must"
+    },
+    {
+      "title": "Export report",
+      "points": 8,
+      "tier": "Should"
+    },
+    {
+      "title": "Authentication validation",
+      "points": 3,
+      "tier": "Must"
+    },
+    {
+      "title": "Mobile layout polish",
+      "points": 5,
+      "tier": "Should"
+    },
+    {
+      "title": "Keyboard shortcuts",
+      "points": 3,
+      "tier": "Could"
+    },
+    {
+      "title": "Empty states",
+      "points": 2,
+      "tier": "Should"
+    }
+  ]
+}

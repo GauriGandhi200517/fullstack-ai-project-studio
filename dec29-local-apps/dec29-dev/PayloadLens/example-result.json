@@ -1,0 +1,49 @@
+{
+  "summary": "Compact output uses UTF-8 and no extra separator whitespace. Parsed 20 nodes at maximum depth 4. Value byte shares omit key and container overhead. Re-serialization can expand escaped or numeric forms.",
+  "metrics": [
+    {
+      "label": "Raw bytes",
+      "value": 411
+    },
+    {
+      "label": "Compact bytes",
+      "value": 252
+    },
+    {
+      "label": "Raw minus compact",
+      "value": 159
+    }
+  ],
+  "columns": [
+    "Top-level field/index",
+    "Type",
+    "Value bytes",
+    "Share of compact"
+  ],
+  "rows": [
+    [
+      "events",
+      "array",
+      126,
+      "50.0%"
+    ],
+    [
+      "customer",
+      "object",
+      41,
+      "16.3%"
+    ],
+    [
+      "tags",
+      "array",
+      24,
+      "9.5%"
+    ],
+    [
+      "locale",
+      "string",
+      20,
+      "7.9%"
+    ]
+  ]
+}

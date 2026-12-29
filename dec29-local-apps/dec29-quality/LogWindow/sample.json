@@ -1,0 +1,7 @@
+{
+  "bucket_minutes": 5,
+  "baseline_buckets": 3,
+  "burst_multiplier": 2,
+  "min_count": 15,
+  "csv": "timestamp,count\n2026-12-29T09:00:00Z,8\n2026-12-29T09:05:00Z,10\n2026-12-29T09:10:00Z,12\n2026-12-29T09:15:00Z,9\n2026-12-29T09:20:00Z,40\n2026-12-29T09:25:00Z,8"
+}

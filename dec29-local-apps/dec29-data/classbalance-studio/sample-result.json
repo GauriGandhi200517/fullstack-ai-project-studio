@@ -1,0 +1,177 @@
+{
+  "metrics": [
+    {
+      "label": "Train rows",
+      "value": 11,
+      "detail": "observations"
+    },
+    {
+      "label": "Holdout rows",
+      "value": 5,
+      "detail": "31.2% actual"
+    },
+    {
+      "label": "Cross-split groups",
+      "value": 0,
+      "detail": "group overlap"
+    },
+    {
+      "label": "Class coverage",
+      "value": 2,
+      "detail": "of 2 labels"
+    }
+  ],
+  "warnings": [],
+  "charts": [
+    {
+      "label": "negative",
+      "a": 7,
+      "b": 3
+    },
+    {
+      "label": "positive",
+      "a": 4,
+      "b": 2
+    }
+  ],
+  "legend": [
+    "Train",
+    "Holdout"
+  ],
+  "tables": [
+    {
+      "title": "Distribution",
+      "columns": [
+        "Class",
+        "Train",
+        "Holdout",
+        "Total",
+        "Holdout %"
+      ],
+      "rows": [
+        [
+          "negative",
+          7,
+          3,
+          10,
+          30.0
+        ],
+        [
+          "positive",
+          4,
+          2,
+          6,
+          33.3
+        ]
+      ]
+    },
+    {
+      "title": "Assignments",
+      "columns": [
+        "Sample ID",
+        "Class",
+        "Group",
+        "Assigned split"
+      ],
+      "rows": [
+        [
+          "A01",
+          "positive",
+          "case-a",
+          "holdout"
+        ],
+        [
+          "A02",
+          "positive",
+          "case-a",
+          "holdout"
+        ],
+        [
+          "A03",
+          "negative",
+          "case-a",
+          "holdout"
+        ],
+        [
+          "B01",
+          "negative",
+          "case-b",
+          "train"
+        ],
+        [
+          "B02",
+          "negative",
+          "case-b",
+          "train"
+        ],
+        [
+          "C01",
+          "positive",
+          "case-c",
+          "train"
+        ],
+        [
+          "C02",
+          "negative",
+          "case-c",
+          "train"
+        ],
+        [
+          "D01",
+          "negative",
+          "case-d",
+          "train"
+        ],
+        [
+          "D02",
+          "positive",
+          "case-d",
+          "train"
+        ],
+        [
+          "E01",
+          "negative",
+          "case-e",
+          "holdout"
+        ],
+        [
+          "E02",
+          "negative",
+          "case-e",
+          "holdout"
+        ],
+        [
+          "F01",
+          "positive",
+          "case-f",
+          "train"
+        ],
+        [
+          "G01",
+          "negative",
+          "case-g",
+          "train"
+        ],
+        [
+          "G02",
+          "negative",
+          "case-g",
+          "train"
+        ],
+        [
+          "H01",
+          "positive",
+          "case-h",
+          "train"
+        ],
+        [
+          "H02",
+          "negative",
+          "case-h",
+          "train"
+        ]
+      ]
+    }
+  ],
+  "summary": "Group-safe holdout, target 30% with seed 17."
+}

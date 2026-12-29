@@ -1,0 +1,156 @@
+{
+  "metrics": [
+    {
+      "label": "Features",
+      "value": 2,
+      "detail": ""
+    },
+    {
+      "label": "Highest PSI",
+      "value": 0.806257,
+      "detail": "latency"
+    },
+    {
+      "label": "Maximum JS",
+      "value": 0.095059,
+      "detail": "nats"
+    },
+    {
+      "label": "Total observations",
+      "value": 28,
+      "detail": ""
+    }
+  ],
+  "warnings": [
+    "latency: small sample; drift values are descriptive only.",
+    "ticket_size: small sample; drift values are descriptive only."
+  ],
+  "charts": [
+    {
+      "label": "latency",
+      "a": 0.806257,
+      "b": 0.095059
+    },
+    {
+      "label": "ticket_size",
+      "a": 0.0,
+      "b": 0.0
+    }
+  ],
+  "legend": [
+    "PSI",
+    "Jensen–Shannon (nats)"
+  ],
+  "tables": [
+    {
+      "title": "Features",
+      "columns": [
+        "Feature",
+        "Ref rows",
+        "Current rows",
+        "Bins",
+        "PSI",
+        "JS (nats)",
+        "Mean shift"
+      ],
+      "rows": [
+        [
+          "latency",
+          8,
+          8,
+          4,
+          0.806257,
+          0.095059,
+          27.375
+        ],
+        [
+          "ticket_size",
+          6,
+          6,
+          4,
+          0.0,
+          0.0,
+          0.166667
+        ]
+      ]
+    },
+    {
+      "title": "Bin details",
+      "columns": [
+        "Feature",
+        "Interval",
+        "Reference",
+        "Current",
+        "Smoothed ref share",
+        "Smoothed current share"
+      ],
+      "rows": [
+        [
+          "latency",
+          "[−∞, 108)",
+          2,
+          1,
+          0.25,
+          0.15
+        ],
+        [
+          "latency",
+          "[108, 115)",
+          2,
+          1,
+          0.25,
+          0.15
+        ],
+        [
+          "latency",
+          "[115, 121.5)",
+          2,
+          0,
+          0.25,
+          0.05
+        ],
+        [
+          "latency",
+          "[121.5, +∞)",
+          2,
+          6,
+          0.25,
+          0.65
+        ],
+        [
+          "ticket_size",
+          "[−∞, 16.25)",
+          2,
+          2,
+          0.3125,
+          0.3125
+        ],
+        [
+          "ticket_size",
+          "[16.25, 22.5)",
+          1,
+          1,
+          0.1875,
+          0.1875
+        ],
+        [
+          "ticket_size",
+          "[22.5, 28.75)",
+          1,
+          1,
+          0.1875,
+          0.1875
+        ],
+        [
+          "ticket_size",
+          "[28.75, +∞)",
+          2,
+          2,
+          0.3125,
+          0.3125
+        ]
+      ]
+    }
+  ],
+  "summary": "Reference quantiles with 0.5 pseudocount per bin; identical empirical populations produce zero divergence when sample size matches."
+}

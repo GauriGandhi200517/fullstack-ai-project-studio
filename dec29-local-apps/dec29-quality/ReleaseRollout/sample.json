@@ -1,0 +1,9 @@
+{
+  "stable_requests": 10000,
+  "stable_errors": 50,
+  "candidate_requests": 2000,
+  "candidate_errors": 12,
+  "min_sample": 500,
+  "max_increase_pp": 0.2,
+  "stage": 10
+}

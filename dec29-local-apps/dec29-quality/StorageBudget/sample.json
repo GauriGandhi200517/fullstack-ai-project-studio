@@ -1,0 +1,7 @@
+{
+  "retention_days": 30,
+  "growth_gib_day": 0.1,
+  "forecast_days": 14,
+  "budget_gib": 6,
+  "csv": "category,size_bytes,age_days\nlogs,2147483648,31\nlogs,1073741824,7\nreports,536870912,45\nreports,268435456,12\nassets,1073741824,5"
+}

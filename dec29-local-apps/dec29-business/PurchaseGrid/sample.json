@@ -1,0 +1,38 @@
+{
+  "maxPrice": 1600,
+  "maxLead": 18,
+  "priceWeight": 40,
+  "leadWeight": 20,
+  "defectWeight": 25,
+  "serviceWeight": 15,
+  "items": [
+    {
+      "name": "Cedar fabrication",
+      "cost": 1250,
+      "lead": 13,
+      "defect": 1.2,
+      "service": 87
+    },
+    {
+      "name": "Harbor components",
+      "cost": 1520,
+      "lead": 8,
+      "defect": 0.5,
+      "service": 92
+    },
+    {
+      "name": "Iris industrial",
+      "cost": 1000,
+      "lead": 17,
+      "defect": 3,
+      "service": 70
+    },
+    {
+      "name": "Aster parts",
+      "cost": 1700,
+      "lead": 20,
+      "defect": 0.8,
+      "service": 93
+    }
+  ]
+}

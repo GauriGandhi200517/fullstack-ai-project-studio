@@ -1,0 +1,20 @@
+test_bad_request (test_app.HttpTests.test_bad_request) ... ok
+test_health (test_app.HttpTests.test_health) ... ok
+test_index_and_static (test_app.HttpTests.test_index_and_static) ... ok
+test_invalid_json (test_app.HttpTests.test_invalid_json) ... ok
+test_limit (test_app.HttpTests.test_limit) ... ok
+test_no_traversal (test_app.HttpTests.test_no_traversal) ... ok
+test_real_analyze (test_app.HttpTests.test_real_analyze) ... ok
+test_wrong_mime (test_app.HttpTests.test_wrong_mime) ... ok
+test_buffer (test_app.WorkflowTests.test_buffer) ... ok
+test_invalid_cap (test_app.WorkflowTests.test_invalid_cap) ... ok
+test_invalid_tier (test_app.WorkflowTests.test_invalid_tier) ... ok
+test_must_priority (test_app.WorkflowTests.test_must_priority) ... ok
+test_negative_points (test_app.WorkflowTests.test_negative_points) ... ok
+test_oversize (test_app.WorkflowTests.test_oversize) ... ok
+test_sample (test_app.WorkflowTests.test_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.523s
+
+OK

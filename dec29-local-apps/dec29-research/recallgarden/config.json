@@ -1,0 +1,115 @@
+{
+  "name": "RecallGarden",
+  "mark": "✿",
+  "tag": "Learning lab",
+  "kicker": "Spaced repetition planner",
+  "headline": "Plant the next review, not another checklist.",
+  "intro": "Turn explicit recall ratings into a small, reproducible schedule. See the next week at a glance.",
+  "inputHeading": "Review cards",
+  "guide": "Rate recall yourself. Unrated cards retain their dates; rated cards use the selected review date.",
+  "outputHeading": "Your review outlook",
+  "detailHeading": "Next review queue",
+  "rowKey": "cards",
+  "maxRows": 60,
+  "scalars": [
+    {
+      "key": "today",
+      "label": "Review date",
+      "type": "date",
+      "required": true,
+      "default": "2026-12-29"
+    }
+  ],
+  "columns": [
+    {
+      "key": "topic",
+      "label": "Topic",
+      "type": "text",
+      "default": "New card",
+      "maxLength": 80,
+      "required": true
+    },
+    {
+      "key": "due",
+      "label": "Due date",
+      "type": "date",
+      "required": true,
+      "default": "2026-12-29"
+    },
+    {
+      "key": "interval",
+      "label": "Interval (d)",
+      "type": "number",
+      "min": 1,
+      "max": 365,
+      "step": 1,
+      "default": 1,
+      "required": true
+    },
+    {
+      "key": "ease",
+      "label": "Ease",
+      "type": "number",
+      "min": 1.3,
+      "max": 3,
+      "step": 0.05,
+      "default": 2.5,
+      "required": true
+    },
+    {
+      "key": "rating",
+      "label": "Recall",
+      "type": "select",
+      "options": [
+        "Unrated",
+        "Again",
+        "Hard",
+        "Good",
+        "Easy"
+      ],
+      "default": "Unrated",
+      "required": true
+    }
+  ],
+  "demo": {
+    "today": "2026-12-29",
+    "cards": [
+      {
+        "topic": "API idempotency",
+        "due": "2026-12-27",
+        "interval": 3,
+        "ease": 2.5,
+        "rating": "Again"
+      },
+      {
+        "topic": "Bayes theorem",
+        "due": "2026-12-29",
+        "interval": 2,
+        "ease": 2.4,
+        "rating": "Good"
+      },
+      {
+        "topic": "Confusion matrix",
+        "due": "2026-12-29",
+        "interval": 1,
+        "ease": 2.5,
+        "rating": "Hard"
+      },
+      {
+        "topic": "Regex grouping",
+        "due": "2026-12-31",
+        "interval": 4,
+        "ease": 2.5,
+        "rating": "Unrated"
+      },
+      {
+        "topic": "Index structures",
+        "due": "2026-12-29",
+        "interval": 2,
+        "ease": 2,
+        "rating": "Easy"
+      }
+    ]
+  },
+  "slug": "recallgarden"
+}

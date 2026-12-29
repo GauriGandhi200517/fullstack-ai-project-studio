@@ -1,0 +1,38 @@
+{
+  "ttl": 300,
+  "capacity": 2,
+  "trace": [
+    {
+      "time_ms": 0,
+      "key": "profile"
+    },
+    {
+      "time_ms": 30,
+      "key": "catalog"
+    },
+    {
+      "time_ms": 60,
+      "key": "profile"
+    },
+    {
+      "time_ms": 90,
+      "key": "cart"
+    },
+    {
+      "time_ms": 150,
+      "key": "catalog"
+    },
+    {
+      "time_ms": 400,
+      "key": "profile"
+    },
+    {
+      "time_ms": 410,
+      "key": "profile"
+    },
+    {
+      "time_ms": 450,
+      "key": "cart"
+    }
+  ]
+}

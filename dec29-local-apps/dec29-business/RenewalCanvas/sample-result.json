@@ -1,0 +1,134 @@
+{
+  "metrics": [
+    {
+      "label": "Projected fees",
+      "value": 263.96,
+      "format": "money"
+    },
+    {
+      "label": "Renewal events",
+      "value": 11
+    },
+    {
+      "label": "Deadlines next 7 days",
+      "value": 1
+    },
+    {
+      "label": "Missed first deadlines",
+      "value": 1
+    }
+  ],
+  "records": [
+    {
+      "name": "Folio design library",
+      "renewal": "2026-12-31",
+      "deadline": "2026-12-26",
+      "days": -3,
+      "fee": 13.99,
+      "status": "Deadline passed"
+    },
+    {
+      "name": "Pixel toolkit",
+      "renewal": "2027-01-09",
+      "deadline": "2027-01-06",
+      "days": 8,
+      "fee": 9.0,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Studio mail",
+      "renewal": "2027-01-15",
+      "deadline": "2027-01-01",
+      "days": 3,
+      "fee": 65.0,
+      "status": "Due within 7 days"
+    },
+    {
+      "name": "Folio design library",
+      "renewal": "2027-01-31",
+      "deadline": "2027-01-26",
+      "days": 28,
+      "fee": 13.99,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Pixel toolkit",
+      "renewal": "2027-02-09",
+      "deadline": "2027-02-06",
+      "days": 39,
+      "fee": 9.0,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Desk notes",
+      "renewal": "2027-02-28",
+      "deadline": "2027-02-07",
+      "days": 40,
+      "fee": 42.0,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Folio design library",
+      "renewal": "2027-02-28",
+      "deadline": "2027-02-23",
+      "days": 56,
+      "fee": 13.99,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Pixel toolkit",
+      "renewal": "2027-03-09",
+      "deadline": "2027-03-06",
+      "days": 67,
+      "fee": 9.0,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Folio design library",
+      "renewal": "2027-03-31",
+      "deadline": "2027-03-26",
+      "days": 87,
+      "fee": 13.99,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Pixel toolkit",
+      "renewal": "2027-04-09",
+      "deadline": "2027-04-06",
+      "days": 98,
+      "fee": 9.0,
+      "status": "Upcoming"
+    },
+    {
+      "name": "Studio mail",
+      "renewal": "2027-04-15",
+      "deadline": "2027-04-01",
+      "days": 93,
+      "fee": 65.0,
+      "status": "Upcoming"
+    }
+  ],
+  "chart": [
+    {
+      "name": "2026-12",
+      "value": 13.99
+    },
+    {
+      "name": "2027-01",
+      "value": 87.99
+    },
+    {
+      "name": "2027-02",
+      "value": 64.99
+    },
+    {
+      "name": "2027-03",
+      "value": 22.99
+    },
+    {
+      "name": "2027-04",
+      "value": 74.0
+    }
+  ],
+  "note": "Planning projection only. Enter actual contract dates and notice rules yourself; no cancellation sent, payment collected or guarantee of vendor policy."
+}

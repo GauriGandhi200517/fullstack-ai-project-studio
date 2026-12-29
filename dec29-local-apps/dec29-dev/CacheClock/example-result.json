@@ -1,0 +1,82 @@
+{
+  "summary": "Absolute TTL and LRU replacement; expired keys are purged before each request. The table shows the first 200 requests.",
+  "metrics": [
+    {
+      "label": "Hit rate",
+      "value": "25.0%"
+    },
+    {
+      "label": "Misses",
+      "value": 6
+    },
+    {
+      "label": "LRU evictions",
+      "value": 2
+    }
+  ],
+  "columns": [
+    "Time (ms)",
+    "Key",
+    "Result",
+    "Evicted",
+    "LRU → MRU"
+  ],
+  "rows": [
+    [
+      0,
+      "profile",
+      "COLD MISS",
+      "—",
+      "profile"
+    ],
+    [
+      30,
+      "catalog",
+      "COLD MISS",
+      "—",
+      "profile, catalog"
+    ],
+    [
+      60,
+      "profile",
+      "HIT",
+      "—",
+      "catalog, profile"
+    ],
+    [
+      90,
+      "cart",
+      "COLD MISS",
+      "catalog",
+      "profile, cart"
+    ],
+    [
+      150,
+      "catalog",
+      "MISS (seen)",
+      "profile",
+      "cart, catalog"
+    ],
+    [
+      400,
+      "profile",
+      "MISS (seen)",
+      "—",
+      "catalog, profile"
+    ],
+    [
+      410,
+      "profile",
+      "HIT",
+      "—",
+      "catalog, profile"
+    ],
+    [
+      450,
+      "cart",
+      "MISS (seen)",
+      "—",
+      "profile, cart"
+    ]
+  ]
+}

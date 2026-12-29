@@ -1,0 +1,57 @@
+{
+  "summary": "Projected headroom +2.350 GiB. Review candidates only; no files are read or deleted.",
+  "metrics": [
+    {
+      "label": "Current GiB",
+      "value": "4.750"
+    },
+    {
+      "label": "Review GiB",
+      "value": "2.500"
+    },
+    {
+      "label": "Projected GiB",
+      "value": "3.650"
+    }
+  ],
+  "rows": [
+    [
+      "assets",
+      1,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      "logs",
+      2,
+      3.0,
+      1.0,
+      2.0
+    ],
+    [
+      "reports",
+      2,
+      0.75,
+      0.25,
+      0.5
+    ]
+  ],
+  "bars": [
+    {
+      "label": "assets",
+      "value": 1.0,
+      "flag": false
+    },
+    {
+      "label": "logs",
+      "value": 3.0,
+      "flag": true
+    },
+    {
+      "label": "reports",
+      "value": 0.75,
+      "flag": true
+    }
+  ]
+}

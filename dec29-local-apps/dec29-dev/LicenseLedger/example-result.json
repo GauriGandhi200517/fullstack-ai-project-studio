@@ -1,0 +1,61 @@
+{
+  "summary": "Metadata inventory only. Recognized ID is not legal clearance, license compatibility, or validation of upstream files. Unknown identifiers may be valid SPDX IDs outside this limited catalog.",
+  "metrics": [
+    {
+      "label": "Packages",
+      "value": 5
+    },
+    {
+      "label": "Recognized IDs",
+      "value": 3
+    },
+    {
+      "label": "Needs review",
+      "value": 2
+    }
+  ],
+  "columns": [
+    "Package",
+    "Version",
+    "Supplied license",
+    "Normalized ID",
+    "Review status"
+  ],
+  "rows": [
+    [
+      "legacy-helper",
+      "0.9.0",
+      "—",
+      "—",
+      "Missing/unspecified"
+    ],
+    [
+      "theme-engine",
+      "0.8.2",
+      "MIT OR BSD-3-Clause",
+      "—",
+      "Manual review"
+    ],
+    [
+      "csv-utils",
+      "2.1.0",
+      "Apache 2.0",
+      "Apache-2.0",
+      "Recognized ID"
+    ],
+    [
+      "tiny-sort",
+      "1.2",
+      "BSD-3-Clause",
+      "BSD-3-Clause",
+      "Recognized ID"
+    ],
+    [
+      "web-kit",
+      "1.4.0",
+      "MIT",
+      "MIT",
+      "Recognized ID"
+    ]
+  ]
+}

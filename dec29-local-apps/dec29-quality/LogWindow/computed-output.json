@@ -1,0 +1,87 @@
+{
+  "summary": "Peak and burst counts are computed from the supplied synthetic log aggregates only.",
+  "metrics": [
+    {
+      "label": "Total events",
+      "value": 87
+    },
+    {
+      "label": "Peak bucket",
+      "value": 40
+    },
+    {
+      "label": "Burst buckets",
+      "value": 1
+    }
+  ],
+  "rows": [
+    [
+      "09:00 29 Dec",
+      8,
+      "Warming up",
+      "Warm-up"
+    ],
+    [
+      "09:05 29 Dec",
+      10,
+      "Warming up",
+      "Warm-up"
+    ],
+    [
+      "09:10 29 Dec",
+      12,
+      "Warming up",
+      "Warm-up"
+    ],
+    [
+      "09:15 29 Dec",
+      9,
+      10,
+      "Normal"
+    ],
+    [
+      "09:20 29 Dec",
+      40,
+      10,
+      "Burst"
+    ],
+    [
+      "09:25 29 Dec",
+      8,
+      12,
+      "Normal"
+    ]
+  ],
+  "bars": [
+    {
+      "label": "09:00 29 Dec",
+      "value": 8,
+      "flag": false
+    },
+    {
+      "label": "09:05 29 Dec",
+      "value": 10,
+      "flag": false
+    },
+    {
+      "label": "09:10 29 Dec",
+      "value": 12,
+      "flag": false
+    },
+    {
+      "label": "09:15 29 Dec",
+      "value": 9,
+      "flag": false
+    },
+    {
+      "label": "09:20 29 Dec",
+      "value": 40,
+      "flag": true
+    },
+    {
+      "label": "09:25 29 Dec",
+      "value": 8,
+      "flag": false
+    }
+  ]
+}

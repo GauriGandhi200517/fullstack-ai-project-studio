@@ -1,0 +1,77 @@
+{
+  "metrics": [
+    {
+      "label": "Top-ranked supplier",
+      "value": "Harbor components"
+    },
+    {
+      "label": "Eligible quotes",
+      "value": 3
+    },
+    {
+      "label": "Leading score / 100",
+      "value": 60.0
+    },
+    {
+      "label": "Excluded quotes",
+      "value": 1
+    }
+  ],
+  "records": [
+    {
+      "name": "Harbor components",
+      "quote": 1520.0,
+      "lead": 8,
+      "defect": 0.5,
+      "service": 92.0,
+      "score": 60.0,
+      "breakdown": "0.0 / 20.0 / 25.0 / 15.0",
+      "status": "Eligible"
+    },
+    {
+      "name": "Cedar fabrication",
+      "quote": 1250.0,
+      "lead": 13,
+      "defect": 1.2,
+      "service": 87.0,
+      "score": 59.25,
+      "breakdown": "20.8 / 8.9 / 18.0 / 11.6",
+      "status": "Eligible"
+    },
+    {
+      "name": "Iris industrial",
+      "quote": 1000.0,
+      "lead": 17,
+      "defect": 3.0,
+      "service": 70.0,
+      "score": 40.0,
+      "breakdown": "40.0 / 0.0 / 0.0 / 0.0",
+      "status": "Eligible"
+    },
+    {
+      "name": "Aster parts",
+      "quote": 1700.0,
+      "lead": 20,
+      "defect": 0.8,
+      "service": 93.0,
+      "score": null,
+      "breakdown": "\u2013",
+      "status": "Price + lead limit"
+    }
+  ],
+  "chart": [
+    {
+      "name": "Harbor components",
+      "value": 60.0
+    },
+    {
+      "name": "Cedar fabrication",
+      "value": 59.25
+    },
+    {
+      "name": "Iris industrial",
+      "value": 40.0
+    }
+  ],
+  "note": "Decision support only. Eligible bids are min-max normalized; ties contribute full weight, no purchase placed. Breakdown is cost / lead / defects / support."
+}

@@ -1,0 +1,24 @@
+test_bad_stage (test_app.EngineTest.test_bad_stage) ... ok
+test_error_regression (test_app.EngineTest.test_error_regression) ... ok
+test_invalid_counts (test_app.EngineTest.test_invalid_counts) ... ok
+test_nonobject (test_app.EngineTest.test_nonobject) ... ok
+test_sample (test_app.EngineTest.test_sample) ... ok
+test_small_sample (test_app.EngineTest.test_small_sample) ... ok
+test_unknown_field (test_app.EngineTest.test_unknown_field) ... ok
+test_analysis (test_app.HTTPTest.test_analysis) ... ok
+test_bad_json (test_app.HTTPTest.test_bad_json) ... ok
+test_cross_origin (test_app.HTTPTest.test_cross_origin) ... ok
+test_entrypoint (test_app.HTTPTest.test_entrypoint) ... ok
+test_health (test_app.HTTPTest.test_health) ... ok
+test_malformed_csv (test_app.HTTPTest.test_malformed_csv) ... ok
+test_oversize (test_app.HTTPTest.test_oversize) ... ok
+test_path_traversal (test_app.HTTPTest.test_path_traversal) ... ok
+test_wrong_mime (test_app.HTTPTest.test_wrong_mime) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.516s
+
+OK
+PASS DOM simulation: sample request, all result rows, bars, themes, reset, and error clearing. Not a browser rendering test.
+
+Browser UI unavailable in cloud environment; no real browser screenshot or public deployment verified. Preview is generated from actual synthetic analysis output.

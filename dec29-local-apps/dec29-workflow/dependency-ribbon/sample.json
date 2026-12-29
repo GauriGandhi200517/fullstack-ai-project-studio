@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "id": "A",
+      "name": "Discovery",
+      "duration": 3,
+      "deps": []
+    },
+    {
+      "id": "B",
+      "name": "UX design",
+      "duration": 5,
+      "deps": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "API design",
+      "duration": 4,
+      "deps": [
+        "A"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Frontend",
+      "duration": 7,
+      "deps": [
+        "B"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Backend",
+      "duration": 6,
+      "deps": [
+        "C"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "QA & release",
+      "duration": 3,
+      "deps": [
+        "D",
+        "E"
+      ]
+    }
+  ]
+}

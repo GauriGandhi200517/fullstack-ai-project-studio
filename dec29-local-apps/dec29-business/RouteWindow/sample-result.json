@@ -1,0 +1,70 @@
+{
+  "metrics": [
+    {
+      "label": "Scheduled visits",
+      "value": 3
+    },
+    {
+      "label": "Distance (km)",
+      "value": 21.57
+    },
+    {
+      "label": "Travel + wait (min)",
+      "value": 98
+    },
+    {
+      "label": "Day finishes",
+      "value": 823,
+      "format": "clock"
+    }
+  ],
+  "records": [
+    {
+      "name": "Willow showroom",
+      "arrival": 549,
+      "begin": 570,
+      "finish": 615,
+      "distance": 4.47,
+      "status": "Scheduled"
+    },
+    {
+      "name": "Juniper workshop",
+      "arrival": 622,
+      "begin": 650,
+      "finish": 710,
+      "distance": 3.16,
+      "status": "Scheduled"
+    },
+    {
+      "name": "Bluebird storage",
+      "arrival": 726,
+      "begin": 730,
+      "finish": 810,
+      "distance": 7.62,
+      "status": "Scheduled"
+    },
+    {
+      "name": "Pine studio",
+      "arrival": null,
+      "begin": null,
+      "finish": null,
+      "distance": null,
+      "status": "Unscheduled"
+    }
+  ],
+  "chart": [
+    {
+      "name": "Willow showroom",
+      "value": 45
+    },
+    {
+      "name": "Juniper workshop",
+      "value": 60
+    },
+    {
+      "name": "Bluebird storage",
+      "value": 80
+    }
+  ],
+  "note": "Greedy nearest-feasible route on synthetic Cartesian points; not maps, traffic, GPS or guaranteed globally optimal. Each window includes completion."
+}

@@ -1,0 +1,3 @@
+{
+  "raw": "{\n  \"customer\": {\n    \"id\": \"demo-123\",\n    \"name\": \"Sample account\"\n  },\n  \"events\": [\n    {\n      \"type\": \"view\",\n      \"context\": {\n        \"page\": \"catalog\",\n        \"device\": \"mobile\"\n      }\n    },\n    {\n      \"type\": \"click\",\n      \"context\": {\n        \"page\": \"cart\",\n        \"device\": \"desktop\"\n      }\n    }\n  ],\n  \"locale\": \"नमस्ते\",\n  \"tags\": [\n    \"demo\",\n    \"trial\",\n    \"north\"\n  ]\n}"
+}
