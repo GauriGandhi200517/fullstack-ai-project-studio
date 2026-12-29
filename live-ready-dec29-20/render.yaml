@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: gauri-portfolio-lab-dec29-20
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python serve.py --render
+    healthCheckPath: /health
+    autoDeployTrigger: "off"

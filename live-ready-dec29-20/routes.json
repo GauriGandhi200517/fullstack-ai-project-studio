@@ -1,0 +1,312 @@
+{
+  "classbalance-studio": {
+    "module": "classbalance_studio",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "ClassBalance Studio",
+    "group": "data",
+    "desc": "Group-safe train/test splitting and class coverage auditing.",
+    "keys": [
+      "csv",
+      "grouped",
+      "seed",
+      "test_pct"
+    ],
+    "limit": 220000,
+    "source": "dec29-data/classbalance-studio"
+  },
+  "metricmosaic": {
+    "module": "metricmosaic",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "MetricMosaic",
+    "group": "data",
+    "desc": "Threshold sweeps, confusion matrix and calibration metrics from supplied predictions.",
+    "keys": [
+      "bins",
+      "csv",
+      "threshold"
+    ],
+    "limit": 220000,
+    "source": "dec29-data/metricmosaic"
+  },
+  "driftquartz": {
+    "module": "driftquartz",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "DriftQuartz",
+    "group": "data",
+    "desc": "Reference-bin PSI and Jensen\u2013Shannon distribution drift analysis.",
+    "keys": [
+      "bins",
+      "csv",
+      "smoothing"
+    ],
+    "limit": 220000,
+    "source": "dec29-data/driftquartz"
+  },
+  "foldledger": {
+    "module": "foldledger",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "FoldLedger",
+    "group": "data",
+    "desc": "Time-series rolling or expanding validation folds and naive baseline errors.",
+    "keys": [
+      "csv",
+      "gap",
+      "horizon",
+      "mode",
+      "step",
+      "train"
+    ],
+    "limit": 220000,
+    "source": "dec29-data/foldledger"
+  },
+  "margintally": {
+    "module": "margintally",
+    "fn": "calculate",
+    "api": "calculate",
+    "name": "MarginTally",
+    "group": "business",
+    "desc": "Product contribution margin scenarios with discounts, returns and channel costs.",
+    "keys": [
+      "feeLift",
+      "items",
+      "returnLift"
+    ],
+    "limit": 65536,
+    "source": "dec29-business/MarginTally"
+  },
+  "routewindow": {
+    "module": "routewindow",
+    "fn": "calculate",
+    "api": "calculate",
+    "name": "RouteWindow",
+    "group": "business",
+    "desc": "Synthetic customer-visit schedules constrained by service duration and availability windows.",
+    "keys": [
+      "depotX",
+      "depotY",
+      "end",
+      "items",
+      "returnDepot",
+      "speed",
+      "start"
+    ],
+    "limit": 65536,
+    "source": "dec29-business/RouteWindow"
+  },
+  "renewalcanvas": {
+    "module": "renewalcanvas",
+    "fn": "calculate",
+    "api": "calculate",
+    "name": "RenewalCanvas",
+    "group": "business",
+    "desc": "Recurring-expense projections and cancellation-notice deadlines.",
+    "keys": [
+      "horizon",
+      "items",
+      "today"
+    ],
+    "limit": 65536,
+    "source": "dec29-business/RenewalCanvas"
+  },
+  "purchasegrid": {
+    "module": "purchasegrid",
+    "fn": "calculate",
+    "api": "calculate",
+    "name": "PurchaseGrid",
+    "group": "business",
+    "desc": "Supplier bid eligibility filtering and explainable weighted comparison.",
+    "keys": [
+      "defectWeight",
+      "items",
+      "leadWeight",
+      "maxLead",
+      "maxPrice",
+      "priceWeight",
+      "serviceWeight"
+    ],
+    "limit": 65536,
+    "source": "dec29-business/PurchaseGrid"
+  },
+  "regexharbor": {
+    "module": "regexharbor",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "RegexHarbor",
+    "group": "dev",
+    "desc": "Bounded fixed-width pattern tester with match positions and supported syntax.",
+    "keys": [
+      "pattern",
+      "text"
+    ],
+    "limit": 80000,
+    "source": "dec29-dev/RegexHarbor"
+  },
+  "cacheclock": {
+    "module": "cacheclock",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "CacheClock",
+    "group": "dev",
+    "desc": "Deterministic TTL/LRU cache trace with cold, expired and capacity misses.",
+    "keys": [
+      "capacity",
+      "trace",
+      "ttl"
+    ],
+    "limit": 80000,
+    "source": "dec29-dev/CacheClock"
+  },
+  "licenseledger": {
+    "module": "licenseledger",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "LicenseLedger",
+    "group": "dev",
+    "desc": "Supplied package license inventory with missing and complex SPDX entries flagged.",
+    "keys": [
+      "packages"
+    ],
+    "limit": 80000,
+    "source": "dec29-dev/LicenseLedger"
+  },
+  "payloadlens": {
+    "module": "payloadlens",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "PayloadLens",
+    "group": "dev",
+    "desc": "Raw and compact UTF-8 JSON byte sizes and field-level contributions.",
+    "keys": [
+      "raw"
+    ],
+    "limit": 80000,
+    "source": "dec29-dev/PayloadLens"
+  },
+  "recallgarden": {
+    "module": "recallgarden",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "RecallGarden",
+    "group": "research",
+    "desc": "Spaced-repetition schedule from explicit self-ratings and next-due dates.",
+    "keys": [
+      "cards",
+      "today"
+    ],
+    "limit": 65536,
+    "source": "dec29-research/recallgarden"
+  },
+  "surveypulse": {
+    "module": "surveypulse",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "SurveyPulse",
+    "group": "research",
+    "desc": "Likert-response distributions and missingness summaries.",
+    "keys": [
+      "responses"
+    ],
+    "limit": 65536,
+    "source": "dec29-research/surveypulse"
+  },
+  "experimentforge": {
+    "module": "experimentforge",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "ExperimentForge",
+    "group": "research",
+    "desc": "Seeded, blocked randomized assignment of synthetic experiment units.",
+    "keys": [
+      "ratio",
+      "seed",
+      "units"
+    ],
+    "limit": 65536,
+    "source": "dec29-research/experimentforge"
+  },
+  "dependency-ribbon": {
+    "module": "dependency_ribbon",
+    "fn": "calculate",
+    "api": "analyze",
+    "name": "DependencyRibbon",
+    "group": "workflow",
+    "desc": "Project dependency validation, critical path and task slack.",
+    "keys": [
+      "rows"
+    ],
+    "limit": 65536,
+    "source": "dec29-workflow/dependency-ribbon"
+  },
+  "sprint-scope": {
+    "module": "sprint_scope",
+    "fn": "calculate",
+    "api": "analyze",
+    "name": "SprintScope",
+    "group": "workflow",
+    "desc": "Capacity-based sprint commitment with reserve and spillover.",
+    "keys": [
+      "buffer",
+      "capacity",
+      "rows"
+    ],
+    "limit": 65536,
+    "source": "dec29-workflow/sprint-scope"
+  },
+  "logwindow": {
+    "module": "logwindow",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "LogWindow",
+    "group": "quality",
+    "desc": "Synthetic log count time-window baseline and burst flags, with no causal diagnosis.",
+    "keys": [
+      "baseline_buckets",
+      "bucket_minutes",
+      "burst_multiplier",
+      "csv",
+      "min_count"
+    ],
+    "limit": 95000,
+    "source": "dec29-quality/LogWindow"
+  },
+  "releaserollout": {
+    "module": "releaserollout",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "ReleaseRollout",
+    "group": "quality",
+    "desc": "Advisory canary simulation on hypothetical aggregate error rates and explicitly bounded rollout schedules.",
+    "keys": [
+      "candidate_errors",
+      "candidate_requests",
+      "max_increase_pp",
+      "min_sample",
+      "stable_errors",
+      "stable_requests",
+      "stage"
+    ],
+    "limit": 95000,
+    "source": "dec29-quality/ReleaseRollout"
+  },
+  "storagebudget": {
+    "module": "storagebudget",
+    "fn": "analyze",
+    "api": "analyze",
+    "name": "StorageBudget",
+    "group": "quality",
+    "desc": "Synthetic storage inventory, age-retention what-if and capacity projection without file deletion.",
+    "keys": [
+      "budget_gib",
+      "csv",
+      "forecast_days",
+      "growth_gib_day",
+      "retention_days"
+    ],
+    "limit": 95000,
+    "source": "dec29-quality/StorageBudget"
+  }
+}

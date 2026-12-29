@@ -1,0 +1,21 @@
+classbalance-studio PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+metricmosaic PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+driftquartz PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+foldledger PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+margintally PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+routewindow PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+renewalcanvas PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+purchasegrid PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+regexharbor PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+cacheclock PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+licenseledger PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+payloadlens PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+recallgarden PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+surveypulse PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+experimentforge PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+dependency-ribbon PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+sprint-scope PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+logwindow PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+releaserollout PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+storagebudget PASS: original page + assets, original reference sample result, edited-input computed change, invalid input 400, source/traversal blocked
+ALL 20 app HTTP workflows passed; 202 actual checked HTTP responses, including security rejection tests.

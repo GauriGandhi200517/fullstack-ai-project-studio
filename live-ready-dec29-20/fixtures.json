@@ -1,0 +1,2576 @@
+{
+  "classbalance-studio": {
+    "input": {
+      "csv": "sample_id,label,group\nA01,positive,case-a\nA02,positive,case-a\nA03,negative,case-a\nB01,negative,case-b\nB02,negative,case-b\nC01,positive,case-c\nC02,negative,case-c\nD01,negative,case-d\nD02,positive,case-d\nE01,negative,case-e\nE02,negative,case-e\nF01,positive,case-f\nG01,negative,case-g\nG02,negative,case-g\nH01,positive,case-h\nH02,negative,case-h",
+      "test_pct": "30",
+      "grouped": "yes",
+      "seed": "17"
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Train rows",
+          "value": 11,
+          "detail": "observations"
+        },
+        {
+          "label": "Holdout rows",
+          "value": 5,
+          "detail": "31.2% actual"
+        },
+        {
+          "label": "Cross-split groups",
+          "value": 0,
+          "detail": "group overlap"
+        },
+        {
+          "label": "Class coverage",
+          "value": 2,
+          "detail": "of 2 labels"
+        }
+      ],
+      "warnings": [],
+      "charts": [
+        {
+          "label": "negative",
+          "a": 7,
+          "b": 3
+        },
+        {
+          "label": "positive",
+          "a": 4,
+          "b": 2
+        }
+      ],
+      "legend": [
+        "Train",
+        "Holdout"
+      ],
+      "tables": [
+        {
+          "title": "Distribution",
+          "columns": [
+            "Class",
+            "Train",
+            "Holdout",
+            "Total",
+            "Holdout %"
+          ],
+          "rows": [
+            [
+              "negative",
+              7,
+              3,
+              10,
+              30.0
+            ],
+            [
+              "positive",
+              4,
+              2,
+              6,
+              33.3
+            ]
+          ]
+        },
+        {
+          "title": "Assignments",
+          "columns": [
+            "Sample ID",
+            "Class",
+            "Group",
+            "Assigned split"
+          ],
+          "rows": [
+            [
+              "A01",
+              "positive",
+              "case-a",
+              "holdout"
+            ],
+            [
+              "A02",
+              "positive",
+              "case-a",
+              "holdout"
+            ],
+            [
+              "A03",
+              "negative",
+              "case-a",
+              "holdout"
+            ],
+            [
+              "B01",
+              "negative",
+              "case-b",
+              "train"
+            ],
+            [
+              "B02",
+              "negative",
+              "case-b",
+              "train"
+            ],
+            [
+              "C01",
+              "positive",
+              "case-c",
+              "train"
+            ],
+            [
+              "C02",
+              "negative",
+              "case-c",
+              "train"
+            ],
+            [
+              "D01",
+              "negative",
+              "case-d",
+              "train"
+            ],
+            [
+              "D02",
+              "positive",
+              "case-d",
+              "train"
+            ],
+            [
+              "E01",
+              "negative",
+              "case-e",
+              "holdout"
+            ],
+            [
+              "E02",
+              "negative",
+              "case-e",
+              "holdout"
+            ],
+            [
+              "F01",
+              "positive",
+              "case-f",
+              "train"
+            ],
+            [
+              "G01",
+              "negative",
+              "case-g",
+              "train"
+            ],
+            [
+              "G02",
+              "negative",
+              "case-g",
+              "train"
+            ],
+            [
+              "H01",
+              "positive",
+              "case-h",
+              "train"
+            ],
+            [
+              "H02",
+              "negative",
+              "case-h",
+              "train"
+            ]
+          ]
+        }
+      ],
+      "summary": "Group-safe holdout, target 30% with seed 17."
+    }
+  },
+  "metricmosaic": {
+    "input": {
+      "csv": "id,actual,score\nP01,1,0.95\nP02,1,0.83\nP03,0,0.71\nP04,1,0.68\nP05,0,0.57\nP06,1,0.48\nP07,0,0.34\nP08,1,0.31\nP09,0,0.22\nP10,0,0.12\nP11,0,0.07\nP12,1,0.88",
+      "threshold": "0.5",
+      "bins": "5"
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "True positive",
+          "value": 4,
+          "detail": ""
+        },
+        {
+          "label": "False positive",
+          "value": 2,
+          "detail": ""
+        },
+        {
+          "label": "True negative",
+          "value": 4,
+          "detail": ""
+        },
+        {
+          "label": "False negative",
+          "value": 2,
+          "detail": ""
+        },
+        {
+          "label": "Accuracy",
+          "value": 0.666667,
+          "detail": ""
+        },
+        {
+          "label": "F1",
+          "value": 0.666667,
+          "detail": ""
+        },
+        {
+          "label": "Brier score",
+          "value": 0.158917,
+          "detail": "lower is better"
+        },
+        {
+          "label": "Calibration ECE",
+          "value": 0.091667,
+          "detail": "weighted absolute gap"
+        }
+      ],
+      "warnings": [
+        "Small sample: calibration frequencies and rates are descriptive, not reliable population estimates."
+      ],
+      "charts": [
+        {
+          "label": "0.00–0.20",
+          "a": 0.095,
+          "b": 0
+        },
+        {
+          "label": "0.20–0.40",
+          "a": 0.29,
+          "b": 0.333333
+        },
+        {
+          "label": "0.40–0.60",
+          "a": 0.525,
+          "b": 0.5
+        },
+        {
+          "label": "0.60–0.80",
+          "a": 0.695,
+          "b": 0.5
+        },
+        {
+          "label": "0.80–1.00",
+          "a": 0.886667,
+          "b": 1.0
+        }
+      ],
+      "legend": [
+        "Mean score",
+        "Positive fraction"
+      ],
+      "chart_max": 1,
+      "tables": [
+        {
+          "title": "Threshold sweep",
+          "columns": [
+            "Threshold",
+            "TP",
+            "FP",
+            "TN",
+            "FN",
+            "Precision",
+            "Recall",
+            "F1"
+          ],
+          "rows": [
+            [
+              0.0,
+              6,
+              6,
+              0,
+              0,
+              0.5,
+              1.0,
+              0.666667
+            ],
+            [
+              0.1,
+              6,
+              5,
+              1,
+              0,
+              0.545455,
+              1.0,
+              0.705882
+            ],
+            [
+              0.2,
+              6,
+              4,
+              2,
+              0,
+              0.6,
+              1.0,
+              0.75
+            ],
+            [
+              0.3,
+              6,
+              3,
+              3,
+              0,
+              0.666667,
+              1.0,
+              0.8
+            ],
+            [
+              0.4,
+              5,
+              2,
+              4,
+              1,
+              0.714286,
+              0.833333,
+              0.769231
+            ],
+            [
+              0.5,
+              4,
+              2,
+              4,
+              2,
+              0.666667,
+              0.666667,
+              0.666667
+            ],
+            [
+              0.6,
+              4,
+              1,
+              5,
+              2,
+              0.8,
+              0.666667,
+              0.727273
+            ],
+            [
+              0.7,
+              3,
+              1,
+              5,
+              3,
+              0.75,
+              0.5,
+              0.6
+            ],
+            [
+              0.8,
+              3,
+              0,
+              6,
+              3,
+              1.0,
+              0.5,
+              0.666667
+            ],
+            [
+              0.9,
+              1,
+              0,
+              6,
+              5,
+              1.0,
+              0.166667,
+              0.285714
+            ],
+            [
+              1.0,
+              0,
+              0,
+              6,
+              6,
+              null,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "title": "Calibration",
+          "columns": [
+            "Score interval",
+            "Count",
+            "Mean score",
+            "Positive fraction",
+            "Gap"
+          ],
+          "rows": [
+            [
+              "0.00–0.20",
+              2,
+              0.095,
+              0.0,
+              0.095
+            ],
+            [
+              "0.20–0.40",
+              3,
+              0.29,
+              0.333333,
+              0.043333
+            ],
+            [
+              "0.40–0.60",
+              2,
+              0.525,
+              0.5,
+              0.025
+            ],
+            [
+              "0.60–0.80",
+              2,
+              0.695,
+              0.5,
+              0.195
+            ],
+            [
+              "0.80–1.00",
+              3,
+              0.886667,
+              1.0,
+              0.113333
+            ]
+          ]
+        },
+        {
+          "title": "Decisions",
+          "columns": [
+            "ID",
+            "Actual",
+            "Score",
+            "Prediction",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "P01",
+              1,
+              0.95,
+              1,
+              "correct"
+            ],
+            [
+              "P02",
+              1,
+              0.83,
+              1,
+              "correct"
+            ],
+            [
+              "P03",
+              0,
+              0.71,
+              1,
+              "incorrect"
+            ],
+            [
+              "P04",
+              1,
+              0.68,
+              1,
+              "correct"
+            ],
+            [
+              "P05",
+              0,
+              0.57,
+              1,
+              "incorrect"
+            ],
+            [
+              "P06",
+              1,
+              0.48,
+              0,
+              "incorrect"
+            ],
+            [
+              "P07",
+              0,
+              0.34,
+              0,
+              "correct"
+            ],
+            [
+              "P08",
+              1,
+              0.31,
+              0,
+              "incorrect"
+            ],
+            [
+              "P09",
+              0,
+              0.22,
+              0,
+              "correct"
+            ],
+            [
+              "P10",
+              0,
+              0.12,
+              0,
+              "correct"
+            ],
+            [
+              "P11",
+              0,
+              0.07,
+              0,
+              "correct"
+            ],
+            [
+              "P12",
+              1,
+              0.88,
+              1,
+              "correct"
+            ]
+          ]
+        },
+        {
+          "title": "At selected threshold",
+          "columns": [
+            "Precision",
+            "Recall",
+            "Specificity",
+            "Balanced accuracy"
+          ],
+          "rows": [
+            [
+              0.666667,
+              0.666667,
+              0.666667,
+              0.666667
+            ]
+          ]
+        }
+      ],
+      "summary": "Scores ≥ 0.50 are predicted positive. Undefined ratios remain null."
+    }
+  },
+  "driftquartz": {
+    "input": {
+      "csv": "period,feature,value\nreference,latency,98\nreference,latency,102\nreference,latency,110\nreference,latency,112\nreference,latency,118\nreference,latency,120\nreference,latency,126\nreference,latency,130\ncurrent,latency,103\ncurrent,latency,111\ncurrent,latency,124\ncurrent,latency,142\ncurrent,latency,148\ncurrent,latency,160\ncurrent,latency,166\ncurrent,latency,181\nreference,ticket_size,10\nreference,ticket_size,15\nreference,ticket_size,20\nreference,ticket_size,25\nreference,ticket_size,30\nreference,ticket_size,35\ncurrent,ticket_size,11\ncurrent,ticket_size,14\ncurrent,ticket_size,19\ncurrent,ticket_size,25\ncurrent,ticket_size,31\ncurrent,ticket_size,36",
+      "bins": "4",
+      "smoothing": "0.5"
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Features",
+          "value": 2,
+          "detail": ""
+        },
+        {
+          "label": "Highest PSI",
+          "value": 0.806257,
+          "detail": "latency"
+        },
+        {
+          "label": "Maximum JS",
+          "value": 0.095059,
+          "detail": "nats"
+        },
+        {
+          "label": "Total observations",
+          "value": 28,
+          "detail": ""
+        }
+      ],
+      "warnings": [
+        "latency: small sample; drift values are descriptive only.",
+        "ticket_size: small sample; drift values are descriptive only."
+      ],
+      "charts": [
+        {
+          "label": "latency",
+          "a": 0.806257,
+          "b": 0.095059
+        },
+        {
+          "label": "ticket_size",
+          "a": 0.0,
+          "b": 0.0
+        }
+      ],
+      "legend": [
+        "PSI",
+        "Jensen–Shannon (nats)"
+      ],
+      "tables": [
+        {
+          "title": "Features",
+          "columns": [
+            "Feature",
+            "Ref rows",
+            "Current rows",
+            "Bins",
+            "PSI",
+            "JS (nats)",
+            "Mean shift"
+          ],
+          "rows": [
+            [
+              "latency",
+              8,
+              8,
+              4,
+              0.806257,
+              0.095059,
+              27.375
+            ],
+            [
+              "ticket_size",
+              6,
+              6,
+              4,
+              0.0,
+              0.0,
+              0.166667
+            ]
+          ]
+        },
+        {
+          "title": "Bin details",
+          "columns": [
+            "Feature",
+            "Interval",
+            "Reference",
+            "Current",
+            "Smoothed ref share",
+            "Smoothed current share"
+          ],
+          "rows": [
+            [
+              "latency",
+              "[−∞, 108)",
+              2,
+              1,
+              0.25,
+              0.15
+            ],
+            [
+              "latency",
+              "[108, 115)",
+              2,
+              1,
+              0.25,
+              0.15
+            ],
+            [
+              "latency",
+              "[115, 121.5)",
+              2,
+              0,
+              0.25,
+              0.05
+            ],
+            [
+              "latency",
+              "[121.5, +∞)",
+              2,
+              6,
+              0.25,
+              0.65
+            ],
+            [
+              "ticket_size",
+              "[−∞, 16.25)",
+              2,
+              2,
+              0.3125,
+              0.3125
+            ],
+            [
+              "ticket_size",
+              "[16.25, 22.5)",
+              1,
+              1,
+              0.1875,
+              0.1875
+            ],
+            [
+              "ticket_size",
+              "[22.5, 28.75)",
+              1,
+              1,
+              0.1875,
+              0.1875
+            ],
+            [
+              "ticket_size",
+              "[28.75, +∞)",
+              2,
+              2,
+              0.3125,
+              0.3125
+            ]
+          ]
+        }
+      ],
+      "summary": "Reference quantiles with 0.5 pseudocount per bin; identical empirical populations produce zero divergence when sample size matches."
+    }
+  },
+  "foldledger": {
+    "input": {
+      "csv": "date,value\n2026-01-01,16\n2026-01-02,18\n2026-01-03,17\n2026-01-04,20\n2026-01-05,19\n2026-01-06,22\n2026-01-07,23\n2026-01-08,20\n2026-01-09,24\n2026-01-10,25\n2026-01-11,26\n2026-01-12,25\n2026-01-13,29\n2026-01-14,27\n2026-01-15,28\n2026-01-16,30\n2026-01-17,33\n2026-01-18,32\n2026-01-19,34\n2026-01-20,35",
+      "mode": "expanding",
+      "train": "6",
+      "horizon": "3",
+      "gap": "1",
+      "step": "3"
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Folds",
+          "value": 4,
+          "detail": ""
+        },
+        {
+          "label": "Test predictions",
+          "value": 12,
+          "detail": "12 unique dates"
+        },
+        {
+          "label": "Last-value MAE",
+          "value": 3.333333,
+          "detail": ""
+        },
+        {
+          "label": "Mean baseline MAE",
+          "value": 7.148611,
+          "detail": ""
+        }
+      ],
+      "warnings": [],
+      "charts": [
+        {
+          "label": "Fold 1",
+          "a": 2.333333,
+          "b": 4.333333
+        },
+        {
+          "label": "Fold 2",
+          "a": 2.666667,
+          "b": 6.777778
+        },
+        {
+          "label": "Fold 3",
+          "a": 3.333333,
+          "b": 7.083333
+        },
+        {
+          "label": "Fold 4",
+          "a": 5.0,
+          "b": 10.4
+        }
+      ],
+      "legend": [
+        "Last-value MAE",
+        "Training mean MAE"
+      ],
+      "tables": [
+        {
+          "title": "Fold overview",
+          "columns": [
+            "Fold",
+            "Train start",
+            "Train end",
+            "Train rows",
+            "Gap rows",
+            "Test start",
+            "Test end",
+            "Test rows",
+            "Last MAE",
+            "Mean MAE"
+          ],
+          "rows": [
+            [
+              1,
+              "2026-01-01",
+              "2026-01-06",
+              6,
+              1,
+              "2026-01-08",
+              "2026-01-10",
+              3,
+              2.333333,
+              4.333333
+            ],
+            [
+              2,
+              "2026-01-01",
+              "2026-01-09",
+              9,
+              1,
+              "2026-01-11",
+              "2026-01-13",
+              3,
+              2.666667,
+              6.777778
+            ],
+            [
+              3,
+              "2026-01-01",
+              "2026-01-12",
+              12,
+              1,
+              "2026-01-14",
+              "2026-01-16",
+              3,
+              3.333333,
+              7.083333
+            ],
+            [
+              4,
+              "2026-01-01",
+              "2026-01-15",
+              15,
+              1,
+              "2026-01-17",
+              "2026-01-19",
+              3,
+              5.0,
+              10.4
+            ]
+          ]
+        },
+        {
+          "title": "Test predictions",
+          "columns": [
+            "Fold",
+            "Date",
+            "Actual",
+            "Last baseline",
+            "Mean baseline",
+            "Last abs err",
+            "Mean abs err"
+          ],
+          "rows": [
+            [
+              1,
+              "2026-01-08",
+              20.0,
+              22.0,
+              18.666667,
+              2.0,
+              1.333333
+            ],
+            [
+              1,
+              "2026-01-09",
+              24.0,
+              22.0,
+              18.666667,
+              2.0,
+              5.333333
+            ],
+            [
+              1,
+              "2026-01-10",
+              25.0,
+              22.0,
+              18.666667,
+              3.0,
+              6.333333
+            ],
+            [
+              2,
+              "2026-01-11",
+              26.0,
+              24.0,
+              19.888889,
+              2.0,
+              6.111111
+            ],
+            [
+              2,
+              "2026-01-12",
+              25.0,
+              24.0,
+              19.888889,
+              1.0,
+              5.111111
+            ],
+            [
+              2,
+              "2026-01-13",
+              29.0,
+              24.0,
+              19.888889,
+              5.0,
+              9.111111
+            ],
+            [
+              3,
+              "2026-01-14",
+              27.0,
+              25.0,
+              21.25,
+              2.0,
+              5.75
+            ],
+            [
+              3,
+              "2026-01-15",
+              28.0,
+              25.0,
+              21.25,
+              3.0,
+              6.75
+            ],
+            [
+              3,
+              "2026-01-16",
+              30.0,
+              25.0,
+              21.25,
+              5.0,
+              8.75
+            ],
+            [
+              4,
+              "2026-01-17",
+              33.0,
+              28.0,
+              22.6,
+              5.0,
+              10.4
+            ],
+            [
+              4,
+              "2026-01-18",
+              32.0,
+              28.0,
+              22.6,
+              4.0,
+              9.4
+            ],
+            [
+              4,
+              "2026-01-19",
+              34.0,
+              28.0,
+              22.6,
+              6.0,
+              11.4
+            ]
+          ]
+        }
+      ],
+      "summary": "Expanding windows; 1 excluded rows between training and each evaluation. Future values are never used in training."
+    }
+  },
+  "margintally": {
+    "input": {
+      "returnLift": 3,
+      "feeLift": 1,
+      "items": [
+        {
+          "sku": "Moss tote",
+          "qty": 120,
+          "price": 38,
+          "cogs": 12,
+          "discount": 5,
+          "fee": 12,
+          "refund": 8,
+          "pack": 1.8,
+          "returnCost": 3
+        },
+        {
+          "sku": "Lumen desk mat",
+          "qty": 62,
+          "price": 46,
+          "cogs": 24,
+          "discount": 10,
+          "fee": 15,
+          "refund": 6,
+          "pack": 2.1,
+          "returnCost": 4
+        },
+        {
+          "sku": "Oak cable tray",
+          "qty": 32,
+          "price": 24,
+          "cogs": 20,
+          "discount": 10,
+          "fee": 15,
+          "refund": 12,
+          "pack": 2,
+          "returnCost": 4
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Net retained sales",
+          "value": 6778.79,
+          "format": "money"
+        },
+        {
+          "label": "Contribution",
+          "value": 2138.85,
+          "format": "money"
+        },
+        {
+          "label": "Scenario change",
+          "value": -180.27,
+          "format": "money"
+        },
+        {
+          "label": "Margin rate",
+          "value": 31.6,
+          "format": "percent"
+        }
+      ],
+      "records": [
+        {
+          "name": "Moss tote",
+          "net": 3855.48,
+          "cost": 2038.41,
+          "margin": 1817.07,
+          "rate": 47.1,
+          "delta": -120.52,
+          "signal": "Positive"
+        },
+        {
+          "name": "Lumen desk mat",
+          "net": 2335.79,
+          "cost": 1880.33,
+          "margin": 455.46,
+          "rate": 19.5,
+          "delta": -51.61,
+          "signal": "Positive"
+        },
+        {
+          "name": "Oak cable tray",
+          "net": 587.52,
+          "cost": 721.2,
+          "margin": -133.68,
+          "rate": -22.8,
+          "delta": -8.14,
+          "signal": "Loss"
+        }
+      ],
+      "chart": [
+        {
+          "name": "Moss tote",
+          "value": 1817.07
+        },
+        {
+          "name": "Lumen desk mat",
+          "value": 455.46
+        },
+        {
+          "name": "Oak cable tray",
+          "value": -133.68
+        }
+      ],
+      "note": "Expected values; assumes returned units recover saleable COGS. No fixed overhead, tax or marketplace policy advice."
+    }
+  },
+  "routewindow": {
+    "input": {
+      "start": 540,
+      "end": 1020,
+      "speed": 30,
+      "depotX": 0,
+      "depotY": 0,
+      "returnDepot": true,
+      "items": [
+        {
+          "name": "Willow showroom",
+          "x": 2,
+          "y": 4,
+          "open": 570,
+          "close": 680,
+          "duration": 45
+        },
+        {
+          "name": "Juniper workshop",
+          "x": 5,
+          "y": 3,
+          "open": 650,
+          "close": 810,
+          "duration": 60
+        },
+        {
+          "name": "Bluebird storage",
+          "x": -2,
+          "y": 6,
+          "open": 730,
+          "close": 950,
+          "duration": 80
+        },
+        {
+          "name": "Pine studio",
+          "x": 22,
+          "y": 12,
+          "open": 540,
+          "close": 565,
+          "duration": 30
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Scheduled visits",
+          "value": 3
+        },
+        {
+          "label": "Distance (km)",
+          "value": 21.57
+        },
+        {
+          "label": "Travel + wait (min)",
+          "value": 98
+        },
+        {
+          "label": "Day finishes",
+          "value": 823,
+          "format": "clock"
+        }
+      ],
+      "records": [
+        {
+          "name": "Willow showroom",
+          "arrival": 549,
+          "begin": 570,
+          "finish": 615,
+          "distance": 4.47,
+          "status": "Scheduled"
+        },
+        {
+          "name": "Juniper workshop",
+          "arrival": 622,
+          "begin": 650,
+          "finish": 710,
+          "distance": 3.16,
+          "status": "Scheduled"
+        },
+        {
+          "name": "Bluebird storage",
+          "arrival": 726,
+          "begin": 730,
+          "finish": 810,
+          "distance": 7.62,
+          "status": "Scheduled"
+        },
+        {
+          "name": "Pine studio",
+          "arrival": null,
+          "begin": null,
+          "finish": null,
+          "distance": null,
+          "status": "Unscheduled"
+        }
+      ],
+      "chart": [
+        {
+          "name": "Willow showroom",
+          "value": 45
+        },
+        {
+          "name": "Juniper workshop",
+          "value": 60
+        },
+        {
+          "name": "Bluebird storage",
+          "value": 80
+        }
+      ],
+      "note": "Greedy nearest-feasible route on synthetic Cartesian points; not maps, traffic, GPS or guaranteed globally optimal. Each window includes completion."
+    }
+  },
+  "renewalcanvas": {
+    "input": {
+      "today": "2026-12-29",
+      "horizon": 120,
+      "items": [
+        {
+          "name": "Folio design library",
+          "amount": 13.99,
+          "next": "2026-12-31",
+          "frequency": "Monthly",
+          "notice": 5
+        },
+        {
+          "name": "Studio mail",
+          "amount": 65,
+          "next": "2027-01-15",
+          "frequency": "Quarterly",
+          "notice": 14
+        },
+        {
+          "name": "Desk notes",
+          "amount": 42,
+          "next": "2027-02-28",
+          "frequency": "Yearly",
+          "notice": 21
+        },
+        {
+          "name": "Pixel toolkit",
+          "amount": 9,
+          "next": "2027-01-09",
+          "frequency": "Monthly",
+          "notice": 3
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Projected fees",
+          "value": 263.96,
+          "format": "money"
+        },
+        {
+          "label": "Renewal events",
+          "value": 11
+        },
+        {
+          "label": "Deadlines next 7 days",
+          "value": 1
+        },
+        {
+          "label": "Missed first deadlines",
+          "value": 1
+        }
+      ],
+      "records": [
+        {
+          "name": "Folio design library",
+          "renewal": "2026-12-31",
+          "deadline": "2026-12-26",
+          "days": -3,
+          "fee": 13.99,
+          "status": "Deadline passed"
+        },
+        {
+          "name": "Pixel toolkit",
+          "renewal": "2027-01-09",
+          "deadline": "2027-01-06",
+          "days": 8,
+          "fee": 9.0,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Studio mail",
+          "renewal": "2027-01-15",
+          "deadline": "2027-01-01",
+          "days": 3,
+          "fee": 65.0,
+          "status": "Due within 7 days"
+        },
+        {
+          "name": "Folio design library",
+          "renewal": "2027-01-31",
+          "deadline": "2027-01-26",
+          "days": 28,
+          "fee": 13.99,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Pixel toolkit",
+          "renewal": "2027-02-09",
+          "deadline": "2027-02-06",
+          "days": 39,
+          "fee": 9.0,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Desk notes",
+          "renewal": "2027-02-28",
+          "deadline": "2027-02-07",
+          "days": 40,
+          "fee": 42.0,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Folio design library",
+          "renewal": "2027-02-28",
+          "deadline": "2027-02-23",
+          "days": 56,
+          "fee": 13.99,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Pixel toolkit",
+          "renewal": "2027-03-09",
+          "deadline": "2027-03-06",
+          "days": 67,
+          "fee": 9.0,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Folio design library",
+          "renewal": "2027-03-31",
+          "deadline": "2027-03-26",
+          "days": 87,
+          "fee": 13.99,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Pixel toolkit",
+          "renewal": "2027-04-09",
+          "deadline": "2027-04-06",
+          "days": 98,
+          "fee": 9.0,
+          "status": "Upcoming"
+        },
+        {
+          "name": "Studio mail",
+          "renewal": "2027-04-15",
+          "deadline": "2027-04-01",
+          "days": 93,
+          "fee": 65.0,
+          "status": "Upcoming"
+        }
+      ],
+      "chart": [
+        {
+          "name": "2026-12",
+          "value": 13.99
+        },
+        {
+          "name": "2027-01",
+          "value": 87.99
+        },
+        {
+          "name": "2027-02",
+          "value": 64.99
+        },
+        {
+          "name": "2027-03",
+          "value": 22.99
+        },
+        {
+          "name": "2027-04",
+          "value": 74.0
+        }
+      ],
+      "note": "Planning projection only. Enter actual contract dates and notice rules yourself; no cancellation sent, payment collected or guarantee of vendor policy."
+    }
+  },
+  "purchasegrid": {
+    "input": {
+      "maxPrice": 1600,
+      "maxLead": 18,
+      "priceWeight": 40,
+      "leadWeight": 20,
+      "defectWeight": 25,
+      "serviceWeight": 15,
+      "items": [
+        {
+          "name": "Cedar fabrication",
+          "cost": 1250,
+          "lead": 13,
+          "defect": 1.2,
+          "service": 87
+        },
+        {
+          "name": "Harbor components",
+          "cost": 1520,
+          "lead": 8,
+          "defect": 0.5,
+          "service": 92
+        },
+        {
+          "name": "Iris industrial",
+          "cost": 1000,
+          "lead": 17,
+          "defect": 3,
+          "service": 70
+        },
+        {
+          "name": "Aster parts",
+          "cost": 1700,
+          "lead": 20,
+          "defect": 0.8,
+          "service": 93
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Top-ranked supplier",
+          "value": "Harbor components"
+        },
+        {
+          "label": "Eligible quotes",
+          "value": 3
+        },
+        {
+          "label": "Leading score / 100",
+          "value": 60.0
+        },
+        {
+          "label": "Excluded quotes",
+          "value": 1
+        }
+      ],
+      "records": [
+        {
+          "name": "Harbor components",
+          "quote": 1520.0,
+          "lead": 8,
+          "defect": 0.5,
+          "service": 92.0,
+          "score": 60.0,
+          "breakdown": "0.0 / 20.0 / 25.0 / 15.0",
+          "status": "Eligible"
+        },
+        {
+          "name": "Cedar fabrication",
+          "quote": 1250.0,
+          "lead": 13,
+          "defect": 1.2,
+          "service": 87.0,
+          "score": 59.25,
+          "breakdown": "20.8 / 8.9 / 18.0 / 11.6",
+          "status": "Eligible"
+        },
+        {
+          "name": "Iris industrial",
+          "quote": 1000.0,
+          "lead": 17,
+          "defect": 3.0,
+          "service": 70.0,
+          "score": 40.0,
+          "breakdown": "40.0 / 0.0 / 0.0 / 0.0",
+          "status": "Eligible"
+        },
+        {
+          "name": "Aster parts",
+          "quote": 1700.0,
+          "lead": 20,
+          "defect": 0.8,
+          "service": 93.0,
+          "score": null,
+          "breakdown": "–",
+          "status": "Price + lead limit"
+        }
+      ],
+      "chart": [
+        {
+          "name": "Harbor components",
+          "value": 60.0
+        },
+        {
+          "name": "Cedar fabrication",
+          "value": 59.25
+        },
+        {
+          "name": "Iris industrial",
+          "value": 40.0
+        }
+      ],
+      "note": "Decision support only. Eligible bids are min-max normalized; ties contribute full weight, no purchase placed. Breakdown is cost / lead / defects / support."
+    }
+  },
+  "regexharbor": {
+    "input": {
+      "pattern": "ERR-\\d\\d\\d",
+      "text": "2026-12-29 ERROR ERR-503 retry\nINFO queue ready\nWARN ERR-404 not found\nERR-200 status note"
+    },
+    "expected": {
+      "summary": "Fixed-width, non-overlapping search. Offsets are Python Unicode character positions; end is exclusive. First 150 matches shown.",
+      "metrics": [
+        {
+          "label": "Matches",
+          "value": 3
+        },
+        {
+          "label": "Token width",
+          "value": 7
+        },
+        {
+          "label": "Text characters",
+          "value": 90
+        }
+      ],
+      "columns": [
+        "Start",
+        "End",
+        "Matched text"
+      ],
+      "rows": [
+        [
+          17,
+          24,
+          "ERR-503"
+        ],
+        [
+          53,
+          60,
+          "ERR-404"
+        ],
+        [
+          71,
+          78,
+          "ERR-200"
+        ]
+      ]
+    }
+  },
+  "cacheclock": {
+    "input": {
+      "ttl": 300,
+      "capacity": 2,
+      "trace": [
+        {
+          "time_ms": 0,
+          "key": "profile"
+        },
+        {
+          "time_ms": 30,
+          "key": "catalog"
+        },
+        {
+          "time_ms": 60,
+          "key": "profile"
+        },
+        {
+          "time_ms": 90,
+          "key": "cart"
+        },
+        {
+          "time_ms": 150,
+          "key": "catalog"
+        },
+        {
+          "time_ms": 400,
+          "key": "profile"
+        },
+        {
+          "time_ms": 410,
+          "key": "profile"
+        },
+        {
+          "time_ms": 450,
+          "key": "cart"
+        }
+      ]
+    },
+    "expected": {
+      "summary": "Absolute TTL and LRU replacement; expired keys are purged before each request. The table shows the first 200 requests.",
+      "metrics": [
+        {
+          "label": "Hit rate",
+          "value": "25.0%"
+        },
+        {
+          "label": "Misses",
+          "value": 6
+        },
+        {
+          "label": "LRU evictions",
+          "value": 2
+        }
+      ],
+      "columns": [
+        "Time (ms)",
+        "Key",
+        "Result",
+        "Evicted",
+        "LRU → MRU"
+      ],
+      "rows": [
+        [
+          0,
+          "profile",
+          "COLD MISS",
+          "—",
+          "profile"
+        ],
+        [
+          30,
+          "catalog",
+          "COLD MISS",
+          "—",
+          "profile, catalog"
+        ],
+        [
+          60,
+          "profile",
+          "HIT",
+          "—",
+          "catalog, profile"
+        ],
+        [
+          90,
+          "cart",
+          "COLD MISS",
+          "catalog",
+          "profile, cart"
+        ],
+        [
+          150,
+          "catalog",
+          "MISS (seen)",
+          "profile",
+          "cart, catalog"
+        ],
+        [
+          400,
+          "profile",
+          "MISS (seen)",
+          "—",
+          "catalog, profile"
+        ],
+        [
+          410,
+          "profile",
+          "HIT",
+          "—",
+          "catalog, profile"
+        ],
+        [
+          450,
+          "cart",
+          "MISS (seen)",
+          "—",
+          "profile, cart"
+        ]
+      ]
+    }
+  },
+  "licenseledger": {
+    "input": {
+      "packages": [
+        {
+          "name": "web-kit",
+          "version": "1.4.0",
+          "license": "MIT"
+        },
+        {
+          "name": "csv-utils",
+          "version": "2.1.0",
+          "license": "Apache 2.0"
+        },
+        {
+          "name": "theme-engine",
+          "version": "0.8.2",
+          "license": "MIT OR BSD-3-Clause"
+        },
+        {
+          "name": "legacy-helper",
+          "version": "0.9.0",
+          "license": null
+        },
+        {
+          "name": "tiny-sort",
+          "version": "1.2",
+          "license": "BSD-3-Clause"
+        }
+      ]
+    },
+    "expected": {
+      "summary": "Metadata inventory only. Recognized ID is not legal clearance, license compatibility, or validation of upstream files. Unknown identifiers may be valid SPDX IDs outside this limited catalog.",
+      "metrics": [
+        {
+          "label": "Packages",
+          "value": 5
+        },
+        {
+          "label": "Recognized IDs",
+          "value": 3
+        },
+        {
+          "label": "Needs review",
+          "value": 2
+        }
+      ],
+      "columns": [
+        "Package",
+        "Version",
+        "Supplied license",
+        "Normalized ID",
+        "Review status"
+      ],
+      "rows": [
+        [
+          "legacy-helper",
+          "0.9.0",
+          "—",
+          "—",
+          "Missing/unspecified"
+        ],
+        [
+          "theme-engine",
+          "0.8.2",
+          "MIT OR BSD-3-Clause",
+          "—",
+          "Manual review"
+        ],
+        [
+          "csv-utils",
+          "2.1.0",
+          "Apache 2.0",
+          "Apache-2.0",
+          "Recognized ID"
+        ],
+        [
+          "tiny-sort",
+          "1.2",
+          "BSD-3-Clause",
+          "BSD-3-Clause",
+          "Recognized ID"
+        ],
+        [
+          "web-kit",
+          "1.4.0",
+          "MIT",
+          "MIT",
+          "Recognized ID"
+        ]
+      ]
+    }
+  },
+  "payloadlens": {
+    "input": {
+      "raw": "{\n  \"customer\": {\n    \"id\": \"demo-123\",\n    \"name\": \"Sample account\"\n  },\n  \"events\": [\n    {\n      \"type\": \"view\",\n      \"context\": {\n        \"page\": \"catalog\",\n        \"device\": \"mobile\"\n      }\n    },\n    {\n      \"type\": \"click\",\n      \"context\": {\n        \"page\": \"cart\",\n        \"device\": \"desktop\"\n      }\n    }\n  ],\n  \"locale\": \"नमस्ते\",\n  \"tags\": [\n    \"demo\",\n    \"trial\",\n    \"north\"\n  ]\n}"
+    },
+    "expected": {
+      "summary": "Compact output uses UTF-8 and no extra separator whitespace. Parsed 20 nodes at maximum depth 4. Value byte shares omit key and container overhead. Re-serialization can expand escaped or numeric forms.",
+      "metrics": [
+        {
+          "label": "Raw bytes",
+          "value": 411
+        },
+        {
+          "label": "Compact bytes",
+          "value": 252
+        },
+        {
+          "label": "Raw minus compact",
+          "value": 159
+        }
+      ],
+      "columns": [
+        "Top-level field/index",
+        "Type",
+        "Value bytes",
+        "Share of compact"
+      ],
+      "rows": [
+        [
+          "events",
+          "array",
+          126,
+          "50.0%"
+        ],
+        [
+          "customer",
+          "object",
+          41,
+          "16.3%"
+        ],
+        [
+          "tags",
+          "array",
+          24,
+          "9.5%"
+        ],
+        [
+          "locale",
+          "string",
+          20,
+          "7.9%"
+        ]
+      ]
+    }
+  },
+  "recallgarden": {
+    "input": {
+      "today": "2026-12-29",
+      "cards": [
+        {
+          "topic": "API idempotency",
+          "due": "2026-12-27",
+          "interval": 3,
+          "ease": 2.5,
+          "rating": "Again"
+        },
+        {
+          "topic": "Bayes theorem",
+          "due": "2026-12-29",
+          "interval": 2,
+          "ease": 2.4,
+          "rating": "Good"
+        },
+        {
+          "topic": "Confusion matrix",
+          "due": "2026-12-29",
+          "interval": 1,
+          "ease": 2.5,
+          "rating": "Hard"
+        },
+        {
+          "topic": "Regex grouping",
+          "due": "2026-12-31",
+          "interval": 4,
+          "ease": 2.5,
+          "rating": "Unrated"
+        },
+        {
+          "topic": "Index structures",
+          "due": "2026-12-29",
+          "interval": 2,
+          "ease": 2,
+          "rating": "Easy"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Due now",
+          "value": 4
+        },
+        {
+          "label": "Rated today",
+          "value": 4
+        },
+        {
+          "label": "Next 7 days",
+          "value": 5
+        }
+      ],
+      "chart": {
+        "title": "Projected reviews · next 8 dates",
+        "items": [
+          {
+            "label": "29 Dec",
+            "value": 0
+          },
+          {
+            "label": "30 Dec",
+            "value": 2
+          },
+          {
+            "label": "31 Dec",
+            "value": 1
+          },
+          {
+            "label": "01 Jan",
+            "value": 0
+          },
+          {
+            "label": "02 Jan",
+            "value": 0
+          },
+          {
+            "label": "03 Jan",
+            "value": 2
+          },
+          {
+            "label": "04 Jan",
+            "value": 0
+          },
+          {
+            "label": "05 Jan",
+            "value": 0
+          }
+        ]
+      },
+      "columns": [
+        "Topic",
+        "Previous due",
+        "Rating",
+        "New interval",
+        "Ease",
+        "Next due",
+        "Action"
+      ],
+      "table": [
+        [
+          "API idempotency",
+          "2026-12-27",
+          "Again",
+          "1 d",
+          2.3,
+          "2026-12-30",
+          "Review again 2026-12-30"
+        ],
+        [
+          "Confusion matrix",
+          "2026-12-29",
+          "Hard",
+          "1 d",
+          2.35,
+          "2026-12-30",
+          "Review again 2026-12-30"
+        ],
+        [
+          "Regex grouping",
+          "2026-12-31",
+          "Unrated",
+          "4 d",
+          2.5,
+          "2026-12-31",
+          "Keep current schedule"
+        ],
+        [
+          "Bayes theorem",
+          "2026-12-29",
+          "Good",
+          "5 d",
+          2.4,
+          "2027-01-03",
+          "Review again 2027-01-03"
+        ],
+        [
+          "Index structures",
+          "2026-12-29",
+          "Easy",
+          "5 d",
+          2.15,
+          "2027-01-03",
+          "Review again 2027-01-03"
+        ]
+      ],
+      "insights": [
+        "Ratings are explicitly supplied by you. No model predicts mastery.",
+        "Intervals use 1 day for Again; Hard multiplies interval by 1.2; Good by ease; Easy by ease × 1.3. Ease is bounded 1.3–3.0."
+      ]
+    }
+  },
+  "surveypulse": {
+    "input": {
+      "responses": [
+        {
+          "respondent": "R-01",
+          "item": "Clarity",
+          "rating": "4"
+        },
+        {
+          "respondent": "R-01",
+          "item": "Usefulness",
+          "rating": "5"
+        },
+        {
+          "respondent": "R-02",
+          "item": "Clarity",
+          "rating": "3"
+        },
+        {
+          "respondent": "R-02",
+          "item": "Usefulness",
+          "rating": "4"
+        },
+        {
+          "respondent": "R-03",
+          "item": "Clarity",
+          "rating": "5"
+        },
+        {
+          "respondent": "R-03",
+          "item": "Usefulness",
+          "rating": "5"
+        },
+        {
+          "respondent": "R-04",
+          "item": "Clarity",
+          "rating": "Missing"
+        },
+        {
+          "respondent": "R-04",
+          "item": "Usefulness",
+          "rating": "3"
+        },
+        {
+          "respondent": "R-05",
+          "item": "Clarity",
+          "rating": "2"
+        },
+        {
+          "respondent": "R-05",
+          "item": "Usefulness",
+          "rating": "Missing"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Respondents",
+          "value": 5
+        },
+        {
+          "label": "Completeness",
+          "value": "80.0%"
+        },
+        {
+          "label": "Missing responses",
+          "value": 2
+        }
+      ],
+      "chart": {
+        "title": "Observed response distribution",
+        "items": [
+          {
+            "label": "1",
+            "value": 0
+          },
+          {
+            "label": "2",
+            "value": 1
+          },
+          {
+            "label": "3",
+            "value": 2
+          },
+          {
+            "label": "4",
+            "value": 2
+          },
+          {
+            "label": "5",
+            "value": 3
+          }
+        ]
+      },
+      "columns": [
+        "Question",
+        "Responded",
+        "Missing",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "Median",
+        "4–5 share"
+      ],
+      "table": [
+        [
+          "Clarity",
+          4,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          "3.5",
+          "50.0%"
+        ],
+        [
+          "Usefulness",
+          4,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          "4.5",
+          "75.0%"
+        ]
+      ],
+      "insights": [
+        "Absent respondent–question rows count as missing. Missing values are never imputed.",
+        "Likert ratings are ordinal; medians and counts summarize this sample only. No population inference or representativeness claim.",
+        "Use anonymized synthetic IDs; avoid real participant identities or confidential responses."
+      ]
+    }
+  },
+  "experimentforge": {
+    "input": {
+      "seed": 42,
+      "ratio": 50,
+      "units": [
+        {
+          "unit": "U-01",
+          "block": "Batch A"
+        },
+        {
+          "unit": "U-02",
+          "block": "Batch A"
+        },
+        {
+          "unit": "U-03",
+          "block": "Batch A"
+        },
+        {
+          "unit": "U-04",
+          "block": "Batch A"
+        },
+        {
+          "unit": "U-05",
+          "block": "Batch B"
+        },
+        {
+          "unit": "U-06",
+          "block": "Batch B"
+        },
+        {
+          "unit": "U-07",
+          "block": "Batch B"
+        },
+        {
+          "unit": "U-08",
+          "block": "Batch B"
+        },
+        {
+          "unit": "U-09",
+          "block": "Batch C"
+        },
+        {
+          "unit": "U-10",
+          "block": "Batch C"
+        },
+        {
+          "unit": "U-11",
+          "block": "Batch C"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": [
+        {
+          "label": "Units allocated",
+          "value": 11
+        },
+        {
+          "label": "Treatment",
+          "value": 6
+        },
+        {
+          "label": "Control",
+          "value": 5
+        }
+      ],
+      "chart": {
+        "title": "Groups by block · treatment / control",
+        "items": [
+          {
+            "label": "Batch A / T",
+            "value": 2
+          },
+          {
+            "label": "Batch B / T",
+            "value": 2
+          },
+          {
+            "label": "Batch C / T",
+            "value": 2
+          },
+          {
+            "label": "Batch A / C",
+            "value": 2
+          },
+          {
+            "label": "Batch B / C",
+            "value": 2
+          },
+          {
+            "label": "Batch C / C",
+            "value": 1
+          }
+        ]
+      },
+      "columns": [
+        "Unit ID",
+        "Block",
+        "Group"
+      ],
+      "table": [
+        [
+          "U-01",
+          "Batch A",
+          "Control"
+        ],
+        [
+          "U-02",
+          "Batch A",
+          "Treatment"
+        ],
+        [
+          "U-03",
+          "Batch A",
+          "Treatment"
+        ],
+        [
+          "U-04",
+          "Batch A",
+          "Control"
+        ],
+        [
+          "U-05",
+          "Batch B",
+          "Control"
+        ],
+        [
+          "U-06",
+          "Batch B",
+          "Control"
+        ],
+        [
+          "U-07",
+          "Batch B",
+          "Treatment"
+        ],
+        [
+          "U-08",
+          "Batch B",
+          "Treatment"
+        ],
+        [
+          "U-09",
+          "Batch C",
+          "Treatment"
+        ],
+        [
+          "U-10",
+          "Batch C",
+          "Treatment"
+        ],
+        [
+          "U-11",
+          "Batch C",
+          "Control"
+        ]
+      ],
+      "insights": [
+        "Seed 42; target treatment 50%, actual 54.5%. Results reproducible using same inputs.",
+        "Treatment count rounded per block, constrained so blocks of ≥2 contain both groups. Single-unit blocks may contain one group only.",
+        "Simulation only. No sample-size or causal validity guarantee; no human subject allocation or ethical approval workflow."
+      ]
+    }
+  },
+  "dependency-ribbon": {
+    "input": {
+      "rows": [
+        {
+          "id": "A",
+          "name": "Discovery",
+          "duration": 3,
+          "deps": []
+        },
+        {
+          "id": "B",
+          "name": "UX design",
+          "duration": 5,
+          "deps": [
+            "A"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "API design",
+          "duration": 4,
+          "deps": [
+            "A"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Frontend",
+          "duration": 7,
+          "deps": [
+            "B"
+          ]
+        },
+        {
+          "id": "E",
+          "name": "Backend",
+          "duration": 6,
+          "deps": [
+            "C"
+          ]
+        },
+        {
+          "id": "F",
+          "name": "QA & release",
+          "duration": 3,
+          "deps": [
+            "D",
+            "E"
+          ]
+        }
+      ]
+    }
+  },
+  "sprint-scope": {
+    "input": {
+      "capacity": 24,
+      "buffer": 15,
+      "rows": [
+        {
+          "title": "Account settings screen",
+          "points": 5,
+          "tier": "Must"
+        },
+        {
+          "title": "Export report",
+          "points": 8,
+          "tier": "Should"
+        },
+        {
+          "title": "Authentication validation",
+          "points": 3,
+          "tier": "Must"
+        },
+        {
+          "title": "Mobile layout polish",
+          "points": 5,
+          "tier": "Should"
+        },
+        {
+          "title": "Keyboard shortcuts",
+          "points": 3,
+          "tier": "Could"
+        },
+        {
+          "title": "Empty states",
+          "points": 2,
+          "tier": "Should"
+        }
+      ]
+    }
+  },
+  "logwindow": {
+    "input": {
+      "bucket_minutes": 5,
+      "baseline_buckets": 3,
+      "burst_multiplier": 2,
+      "min_count": 15,
+      "csv": "timestamp,count\n2026-12-29T09:00:00Z,8\n2026-12-29T09:05:00Z,10\n2026-12-29T09:10:00Z,12\n2026-12-29T09:15:00Z,9\n2026-12-29T09:20:00Z,40\n2026-12-29T09:25:00Z,8"
+    },
+    "expected": {
+      "summary": "Peak and burst counts are computed from the supplied synthetic log aggregates only.",
+      "metrics": [
+        {
+          "label": "Total events",
+          "value": 87
+        },
+        {
+          "label": "Peak bucket",
+          "value": 40
+        },
+        {
+          "label": "Burst buckets",
+          "value": 1
+        }
+      ],
+      "rows": [
+        [
+          "09:00 29 Dec",
+          8,
+          "Warming up",
+          "Warm-up"
+        ],
+        [
+          "09:05 29 Dec",
+          10,
+          "Warming up",
+          "Warm-up"
+        ],
+        [
+          "09:10 29 Dec",
+          12,
+          "Warming up",
+          "Warm-up"
+        ],
+        [
+          "09:15 29 Dec",
+          9,
+          10,
+          "Normal"
+        ],
+        [
+          "09:20 29 Dec",
+          40,
+          10,
+          "Burst"
+        ],
+        [
+          "09:25 29 Dec",
+          8,
+          12,
+          "Normal"
+        ]
+      ],
+      "bars": [
+        {
+          "label": "09:00 29 Dec",
+          "value": 8,
+          "flag": false
+        },
+        {
+          "label": "09:05 29 Dec",
+          "value": 10,
+          "flag": false
+        },
+        {
+          "label": "09:10 29 Dec",
+          "value": 12,
+          "flag": false
+        },
+        {
+          "label": "09:15 29 Dec",
+          "value": 9,
+          "flag": false
+        },
+        {
+          "label": "09:20 29 Dec",
+          "value": 40,
+          "flag": true
+        },
+        {
+          "label": "09:25 29 Dec",
+          "value": 8,
+          "flag": false
+        }
+      ]
+    }
+  },
+  "releaserollout": {
+    "input": {
+      "stable_requests": 10000,
+      "stable_errors": 50,
+      "candidate_requests": 2000,
+      "candidate_errors": 12,
+      "min_sample": 500,
+      "max_increase_pp": 0.2,
+      "stage": 10
+    },
+    "expected": {
+      "summary": "Review for next stage. Advisory only; the app never deploys software or changes traffic.",
+      "metrics": [
+        {
+          "label": "Stable error",
+          "value": "0.500%"
+        },
+        {
+          "label": "Candidate error",
+          "value": "0.600%"
+        },
+        {
+          "label": "Difference",
+          "value": "+0.100 pp"
+        }
+      ],
+      "rows": [
+        [
+          0,
+          "Completed"
+        ],
+        [
+          5,
+          "Completed"
+        ],
+        [
+          10,
+          "Current"
+        ],
+        [
+          25,
+          "Next review"
+        ],
+        [
+          50,
+          "Pending"
+        ],
+        [
+          100,
+          "Pending"
+        ]
+      ],
+      "bars": [
+        {
+          "label": "Stable",
+          "value": 0.5,
+          "flag": false
+        },
+        {
+          "label": "Candidate",
+          "value": 0.6,
+          "flag": false
+        }
+      ]
+    }
+  },
+  "storagebudget": {
+    "input": {
+      "retention_days": 30,
+      "growth_gib_day": 0.1,
+      "forecast_days": 14,
+      "budget_gib": 6,
+      "csv": "category,size_bytes,age_days\nlogs,2147483648,31\nlogs,1073741824,7\nreports,536870912,45\nreports,268435456,12\nassets,1073741824,5"
+    },
+    "expected": {
+      "summary": "Projected headroom +2.350 GiB. Review candidates only; no files are read or deleted.",
+      "metrics": [
+        {
+          "label": "Current GiB",
+          "value": "4.750"
+        },
+        {
+          "label": "Review GiB",
+          "value": "2.500"
+        },
+        {
+          "label": "Projected GiB",
+          "value": "3.650"
+        }
+      ],
+      "rows": [
+        [
+          "assets",
+          1,
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          "logs",
+          2,
+          3.0,
+          1.0,
+          2.0
+        ],
+        [
+          "reports",
+          2,
+          0.75,
+          0.25,
+          0.5
+        ]
+      ],
+      "bars": [
+        {
+          "label": "assets",
+          "value": 1.0,
+          "flag": false
+        },
+        {
+          "label": "logs",
+          "value": 3.0,
+          "flag": true
+        },
+        {
+          "label": "reports",
+          "value": 0.75,
+          "flag": true
+        }
+      ]
+    }
+  }
+}

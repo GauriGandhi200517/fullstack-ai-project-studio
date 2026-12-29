@@ -1,0 +1,103 @@
+{
+  "name": "SurveyPulse",
+  "mark": "▦",
+  "tag": "Survey insight lab",
+  "kicker": "Synthetic Likert analysis",
+  "headline": "See the signal. Keep missing answers visible.",
+  "intro": "Summarize ordinal survey counts, medians, and response completeness without overstating what a sample means.",
+  "inputHeading": "Anonymous response rows",
+  "guide": "One row per synthetic respondent and question. Missing or absent answers are counted, never imputed.",
+  "outputHeading": "Response overview",
+  "detailHeading": "Question breakdown",
+  "rowKey": "responses",
+  "maxRows": 120,
+  "scalars": [],
+  "columns": [
+    {
+      "key": "respondent",
+      "label": "Respondent",
+      "type": "text",
+      "default": "R-01",
+      "maxLength": 80,
+      "required": true
+    },
+    {
+      "key": "item",
+      "label": "Question",
+      "type": "text",
+      "default": "Clarity",
+      "maxLength": 80,
+      "required": true
+    },
+    {
+      "key": "rating",
+      "label": "Rating",
+      "type": "select",
+      "options": [
+        "Missing",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "default": "Missing",
+      "required": true
+    }
+  ],
+  "demo": {
+    "responses": [
+      {
+        "respondent": "R-01",
+        "item": "Clarity",
+        "rating": "4"
+      },
+      {
+        "respondent": "R-01",
+        "item": "Usefulness",
+        "rating": "5"
+      },
+      {
+        "respondent": "R-02",
+        "item": "Clarity",
+        "rating": "3"
+      },
+      {
+        "respondent": "R-02",
+        "item": "Usefulness",
+        "rating": "4"
+      },
+      {
+        "respondent": "R-03",
+        "item": "Clarity",
+        "rating": "5"
+      },
+      {
+        "respondent": "R-03",
+        "item": "Usefulness",
+        "rating": "5"
+      },
+      {
+        "respondent": "R-04",
+        "item": "Clarity",
+        "rating": "Missing"
+      },
+      {
+        "respondent": "R-04",
+        "item": "Usefulness",
+        "rating": "3"
+      },
+      {
+        "respondent": "R-05",
+        "item": "Clarity",
+        "rating": "2"
+      },
+      {
+        "respondent": "R-05",
+        "item": "Usefulness",
+        "rating": "Missing"
+      }
+    ]
+  },
+  "slug": "surveypulse"
+}
