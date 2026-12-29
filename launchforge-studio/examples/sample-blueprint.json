@@ -1,0 +1,35 @@
+{
+  "name": "Demo Workflow Atlas",
+  "idea": "Track fictional studio tasks and completion milestones",
+  "mode": "tracker",
+  "palette": "teal",
+  "fields": [
+    {
+      "key": "item",
+      "label": "Study topic",
+      "kind": "text"
+    },
+    {
+      "key": "date",
+      "label": "Target date",
+      "kind": "date"
+    },
+    {
+      "key": "complete",
+      "label": "Complete",
+      "kind": "checkbox"
+    }
+  ],
+  "sample_rows": [
+    {
+      "item": "Synthetic topic A",
+      "date": "2026-12-30",
+      "complete": true
+    },
+    {
+      "item": "Synthetic topic B",
+      "date": "2027-01-02",
+      "complete": false
+    }
+  ]
+}
