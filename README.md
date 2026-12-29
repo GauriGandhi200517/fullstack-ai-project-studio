@@ -2,6 +2,8 @@
 
 **Gauri Gandhi • AI & Machine Learning • Portfolio projects**
 
+**[Open the live 30-app portfolio hub](https://fullstack-ai-project-studio.onrender.com/)** — 30 distinct Python-backed demos, synthetic data only. Free-tier cold starts may take a minute.
+
 Ten independent, hands-on applications spanning applied ML, developer tools, data quality, knowledge management, content workflows, and business automation.
 
 Each application has its own frontend, local backend, README, sample workflow, tests, and responsive light/dark interface. No paid AI API keys or subscriptions are required.
@@ -39,6 +41,10 @@ Open a project folder and follow its README. Python applications require Python 
 
 - [Twenty full-stack applications](dec28-batch/README.md) — 136 local automated checks passed.
 - [Ten specialty applications](dec28-bonus/README.md) — 151 local automated checks passed.
-- [Optional shared deployment adapter](live-ready-dec28-30/README.md) — the same 30 projects (not additional portfolio entries), with 30 loopback HTTP workflows and eight adapter/security tests passed. Public hosting and graphical-browser verification remain pending. No live URLs are claimed.
+- [Shared deployment adapter](live-ready-dec28-30/README.md) — the same 30 projects (not additional portfolio entries), with 30 loopback HTTP workflows and eight adapter/security tests passed. Now deployed on a free Render service, with the CashFlowCanvas workflow verified in a production browser.
 
 All 30 use synthetic inputs; no client work, third-party credentials, paid APIs or production readiness is claimed. The ten original projects above retain their original verification notes.
+
+## LaunchForge Studio v1.1
+
+[Local idea-to-app workbench source](launchforge-studio/) — 63 unit tests passed; GitHub publication requires a scoped credential and explicit approval. The public demo hub does not host this credential-aware local app.
