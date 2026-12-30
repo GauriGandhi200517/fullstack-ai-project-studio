@@ -1,0 +1,111 @@
+{
+  "slug": "covenant-proof",
+  "title": "CovenantProof",
+  "tag": "Contract delivery assurance",
+  "description": "Track promised contract milestones, required evidence and deadlines; separate evidence-confirmed deliverables from late or missing records.",
+  "color": "#226c87",
+  "sections": [
+    {
+      "name": "settings",
+      "label": "Review date",
+      "fields": [
+        {
+          "name": "as_of",
+          "label": "As-of date",
+          "kind": "date"
+        }
+      ],
+      "rows": [
+        {
+          "as_of": "2026-12-30"
+        }
+      ],
+      "max_rows": 1
+    },
+    {
+      "name": "obligations",
+      "label": "Obligations",
+      "fields": [
+        {
+          "name": "ref",
+          "label": "Obligation reference",
+          "kind": "text"
+        },
+        {
+          "name": "deliverable",
+          "label": "Deliverable",
+          "kind": "text"
+        },
+        {
+          "name": "due",
+          "label": "Due date",
+          "kind": "date"
+        },
+        {
+          "name": "evidence",
+          "label": "Evidence reference",
+          "kind": "optional"
+        },
+        {
+          "name": "accepted",
+          "label": "Accepted?",
+          "kind": "choice",
+          "options": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "completed",
+          "label": "Completed date",
+          "kind": "optional_date"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "O-1",
+          "deliverable": "Training report",
+          "due": "2026-12-28",
+          "evidence": "REP-023",
+          "accepted": "yes",
+          "completed": "2026-12-27"
+        },
+        {
+          "ref": "O-2",
+          "deliverable": "Data export",
+          "due": "2026-12-29",
+          "evidence": "",
+          "accepted": "no",
+          "completed": ""
+        },
+        {
+          "ref": "O-3",
+          "deliverable": "Signoff",
+          "due": "2027-01-10",
+          "evidence": "EMAIL-14",
+          "accepted": "no",
+          "completed": "2026-12-29"
+        }
+      ],
+      "max_rows": 100
+    }
+  ],
+  "checks": [
+    [
+      "Accepted",
+      1
+    ],
+    [
+      "Overdue",
+      1
+    ],
+    [
+      "Awaiting acceptance",
+      1
+    ]
+  ],
+  "labels": [
+    "milestone evidence",
+    "deadline checks"
+  ]
+}

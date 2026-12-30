@@ -1,0 +1,56 @@
+"""Each tool's explicit schema, workflow, and original sample data."""
+def field(name,label,kind='text',options=None,help=''):
+    v={'name':name,'label':label,'kind':kind}
+    if options:v['options']=list(options)
+    if help:v['help']=help
+    return v
+def table(name,title,fields):return {'name':name,'title':title,'fields':fields}
+def app(name,category,mark,accent,description,steps,tables,sample,scalars=None):
+    return dict(name=name,category=category,mark=mark,accent=accent,description=description,steps=steps,tables=tables,sample=sample,scalars=scalars or [])
+F=field; T=table
+def dt(time):return '2026-12-30T'+time+'Z'
+APPS={
+'escalation-pulse':app('EscalationPulse','Incident governance','EP','#f18b72','Audit incident response and escalation deadlines from explicit timelines. Identify missed acknowledgment or level-2 escalation without reading production logs.',
+['Set severity policies and audit cutoff','Add incident opening and response events','Review breach flags and response age'],
+[T('policies','Severity deadlines',[F('severity','Severity'),F('ack_minutes','Ack deadline (min)','number'),F('level2_minutes','Level 2 deadline (min)','number')]),
+ T('incidents','Incident register',[F('incident','Incident ID'),F('severity','Severity'),F('opened','Opened UTC','date')]),
+ T('events','Response timeline',[F('incident','Incident ID'),F('type','Event','select',('ack','level2','resolve')),F('at','Timestamp UTC','date')])],
+{'as_of':dt('10:00'),'policies':[{'severity':'P1','ack_minutes':10,'level2_minutes':30},{'severity':'P2','ack_minutes':20,'level2_minutes':60}],
+'incidents':[{'incident':'INC-01','severity':'P1','opened':dt('09:00')},{'incident':'INC-02','severity':'P2','opened':dt('09:30')},{'incident':'INC-03','severity':'P1','opened':dt('09:50')}],
+'events':[{'incident':'INC-01','type':'ack','at':dt('09:12')},{'incident':'INC-01','type':'level2','at':dt('09:25')},{'incident':'INC-02','type':'ack','at':dt('09:35')},{'incident':'INC-02','type':'resolve','at':dt('09:54')}]},
+[F('as_of','Audit cutoff UTC','date')]),
+'pack-proof':app('PackProof','Fulfillment verification','PP','#56d69e','Cross-check package scan evidence against the order manifest, ignoring repeat serial scans while exposing shortages and overshipments.',
+['Enter expected order/SKU quantities','Enter one uniquely serialized scan per item','Compare discrepancies before shipment release'],
+[T('manifest','Order manifest',[F('order','Order ID'),F('sku','SKU'),F('expected','Expected quantity','number')]),T('scans','Physical pack scans',[F('order','Order ID'),F('sku','SKU'),F('serial','Unique item serial'),F('package','Package ID')])],
+{'manifest':[{'order':'O-503','sku':'BLUE-CAP','expected':2},{'order':'O-503','sku':'RED-CUP','expected':1},{'order':'O-504','sku':'NOTE-PAD','expected':1}], 'scans':[{'order':'O-503','sku':'BLUE-CAP','serial':'I-1','package':'PK-A'},{'order':'O-503','sku':'BLUE-CAP','serial':'I-1','package':'PK-A'},{'order':'O-503','sku':'RED-CUP','serial':'I-2','package':'PK-A'},{'order':'O-504','sku':'NOTE-PAD','serial':'I-3','package':'PK-B'},{'order':'O-504','sku':'NOTE-PAD','serial':'I-4','package':'PK-B'}]}),
+'custody-relay':app('CustodyRelay','Handoff integrity','CR','#60d8ee','Track synthetic custody handoffs and detect continuity, seal and timestamp anomalies. Invalid transitions cannot silently replace verified ownership.',
+['Register initial synthetic custodians and seal IDs','Add transfer records in UTC','Review continuity findings and verified custody'],
+[T('assets','Registered assets',[F('asset','Asset ID'),F('initial_owner','Initial custodian'),F('seal','Seal token'),F('registered_at','Timestamp UTC','date')]),T('handoffs','Custody transfers',[F('asset','Asset ID'),F('from','From custodian'),F('to','To custodian'),F('at','Timestamp UTC','date'),F('seal','Observed seal')])],
+{'assets':[{'asset':'BOX-40','initial_owner':'Origin','seal':'S-40','registered_at':dt('08:00')},{'asset':'BOX-41','initial_owner':'Origin','seal':'S-41','registered_at':dt('08:00')}],'handoffs':[{'asset':'BOX-40','from':'Origin','to':'Transit','at':dt('08:30'),'seal':'S-40'},{'asset':'BOX-40','from':'Origin','to':'Depot','at':dt('09:00'),'seal':'S-40'},{'asset':'BOX-41','from':'Origin','to':'Depot','at':dt('08:45'),'seal':'S-41'}]}),
+'approve-grid':app('ApproveGrid','Workflow policy simulator','AG','#b6a0ff','Simulate amount-based approval routing with date-scoped delegation, availability checks and a no-self-approval rule. No authorizations are actually issued.',
+['Define department amount ceilings and primary approvers','Record availability and time-limited delegations','Route synthetic requests or explain why held'],
+[T('rules','Approval policy ceilings',[F('department','Department'),F('ceiling','Maximum amount','number'),F('primary','Primary approver')]),T('approvers','Approver register',[F('person','Approver'),F('available','Available','select',('yes','no'))]),T('delegations','Delegation windows',[F('primary','Primary'),F('delegate','Delegate'),F('start','Starts UTC','date'),F('end','Ends UTC','date')]),T('requests','Requests to evaluate',[F('request','Request'),F('department','Department'),F('amount','Amount','number'),F('submitter','Submitter'),F('at','Request UTC','date')])],
+{'rules':[{'department':'Ops','ceiling':1000,'primary':'Reva'},{'department':'Ops','ceiling':10000,'primary':'Mira'}],'approvers':[{'person':'Reva','available':'no'},{'person':'Mira','available':'yes'},{'person':'Dev','available':'yes'}],'delegations':[{'primary':'Reva','delegate':'Dev','start':dt('08:00'),'end':dt('18:00')}],'requests':[{'request':'REQ-1','department':'Ops','amount':500,'submitter':'Nia','at':dt('10:00')},{'request':'REQ-2','department':'Ops','amount':850,'submitter':'Dev','at':dt('10:00')},{'request':'REQ-3','department':'Ops','amount':2400,'submitter':'Nia','at':dt('10:00')}]}),
+'gauge-trace':app('GaugeTrace','Synthetic instrument checks','GT','#f1c969','Compare before/after readings to synthetic reference points and tolerances, highlighting signed errors and absolute improvement. Training only, not real equipment certification.',
+['Define reference values and absolute tolerances','Enter before/after device observations','Review simulated tolerance findings and improvement'],
+[T('references','Reference points',[F('point','Reference point'),F('target','Target reading','number'),F('tolerance','Absolute tolerance','number')]),T('readings','Recorded readings',[F('device','Device ID'),F('point','Reference point'),F('before','Before reading','number'),F('after','After reading','number')])],
+{'references':[{'point':'R-10','target':10,'tolerance':0.2},{'point':'R-20','target':20,'tolerance':0.5}],'readings':[{'device':'Demo-A','point':'R-10','before':10.7,'after':10.1},{'device':'Demo-A','point':'R-20','before':19.1,'after':20.7},{'device':'Demo-B','point':'R-10','before':9.7,'after':9.8}]}),
+'quorum-align':app('QuorumAlign','Meeting feasibility','QA','#7ec8ff','Compare proposed meeting slots against attendee availability, required attendees and minimum quorum. Find a feasible slot without creating messages or calendar events.',
+['Define duration, quorum and required attendees','Enter available windows and candidate starts','Compare feasible slots and absent required participants'],
+[T('attendees','Attendance constraints',[F('person','Attendee'),F('required','Required','select',('yes','no'))]),T('windows','Available UTC windows',[F('person','Attendee'),F('start','Starts UTC','date'),F('end','Ends UTC','date')]),T('candidates','Candidate starts',[F('start','Starts UTC','date')])],
+{'duration_minutes':30,'quorum':2,'attendees':[{'person':'Ari','required':'yes'},{'person':'Mina','required':'yes'},{'person':'Neil','required':'no'}],'windows':[{'person':'Ari','start':dt('09:00'),'end':dt('12:00')},{'person':'Mina','start':dt('10:00'),'end':dt('12:00')},{'person':'Neil','start':dt('10:30'),'end':dt('11:30')}],'candidates':[{'start':dt('09:30')},{'start':dt('10:00')},{'start':dt('10:30')}]},
+[F('duration_minutes','Duration in minutes','number'),F('quorum','Minimum attendance','number')]),
+'parts-bridge':app('PartsBridge','Maintenance planning','PB','#e7a2cd','Model all-or-nothing allocation of synthetic spare parts to maintenance orders. Respect priority and deadline while identifying parts preventing release.',
+['Enter the available inventory snapshot','Enter priority-ordered maintenance work and requirements','Compare allocation and shortages before reservation'],
+[T('stock','Available stock',[F('part','Part code'),F('available','Quantity available','number')]),T('orders','Maintenance orders',[F('work_order','Work order'),F('priority','Priority (1 highest)','number'),F('due','Due UTC','date')]),T('requirements','Required parts',[F('work_order','Work order'),F('part','Part code'),F('quantity','Quantity needed','number')])],
+{'stock':[{'part':'FILT-A','available':3},{'part':'SEAL-B','available':1}],'orders':[{'work_order':'WO-11','priority':1,'due':dt('10:00')},{'work_order':'WO-12','priority':2,'due':dt('11:00')},{'work_order':'WO-13','priority':3,'due':dt('12:00')}],'requirements':[{'work_order':'WO-11','part':'FILT-A','quantity':2},{'work_order':'WO-11','part':'SEAL-B','quantity':1},{'work_order':'WO-12','part':'SEAL-B','quantity':1},{'work_order':'WO-13','part':'FILT-A','quantity':1}]}),
+'downtime-pareto':app('DowntimePareto','Maintenance insight','DP','#ffd395','Rank downtime causes using explicit intervals and cumulative asset-minute shares. Detect overlapping stops rather than double-counting the same asset.',
+['Record typed causes and stop intervals','Reject invalid overlapping event attribution','Review duration-ranked causes and cumulative share'],
+[T('stops','Synthetic equipment stops',[F('equipment','Equipment'),F('cause','Cause code'),F('start','Start UTC','date'),F('end','End UTC','date')])],
+{'stops':[{'equipment':'A-01','cause':'Setup','start':dt('08:00'),'end':dt('09:00')},{'equipment':'A-01','cause':'Material wait','start':dt('09:15'),'end':dt('09:45')},{'equipment':'A-02','cause':'Setup','start':dt('08:30'),'end':dt('09:15')},{'equipment':'A-02','cause':'Inspection','start':dt('10:00'),'end':dt('10:15')}]}),
+'aisle-walk':app('AisleWalk','Warehouse route comparison','AW','#8fecd5','Compare a proposed warehouse picking order against a simple nearest-next route, using shortest walking distances over a supplied weighted aisle graph.',
+['Enter synthetic warehouse nodes and walkable aisle edges','Set start, finish and pick sequence','Compare both routes and cumulative walking distance'],
+[T('nodes','Layout nodes',[F('node','Node ID')]),T('edges','Walkable edges',[F('from','From node'),F('to','To node'),F('meters','Distance in meters','number')]),T('picks','Pick sequence',[F('node','Pick node'),F('sequence','Sequence number','number')])],
+{'origin':'Entry','finish':'Exit','nodes':[{'node':'Entry'},{'node':'A'},{'node':'B'},{'node':'C'},{'node':'Exit'}],'edges':[{'from':'Entry','to':'A','meters':5},{'from':'A','to':'B','meters':5},{'from':'B','to':'C','meters':5},{'from':'C','to':'Exit','meters':5},{'from':'A','to':'C','meters':9}], 'picks':[{'node':'C','sequence':1},{'node':'A','sequence':2},{'node':'B','sequence':3}]},
+[F('origin','Start node'),F('finish','Finish node')]),
+}

@@ -1,0 +1,31 @@
+{
+  "cookies": [
+    {
+      "name": "__Host-session",
+      "purpose": "session",
+      "secure": true,
+      "httpOnly": true,
+      "samesite": "Lax",
+      "path": "/",
+      "domain": ""
+    },
+    {
+      "name": "sessionBackup",
+      "purpose": "session",
+      "secure": false,
+      "httpOnly": false,
+      "samesite": "None",
+      "path": "/",
+      "domain": "example.test"
+    },
+    {
+      "name": "preferences",
+      "purpose": "preferences",
+      "secure": true,
+      "httpOnly": false,
+      "samesite": "Lax",
+      "path": "/",
+      "domain": ""
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "migrations": [
+    {
+      "id": "base",
+      "depends": []
+    },
+    {
+      "id": "accounts",
+      "depends": [
+        "base"
+      ]
+    },
+    {
+      "id": "payments",
+      "depends": [
+        "accounts"
+      ]
+    },
+    {
+      "id": "reports",
+      "depends": [
+        "base"
+      ]
+    },
+    {
+      "id": "audit",
+      "depends": [
+        "missing"
+      ]
+    },
+    {
+      "id": "loopA",
+      "depends": [
+        "loopB"
+      ]
+    },
+    {
+      "id": "loopB",
+      "depends": [
+        "loopA"
+      ]
+    }
+  ],
+  "applied": [
+    "base"
+  ]
+}

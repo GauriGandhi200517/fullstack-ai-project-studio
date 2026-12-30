@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "covenant-proof",
+    "title": "CovenantProof",
+    "tag": "Contract delivery assurance",
+    "description": "Track promised contract milestones, required evidence and deadlines; separate evidence-confirmed deliverables from late or missing records.",
+    "labels": [
+      "milestone evidence",
+      "deadline checks"
+    ],
+    "checks": [
+      [
+        "Accepted",
+        1
+      ],
+      [
+        "Overdue",
+        1
+      ],
+      [
+        "Awaiting acceptance",
+        1
+      ]
+    ],
+    "status": "local prototype, not deployed",
+    "python_tests_passed": 14,
+    "frontend_mock_http_passed": true,
+    "media": "covenant-proof/computed-preview.png",
+    "verified_live_url": null
+  },
+  {
+    "slug": "entitle-sync",
+    "title": "EntitleSync",
+    "tag": "Seat entitlement reconciliation",
+    "description": "Identify over-provisioned or unused software seats, inactive assigned accounts, and duplicate assignments across licenses.",
+    "labels": [
+      "license consumption",
+      "seat costs"
+    ],
+    "checks": [
+      [
+        "Excess seats",
+        1
+      ],
+      [
+        "Unused seats",
+        1
+      ],
+      [
+        "Unused/inactive cost estimate",
+        "60.00"
+      ]
+    ],
+    "status": "local prototype, not deployed",
+    "python_tests_passed": 14,
+    "frontend_mock_http_passed": true,
+    "media": "entitle-sync/computed-preview.png",
+    "verified_live_url": null
+  },
+  {
+    "slug": "reserve-ledger",
+    "title": "ReserveLedger",
+    "tag": "Purchase requisition commitment reconciliation",
+    "description": "Calculate remaining spend authority across cost center budgets, approved requisitions, posted invoices, and releases. Open reservations never count again as posted charges.",
+    "labels": [
+      "reservation reconciliation",
+      "commitment accounting"
+    ],
+    "checks": [
+      [
+        "Posted spend",
+        "550.00"
+      ],
+      [
+        "Open reservations",
+        "500.00"
+      ],
+      [
+        "Remaining authority",
+        "450.00"
+      ],
+      [
+        "Overcommitted centers",
+        0
+      ]
+    ],
+    "status": "local prototype, not deployed",
+    "python_tests_passed": 14,
+    "frontend_mock_http_passed": true,
+    "media": "reserve-ledger/computed-preview.png",
+    "verified_live_url": null
+  },
+  {
+    "slug": "batch-trace",
+    "title": "BatchTrace",
+    "tag": "Component batch genealogy review",
+    "description": "Trace which produced batches contain a supplied component lot through multi-step assembly. Identify direct and indirect exposure, with cycle and quantity checks.",
+    "labels": [
+      "lot genealogy",
+      "graph traversal"
+    ],
+    "checks": [
+      [
+        "Direct downstream",
+        1
+      ],
+      [
+        "Indirect downstream",
+        1
+      ],
+      [
+        "Source lot remaining",
+        180
+      ]
+    ],
+    "status": "local prototype, not deployed",
+    "python_tests_passed": 14,
+    "frontend_mock_http_passed": true,
+    "media": "batch-trace/computed-preview.png",
+    "verified_live_url": null
+  }
+]

@@ -1,0 +1,109 @@
+{
+  "slug": "entitle-sync",
+  "title": "EntitleSync",
+  "tag": "Seat entitlement reconciliation",
+  "description": "Identify over-provisioned or unused software seats, inactive assigned accounts, and duplicate assignments across licenses.",
+  "color": "#7152a6",
+  "sections": [
+    {
+      "name": "plans",
+      "label": "Purchased plans",
+      "fields": [
+        {
+          "name": "sku",
+          "label": "License SKU",
+          "kind": "text"
+        },
+        {
+          "name": "purchased",
+          "label": "Purchased seats",
+          "kind": "int"
+        },
+        {
+          "name": "price",
+          "label": "Monthly seat cost",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        {
+          "sku": "CRM-PRO",
+          "purchased": 3,
+          "price": 30
+        },
+        {
+          "sku": "DOC-STD",
+          "purchased": 1,
+          "price": 10
+        }
+      ],
+      "max_rows": 100
+    },
+    {
+      "name": "assignments",
+      "label": "Assignments",
+      "fields": [
+        {
+          "name": "sku",
+          "label": "License SKU",
+          "kind": "text"
+        },
+        {
+          "name": "user",
+          "label": "User code",
+          "kind": "text"
+        },
+        {
+          "name": "active",
+          "label": "Account active",
+          "kind": "choice",
+          "options": [
+            "yes",
+            "no"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "sku": "CRM-PRO",
+          "user": "U01",
+          "active": "yes"
+        },
+        {
+          "sku": "CRM-PRO",
+          "user": "U02",
+          "active": "no"
+        },
+        {
+          "sku": "DOC-STD",
+          "user": "U01",
+          "active": "yes"
+        },
+        {
+          "sku": "DOC-STD",
+          "user": "U03",
+          "active": "yes"
+        }
+      ],
+      "max_rows": 100
+    }
+  ],
+  "checks": [
+    [
+      "Excess seats",
+      1
+    ],
+    [
+      "Unused seats",
+      1
+    ],
+    [
+      "Unused/inactive cost estimate",
+      "60.00"
+    ]
+  ],
+  "labels": [
+    "license consumption",
+    "seat costs"
+  ]
+}

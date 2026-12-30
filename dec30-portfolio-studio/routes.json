@@ -1,0 +1,218 @@
+[
+  {
+    "group": "ml",
+    "slug": "cohort-gauge",
+    "name": "CohortGauge",
+    "description": "Break binary prediction outcomes into cohort confusion matrices, true-positive and false-positive gaps.",
+    "route": "/ml/apps/cohort-gauge",
+    "api": "/ml/api/cohort-gauge",
+    "fixture_route": "/ml/sample/cohort-gauge"
+  },
+  {
+    "group": "ml",
+    "slug": "leak-sieve",
+    "name": "LeakSieve",
+    "description": "Locate train, validation and test split overlap from supplied group IDs and exact fingerprints.",
+    "route": "/ml/apps/leak-sieve",
+    "api": "/ml/api/leak-sieve",
+    "fixture_route": "/ml/sample/leak-sieve"
+  },
+  {
+    "group": "ml",
+    "slug": "retrieval-scorecard",
+    "name": "RetrievalScorecard",
+    "description": "Measure binary retrieval relevance using precision, recall, reciprocal rank and normalized discounted cumulative gain at k.",
+    "route": "/ml/apps/retrieval-scorecard",
+    "api": "/ml/api/retrieval-scorecard",
+    "fixture_route": "/ml/sample/retrieval-scorecard"
+  },
+  {
+    "group": "ml",
+    "slug": "quantile-prism",
+    "name": "QuantilePrism",
+    "description": "Assess supplied lower/upper quantile forecasts against outcomes with coverage, interval width and pinball loss by segment.",
+    "route": "/ml/apps/quantile-prism",
+    "api": "/ml/api/quantile-prism",
+    "fixture_route": "/ml/sample/quantile-prism"
+  },
+  {
+    "group": "design",
+    "slug": "framefocal",
+    "name": "FrameFocal",
+    "description": "Check centered-cover image crop math against a focal rectangle and protected safe margins. Coordinates are source pixel positions from the top-left.",
+    "route": "/design/framefocal",
+    "api": "/design/api/framefocal",
+    "fixture_route": "/design/catalog/framefocal"
+  },
+  {
+    "group": "design",
+    "slug": "affinitymap",
+    "name": "AffinityMap",
+    "description": "Analyze pairwise card grouping similarity from synthetic participants. Use commas between cards and | between separate groups. Example: Home, Contact | Checkout, Cart.",
+    "route": "/design/affinitymap",
+    "api": "/design/api/affinitymap",
+    "fixture_route": "/design/catalog/affinitymap"
+  },
+  {
+    "group": "design",
+    "slug": "funneltrace",
+    "name": "FunnelTrace",
+    "description": "Compute retention and abandonment across sequential, synthetic opt-in funnels for multiple segments. Enter consecutive steps starting with one.",
+    "route": "/design/funneltrace",
+    "api": "/design/api/funneltrace",
+    "fixture_route": "/design/catalog/funneltrace"
+  },
+  {
+    "group": "design",
+    "slug": "roadmapsignal",
+    "name": "RoadmapSignal",
+    "description": "Rank synthetic feature ideas using reach, impact, confidence and effort. Evidence references are supplied by you. Scores are transparent, not AI-generated.",
+    "route": "/design/roadmapsignal",
+    "api": "/design/api/roadmapsignal",
+    "fixture_route": "/design/catalog/roadmapsignal"
+  },
+  {
+    "group": "research",
+    "slug": "biblio-merge",
+    "name": "BiblioMerge",
+    "description": "Find normalized DOI or title/year duplicates and identifier conflicts. Review candidates before merging.",
+    "route": "/research/apps/biblio-merge/",
+    "api": "/research/api/analyze/biblio-merge",
+    "fixture_route": "/research/api/catalog"
+  },
+  {
+    "group": "research",
+    "slug": "screening-compass",
+    "name": "ScreeningCompass",
+    "description": "Screen literature against four explicitly supplied eligibility criteria; build a reproducible inclusion/exclusion reason ledger.",
+    "route": "/research/apps/screening-compass/",
+    "api": "/research/api/analyze/screening-compass",
+    "fixture_route": "/research/api/catalog"
+  },
+  {
+    "group": "research",
+    "slug": "branch-pilot",
+    "name": "BranchPilot",
+    "description": "Model a research questionnaire's branching logic. Validate a synthetic answer path, find unreachable questions and unexpected responses.",
+    "route": "/research/apps/branch-pilot/",
+    "api": "/research/api/analyze/branch-pilot",
+    "fixture_route": "/research/api/catalog"
+  },
+  {
+    "group": "research",
+    "slug": "power-sketch",
+    "name": "PowerSketch",
+    "description": "Explore approximate two-independent-means sample sizes, with effect sensitivity, significance level, target power and recruitment attrition.",
+    "route": "/research/apps/power-sketch/",
+    "api": "/research/api/analyze/power-sketch",
+    "fixture_route": "/research/api/catalog"
+  },
+  {
+    "group": "operations",
+    "slug": "escalation-pulse",
+    "name": "EscalationPulse",
+    "description": "Audit incident response and escalation deadlines from explicit timelines. Identify missed acknowledgment or level-2 escalation without reading production logs.",
+    "route": "/operations/app/escalation-pulse",
+    "api": "/operations/api/analyze/escalation-pulse",
+    "fixture_route": "/operations/api/meta/escalation-pulse"
+  },
+  {
+    "group": "operations",
+    "slug": "pack-proof",
+    "name": "PackProof",
+    "description": "Cross-check package scan evidence against the order manifest, ignoring repeat serial scans while exposing shortages and overshipments.",
+    "route": "/operations/app/pack-proof",
+    "api": "/operations/api/analyze/pack-proof",
+    "fixture_route": "/operations/api/meta/pack-proof"
+  },
+  {
+    "group": "operations",
+    "slug": "approve-grid",
+    "name": "ApproveGrid",
+    "description": "Simulate amount-based approval routing with date-scoped delegation, availability checks and a no-self-approval rule. No authorizations are actually issued.",
+    "route": "/operations/app/approve-grid",
+    "api": "/operations/api/analyze/approve-grid",
+    "fixture_route": "/operations/api/meta/approve-grid"
+  },
+  {
+    "group": "operations",
+    "slug": "downtime-pareto",
+    "name": "DowntimePareto",
+    "description": "Rank downtime causes using explicit intervals and cumulative asset-minute shares. Detect overlapping stops rather than double-counting the same asset.",
+    "route": "/operations/app/downtime-pareto",
+    "api": "/operations/api/analyze/downtime-pareto",
+    "fixture_route": "/operations/api/meta/downtime-pareto"
+  },
+  {
+    "group": "business",
+    "slug": "covenant-proof",
+    "name": "CovenantProof",
+    "description": "Track promised contract milestones, required evidence and deadlines; separate evidence-confirmed deliverables from late or missing records.",
+    "route": "/business/covenant-proof/",
+    "api": "/business/covenant-proof/api/analyze",
+    "fixture_route": "/business/covenant-proof/config.json"
+  },
+  {
+    "group": "business",
+    "slug": "entitle-sync",
+    "name": "EntitleSync",
+    "description": "Identify over-provisioned or unused software seats, inactive assigned accounts, and duplicate assignments across licenses.",
+    "route": "/business/entitle-sync/",
+    "api": "/business/entitle-sync/api/analyze",
+    "fixture_route": "/business/entitle-sync/config.json"
+  },
+  {
+    "group": "business",
+    "slug": "reserve-ledger",
+    "name": "ReserveLedger",
+    "description": "Calculate remaining spend authority across cost center budgets, approved requisitions, posted invoices, and releases. Open reservations never count again as posted charges.",
+    "route": "/business/reserve-ledger/",
+    "api": "/business/reserve-ledger/api/analyze",
+    "fixture_route": "/business/reserve-ledger/config.json"
+  },
+  {
+    "group": "business",
+    "slug": "batch-trace",
+    "name": "BatchTrace",
+    "description": "Trace which produced batches contain a supplied component lot through multi-step assembly. Identify direct and indirect exposure, with cycle and quantity checks.",
+    "route": "/business/batch-trace/",
+    "api": "/business/batch-trace/api/analyze",
+    "fixture_route": "/business/batch-trace/config.json"
+  },
+  {
+    "group": "dev",
+    "slug": "specfixture",
+    "name": "SpecFixture",
+    "description": "Validate synthetic API request and response fixtures against a documented contract.",
+    "route": "/dev/specfixture/",
+    "api": "/dev/specfixture/api/check",
+    "fixture_route": "/dev/specfixture/sample.json"
+  },
+  {
+    "group": "dev",
+    "slug": "migrationgraph",
+    "name": "MigrationGraph",
+    "description": "Validate migration dependency graphs and plan deterministic dry-run application batches.",
+    "route": "/dev/migrationgraph/",
+    "api": "/dev/migrationgraph/api/check",
+    "fixture_route": "/dev/migrationgraph/sample.json"
+  },
+  {
+    "group": "dev",
+    "slug": "cookiefence",
+    "name": "CookieFence",
+    "description": "Audit synthetic cookie metadata for session-cookie hardening rules.",
+    "route": "/dev/cookiefence/",
+    "api": "/dev/cookiefence/api/check",
+    "fixture_route": "/dev/cookiefence/sample.json"
+  },
+  {
+    "group": "dev",
+    "slug": "mutationmatrix",
+    "name": "MutationMatrix",
+    "description": "Calculate mutation testing evidence from an explicit supplied kill matrix.",
+    "route": "/dev/mutationmatrix/",
+    "api": "/dev/mutationmatrix/api/check",
+    "fixture_route": "/dev/mutationmatrix/sample.json"
+  }
+]

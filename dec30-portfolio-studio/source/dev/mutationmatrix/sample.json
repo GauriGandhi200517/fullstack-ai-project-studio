@@ -1,0 +1,45 @@
+{
+  "tests": [
+    "unit-login",
+    "unit-cart",
+    "integration"
+  ],
+  "mutants": [
+    {
+      "id": "M1",
+      "equivalent": false,
+      "outcomes": [
+        "kill",
+        "survive",
+        "skip"
+      ]
+    },
+    {
+      "id": "M2",
+      "equivalent": false,
+      "outcomes": [
+        "survive",
+        "survive",
+        "skip"
+      ]
+    },
+    {
+      "id": "M3",
+      "equivalent": true,
+      "outcomes": [
+        "skip",
+        "skip",
+        "skip"
+      ]
+    },
+    {
+      "id": "M4",
+      "equivalent": false,
+      "outcomes": [
+        "skip",
+        "skip",
+        "skip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "SpecFixture",
+    "slug": "specfixture",
+    "description": "Validate synthetic API request and response fixtures against a documented contract.",
+    "question": "Can request and response examples meet required fields, types and response status?",
+    "status": "local prototype, deployment not verified",
+    "tests": {
+      "unit": 4,
+      "http_scenarios": 12,
+      "mock_dom_workflows": 1
+    },
+    "preview": "computed-result-preview.png (not screenshot)"
+  },
+  {
+    "name": "MigrationGraph",
+    "slug": "migrationgraph",
+    "description": "Validate migration dependency graphs and plan deterministic dry-run application batches.",
+    "question": "Which migrations are ready, blocked by missing prerequisites, or cyclic?",
+    "status": "local prototype, deployment not verified",
+    "tests": {
+      "unit": 4,
+      "http_scenarios": 12,
+      "mock_dom_workflows": 1
+    },
+    "preview": "computed-result-preview.png (not screenshot)"
+  },
+  {
+    "name": "CookieFence",
+    "slug": "cookiefence",
+    "description": "Audit synthetic cookie metadata for session-cookie hardening rules.",
+    "question": "Which session cookie definitions violate a selected security baseline, without reading cookie values?",
+    "status": "local prototype, deployment not verified",
+    "tests": {
+      "unit": 4,
+      "http_scenarios": 12,
+      "mock_dom_workflows": 1
+    },
+    "preview": "computed-result-preview.png (not screenshot)"
+  },
+  {
+    "name": "MutationMatrix",
+    "slug": "mutationmatrix",
+    "description": "Calculate mutation testing evidence from an explicit supplied kill matrix.",
+    "question": "Which non-equivalent mutants are killed, survived or untested, and what score can validly be reported?",
+    "status": "local prototype, deployment not verified",
+    "tests": {
+      "unit": 4,
+      "http_scenarios": 12,
+      "mock_dom_workflows": 1
+    },
+    "preview": "computed-result-preview.png (not screenshot)"
+  }
+]

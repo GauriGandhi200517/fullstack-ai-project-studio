@@ -1,0 +1,148 @@
+{
+  "slug": "reserve-ledger",
+  "title": "ReserveLedger",
+  "tag": "Purchase requisition commitment reconciliation",
+  "description": "Calculate remaining spend authority across cost center budgets, approved requisitions, posted invoices, and releases. Open reservations never count again as posted charges.",
+  "color": "#815f38",
+  "sections": [
+    {
+      "name": "budgets",
+      "label": "Authorized cost centers",
+      "fields": [
+        {
+          "name": "center",
+          "label": "Cost center",
+          "kind": "text"
+        },
+        {
+          "name": "budget",
+          "label": "Authorized limit",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        {
+          "center": "LAB",
+          "budget": 1000
+        },
+        {
+          "center": "OPS",
+          "budget": 500
+        }
+      ],
+      "max_rows": 100
+    },
+    {
+      "name": "requisitions",
+      "label": "Purchase requisitions",
+      "fields": [
+        {
+          "name": "ref",
+          "label": "Requisition ID",
+          "kind": "text"
+        },
+        {
+          "name": "center",
+          "label": "Cost center",
+          "kind": "text"
+        },
+        {
+          "name": "approved",
+          "label": "Approved commitment",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "R1",
+          "center": "LAB",
+          "approved": 600
+        },
+        {
+          "ref": "R2",
+          "center": "LAB",
+          "approved": 300
+        },
+        {
+          "ref": "R3",
+          "center": "OPS",
+          "approved": 200
+        }
+      ],
+      "max_rows": 100
+    },
+    {
+      "name": "events",
+      "label": "Posting/release events",
+      "fields": [
+        {
+          "name": "ref",
+          "label": "Requisition ID",
+          "kind": "text"
+        },
+        {
+          "name": "event",
+          "label": "Event ID",
+          "kind": "text"
+        },
+        {
+          "name": "type",
+          "label": "Event type",
+          "kind": "choice",
+          "options": [
+            "posted",
+            "released"
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "R1",
+          "event": "E1",
+          "type": "posted",
+          "amount": 350
+        },
+        {
+          "ref": "R1",
+          "event": "E2",
+          "type": "released",
+          "amount": 50
+        },
+        {
+          "ref": "R3",
+          "event": "E3",
+          "type": "posted",
+          "amount": 200
+        }
+      ],
+      "max_rows": 100
+    }
+  ],
+  "checks": [
+    [
+      "Posted spend",
+      "550.00"
+    ],
+    [
+      "Open reservations",
+      "500.00"
+    ],
+    [
+      "Remaining authority",
+      "450.00"
+    ],
+    [
+      "Overcommitted centers",
+      0
+    ]
+  ],
+  "labels": [
+    "reservation reconciliation",
+    "commitment accounting"
+  ]
+}

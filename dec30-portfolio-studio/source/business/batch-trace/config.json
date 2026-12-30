@@ -1,0 +1,132 @@
+{
+  "slug": "batch-trace",
+  "title": "BatchTrace",
+  "tag": "Component batch genealogy review",
+  "description": "Trace which produced batches contain a supplied component lot through multi-step assembly. Identify direct and indirect exposure, with cycle and quantity checks.",
+  "color": "#5b6598",
+  "sections": [
+    {
+      "name": "settings",
+      "label": "Trace target",
+      "fields": [
+        {
+          "name": "target",
+          "label": "Starting lot ID",
+          "kind": "text"
+        }
+      ],
+      "rows": [
+        {
+          "target": "C-001"
+        }
+      ],
+      "max_rows": 1
+    },
+    {
+      "name": "lots",
+      "label": "Lot registry",
+      "fields": [
+        {
+          "name": "id",
+          "label": "Lot ID",
+          "kind": "text"
+        },
+        {
+          "name": "part",
+          "label": "Part code",
+          "kind": "text"
+        },
+        {
+          "name": "produced",
+          "label": "Available original units",
+          "kind": "int"
+        }
+      ],
+      "rows": [
+        {
+          "id": "C-001",
+          "part": "CONNECTOR",
+          "produced": 200
+        },
+        {
+          "id": "C-002",
+          "part": "CONNECTOR",
+          "produced": 200
+        },
+        {
+          "id": "A-001",
+          "part": "ASSEMBLY",
+          "produced": 20
+        },
+        {
+          "id": "A-002",
+          "part": "ASSEMBLY",
+          "produced": 25
+        },
+        {
+          "id": "F-001",
+          "part": "FINAL",
+          "produced": 10
+        }
+      ],
+      "max_rows": 100
+    },
+    {
+      "name": "uses",
+      "label": "Component consumption links",
+      "fields": [
+        {
+          "name": "source",
+          "label": "Consumed lot",
+          "kind": "text"
+        },
+        {
+          "name": "dest",
+          "label": "Produced lot",
+          "kind": "text"
+        },
+        {
+          "name": "qty",
+          "label": "Consumed units",
+          "kind": "int"
+        }
+      ],
+      "rows": [
+        {
+          "source": "C-001",
+          "dest": "A-001",
+          "qty": 20
+        },
+        {
+          "source": "C-002",
+          "dest": "A-002",
+          "qty": 25
+        },
+        {
+          "source": "A-001",
+          "dest": "F-001",
+          "qty": 10
+        }
+      ],
+      "max_rows": 100
+    }
+  ],
+  "checks": [
+    [
+      "Direct downstream",
+      1
+    ],
+    [
+      "Indirect downstream",
+      1
+    ],
+    [
+      "Source lot remaining",
+      180
+    ]
+  ],
+  "labels": [
+    "lot genealogy",
+    "graph traversal"
+  ]
+}

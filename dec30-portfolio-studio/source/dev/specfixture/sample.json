@@ -1,0 +1,42 @@
+{
+  "contract": {
+    "request": {
+      "id": "integer",
+      "quantity": "integer"
+    },
+    "responses": {
+      "201": {
+        "orderId": "string",
+        "accepted": "boolean"
+      },
+      "400": {
+        "error": "string"
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "label": "valid order",
+      "request": {
+        "id": 1,
+        "quantity": 2
+      },
+      "status": 201,
+      "response": {
+        "orderId": "x",
+        "accepted": true
+      }
+    },
+    {
+      "label": "invalid order",
+      "request": {
+        "id": "bad",
+        "quantity": 1
+      },
+      "status": 201,
+      "response": {
+        "accepted": "yes"
+      }
+    }
+  ]
+}
