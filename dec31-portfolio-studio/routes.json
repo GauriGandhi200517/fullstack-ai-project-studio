@@ -1,0 +1,218 @@
+[
+  {
+    "group": "ml",
+    "slug": "rank-blend",
+    "name": "RankBlend",
+    "description": "Combine independent ranked recommendation lists through reciprocal rank fusion. Understand why a shared item moves up the combined list.",
+    "route": "/ml/apps/rank-blend",
+    "api": "/ml/api/rank-blend",
+    "fixture_route": "/ml/sample/rank-blend"
+  },
+  {
+    "group": "ml",
+    "slug": "text-bayes",
+    "name": "TextBayes",
+    "description": "Train a small multinomial naive Bayes classifier entirely from your synthetic labeled text examples.",
+    "route": "/ml/apps/text-bayes",
+    "api": "/ml/api/text-bayes",
+    "fixture_route": "/ml/sample/text-bayes"
+  },
+  {
+    "group": "ml",
+    "slug": "cluster-steps",
+    "name": "ClusterSteps",
+    "description": "Watch Lloyd’s k-means algorithm alternate between assignment and centroid updates on editable 2-D coordinates.",
+    "route": "/ml/apps/cluster-steps",
+    "api": "/ml/api/cluster-steps",
+    "fixture_route": "/ml/sample/cluster-steps"
+  },
+  {
+    "group": "ml",
+    "slug": "conformal-band",
+    "name": "ConformalBand",
+    "description": "Construct a finite split conformal prediction interval from separately supplied calibration residuals, without a probabilistic distribution assumption.",
+    "route": "/ml/apps/conformal-band",
+    "api": "/ml/api/conformal-band",
+    "fixture_route": "/ml/sample/conformal-band"
+  },
+  {
+    "group": "business",
+    "slug": "revenue-bridge",
+    "name": "RevenueBridge",
+    "description": "Reconcile recurring revenue by lifecycle event and visualize the movement from opening to closing balance. This is an illustrative management metric, not accounting advice.",
+    "route": "/business/apps/revenue-bridge",
+    "api": "/business/api/revenue-bridge",
+    "fixture_route": "/business/sample/revenue-bridge"
+  },
+  {
+    "group": "business",
+    "slug": "invoice-match3",
+    "name": "InvoiceMatch3",
+    "description": "Compare a synthetic purchase-order line, receipt and invoice. Surface unmatched quantities and price discrepancies without authorizing payment.",
+    "route": "/business/apps/invoice-match3",
+    "api": "/business/api/invoice-match3",
+    "fixture_route": "/business/sample/invoice-match3"
+  },
+  {
+    "group": "business",
+    "slug": "subscription-prism",
+    "name": "SubscriptionPrism",
+    "description": "Illustrate a mid-cycle upgrade or downgrade using calendar-day fractions and per-plan monthly amounts. Actual provider billing may differ.",
+    "route": "/business/apps/subscription-prism",
+    "api": "/business/api/subscription-prism",
+    "fixture_route": "/business/sample/subscription-prism"
+  },
+  {
+    "group": "business",
+    "slug": "capacity-cost",
+    "name": "CapacityCost",
+    "description": "Allocate an illustrative operating expense pool by observed task minutes and available productive capacity; reveal allocated and unused-capacity cost. Does not measure worker performance.",
+    "route": "/business/apps/capacity-cost",
+    "api": "/business/api/capacity-cost",
+    "fixture_route": "/business/sample/capacity-cost"
+  },
+  {
+    "group": "design",
+    "slug": "tokencascade",
+    "name": "TokenCascade",
+    "description": "Resolve a collection of explicitly supplied design-token aliases. Inspect terminal values, dangling references and alias cycles before exporting a design system.",
+    "route": "/design/apps/tokencascade",
+    "api": "/design/api/tokencascade",
+    "fixture_route": "/design/sample/tokencascade"
+  },
+  {
+    "group": "design",
+    "slug": "colordelta",
+    "name": "ColorDelta",
+    "description": "Compare user-supplied sRGB color pairs using CIE76 Euclidean distance in Lab (D65). Review RGB swatches and numerical differences; the threshold is user-defined, not a proof of perceptual or accessibility compliance.",
+    "route": "/design/apps/colordelta",
+    "api": "/design/api/colordelta",
+    "fixture_route": "/design/sample/colordelta"
+  },
+  {
+    "group": "design",
+    "slug": "assetdelivery",
+    "name": "AssetDelivery",
+    "description": "Estimate responsive image selection from supplied srcset candidates and viewport/device-pixel ratio assumptions. Generate width-descriptor srcset strings and a byte budget review; no downloads or real browser selection claim.",
+    "route": "/design/apps/assetdelivery",
+    "api": "/design/api/assetdelivery",
+    "fixture_route": "/design/sample/assetdelivery"
+  },
+  {
+    "group": "design",
+    "slug": "formcopylint",
+    "name": "FormCopyLint",
+    "description": "Audit manually supplied form-field labels, required indicators, and error-message text against explicit structural checks. No language model, scoring of people or claim of semantic validation.",
+    "route": "/design/apps/formcopylint",
+    "api": "/design/api/formcopylint",
+    "fixture_route": "/design/sample/formcopylint"
+  },
+  {
+    "group": "learning",
+    "slug": "citation-order",
+    "name": "CitationOrder",
+    "description": "Audit a simple numbered reference list against inline [n] citations. Identify first-appearance sequence, missing records and uncited entries.",
+    "route": "/learning/apps/citation-order",
+    "api": "/learning/api/citation-order",
+    "fixture_route": "/learning/sample/citation-order"
+  },
+  {
+    "group": "learning",
+    "slug": "recall-interleave",
+    "name": "RecallInterleave",
+    "description": "Order topic-labelled practice cards to minimize repeated adjacent topics; show the unavoidable minimum and reproducible shuffle.",
+    "route": "/learning/apps/recall-interleave",
+    "api": "/learning/api/recall-interleave",
+    "fixture_route": "/learning/sample/recall-interleave"
+  },
+  {
+    "group": "learning",
+    "slug": "formula-balance",
+    "name": "FormulaBalance",
+    "description": "Check dimensional equivalence of products and powers of named base dimensions; show residual exponent mismatches.",
+    "route": "/learning/apps/formula-balance",
+    "api": "/learning/api/formula-balance",
+    "fixture_route": "/learning/sample/formula-balance"
+  },
+  {
+    "group": "learning",
+    "slug": "question-blueprint",
+    "name": "QuestionBlueprint",
+    "description": "Audit fictional assessment-question inventory against explicitly supplied topic/skill weighting targets. Report coverage gaps using question points, not student grades.",
+    "route": "/learning/apps/question-blueprint",
+    "api": "/learning/api/question-blueprint",
+    "fixture_route": "/learning/sample/question-blueprint"
+  },
+  {
+    "group": "operations",
+    "slug": "parcel-dim",
+    "name": "ParcelDim",
+    "description": "Calculate billable parcel weights with dimensional conversion, explicit rounding and illustrative tariffs. Compare physical versus dimensional billing without carrier quotes.",
+    "route": "/operations/apps/parcel-dim",
+    "api": "/operations/api/parcel-dim",
+    "fixture_route": "/operations/sample/parcel-dim"
+  },
+  {
+    "group": "operations",
+    "slug": "wip-ribbon",
+    "name": "WipRibbon",
+    "description": "Simulate a Kanban work-in-progress cap against an ordered stream of synthetic start/finish events. Expose blocked attempts, time spent under different loads and unfinished work without changing any real workflow.",
+    "route": "/operations/apps/wip-ribbon",
+    "api": "/operations/api/wip-ribbon",
+    "fixture_route": "/operations/sample/wip-ribbon"
+  },
+  {
+    "group": "operations",
+    "slug": "batch-changeover",
+    "name": "BatchChangeover",
+    "description": "Compare sequence-dependent setup time for two supplied production plans with the same job mix and directional changeover matrix. Show exact transitions without optimizing or controlling production.",
+    "route": "/operations/apps/batch-changeover",
+    "api": "/operations/api/batch-changeover",
+    "fixture_route": "/operations/sample/batch-changeover"
+  },
+  {
+    "group": "operations",
+    "slug": "donation-match",
+    "name": "DonationMatch",
+    "description": "Match distinct synthetic donated equipment kits to anonymous requirement slots by category, condition and required features. Compute a maximum-cardinality one-to-one match with a reviewable compatibility matrix; no contact, eligibility or real distribution.",
+    "route": "/operations/apps/donation-match",
+    "api": "/operations/api/donation-match",
+    "fixture_route": "/operations/sample/donation-match"
+  },
+  {
+    "group": "dev",
+    "slug": "patchpreview",
+    "name": "PatchPreview",
+    "description": "Safely rehearse a bounded sequence of JSON Pointer add, remove, replace and test operations. Review the resulting document and operation timeline without touching a file.",
+    "route": "/dev/apps/patchpreview",
+    "api": "/dev/api/patchpreview",
+    "fixture_route": "/dev/sample/patchpreview"
+  },
+  {
+    "group": "dev",
+    "slug": "tokenbucket",
+    "name": "TokenBucket Atelier",
+    "description": "Inspect refill, token spending and accept/deny decisions over a synthetic single-client event timeline.",
+    "route": "/dev/apps/tokenbucket",
+    "api": "/dev/api/tokenbucket",
+    "fixture_route": "/dev/sample/tokenbucket"
+  },
+  {
+    "group": "dev",
+    "slug": "typeroute",
+    "name": "TypeRoute",
+    "description": "Define a bounded TypeScript-style discriminated union and validate synthetic example objects against its required fields and primitive or array types; generate an inert type declaration.",
+    "route": "/dev/apps/typeroute",
+    "api": "/dev/api/typeroute",
+    "fixture_route": "/dev/sample/typeroute"
+  },
+  {
+    "group": "dev",
+    "slug": "unicodecontour",
+    "name": "UnicodeContour",
+    "description": "Compare canonical and compatibility Unicode normalization forms, show escaped characters and code points, and inspect byte counts. Text is synthetic and never interpreted as code.",
+    "route": "/dev/apps/unicodecontour",
+    "api": "/dev/api/unicodecontour",
+    "fixture_route": "/dev/sample/unicodecontour"
+  }
+]

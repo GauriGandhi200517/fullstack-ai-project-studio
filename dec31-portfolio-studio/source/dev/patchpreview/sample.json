@@ -1,0 +1,31 @@
+{
+  "document": {
+    "project": "demo",
+    "labels": [
+      "alpha"
+    ],
+    "enabled": false
+  },
+  "operations": [
+    {
+      "op": "test",
+      "path": "/enabled",
+      "value": false
+    },
+    {
+      "op": "add",
+      "path": "/labels/-",
+      "value": "review"
+    },
+    {
+      "op": "replace",
+      "path": "/enabled",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/owner~1team",
+      "value": "studio"
+    }
+  ]
+}

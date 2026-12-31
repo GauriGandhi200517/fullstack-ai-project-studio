@@ -1,0 +1,26 @@
+[
+  {
+    "name": "PatchPreview",
+    "slug": "patchpreview",
+    "purpose": "Safely rehearse a bounded sequence of JSON Pointer add, remove, replace and test operations. Review the resulting document and operation timeline without touching a file.",
+    "category": "Document tools"
+  },
+  {
+    "name": "TokenBucket Atelier",
+    "slug": "tokenbucket",
+    "purpose": "Inspect refill, token spending and accept/deny decisions over a synthetic single-client event timeline.",
+    "category": "Reliability tools"
+  },
+  {
+    "name": "TypeRoute",
+    "slug": "typeroute",
+    "purpose": "Define a bounded TypeScript-style discriminated union and validate synthetic example objects against its required fields and primitive or array types; generate an inert type declaration.",
+    "category": "Type modeling"
+  },
+  {
+    "name": "UnicodeContour",
+    "slug": "unicodecontour",
+    "purpose": "Compare canonical and compatibility Unicode normalization forms, show escaped characters and code points, and inspect byte counts. Text is synthetic and never interpreted as code.",
+    "category": "Text engineering"
+  }
+]

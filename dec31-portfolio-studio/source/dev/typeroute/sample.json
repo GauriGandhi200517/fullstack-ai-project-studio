@@ -1,0 +1,35 @@
+{
+  "discriminator": "kind",
+  "variants": {
+    "created": {
+      "id": "string",
+      "count": "number"
+    },
+    "deleted": {
+      "id": "string",
+      "hard": "boolean"
+    },
+    "tagged": {
+      "tags": "string[]"
+    }
+  },
+  "examples": [
+    {
+      "kind": "created",
+      "id": "demo",
+      "count": 2
+    },
+    {
+      "kind": "deleted",
+      "id": "demo",
+      "hard": "false"
+    },
+    {
+      "kind": "tagged",
+      "tags": [
+        "demo",
+        "test"
+      ]
+    }
+  ]
+}
