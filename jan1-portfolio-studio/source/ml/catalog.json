@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "decision-tariff",
+    "name": "DecisionTariff",
+    "subtitle": "Choose multiclass actions using expected costs",
+    "purpose": "Compare maximum-probability choices with expected-loss-minimizing actions using supplied calibrated probabilities and cost matrix.",
+    "accent": "#37b8a5",
+    "dark": "#093b37",
+    "marker": "DT",
+    "title": "DecisionTariff | Multiclass expected cost"
+  },
+  {
+    "slug": "residual-pulse",
+    "name": "ResidualPulse",
+    "subtitle": "Detect structure left in forecast errors",
+    "purpose": "Compute residual accuracy summaries and lag autocorrelations to spot serial dependence in supplied forecasts.",
+    "accent": "#7bc0ff",
+    "dark": "#1f354e",
+    "marker": "RP",
+    "title": "ResidualPulse | Forecast residual diagnostics"
+  },
+  {
+    "slug": "coalition-credit",
+    "name": "CoalitionCredit",
+    "subtitle": "Allocate marginal credit across feature coalitions",
+    "purpose": "Evaluate exact Shapley feature contributions for supplied complete coalition scores, using transparent enumeration.",
+    "accent": "#9ea7ff",
+    "dark": "#342d63",
+    "marker": "CC",
+    "title": "CoalitionCredit | Shapley contribution workbench"
+  },
+  {
+    "slug": "axis-rotate",
+    "name": "AxisRotate",
+    "subtitle": "Turn correlated coordinates into principal axes",
+    "purpose": "Perform closed-form two-dimensional covariance PCA and show loadings, variance share and projected coordinates.",
+    "accent": "#d7c86d",
+    "dark": "#454015",
+    "marker": "AR",
+    "title": "AxisRotate | Principal component transform"
+  }
+]

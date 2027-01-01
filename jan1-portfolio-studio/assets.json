@@ -1,0 +1,187 @@
+{
+  "/business/apps/consent-ledger": {
+    "file": "source/business/consent-ledger.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/business/apps/touchpoint-weight": {
+    "file": "source/business/touchpoint-weight.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/business/apps/account-canopy": {
+    "file": "source/business/account-canopy.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/business/apps/cost-center-split": {
+    "file": "source/business/cost-center-split.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/business/style.css": {
+    "file": "source/business/style.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": false
+  },
+  "/business/app.js": {
+    "file": "source/business/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/apps/page-chain": {
+    "file": "source/eng/page-chain.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/apps/struct-layout": {
+    "file": "source/eng/struct-layout.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/apps/query-depth": {
+    "file": "source/eng/query-depth.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/apps/contract-diff": {
+    "file": "source/eng/contract-diff.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/app.css": {
+    "file": "source/eng/app.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": false
+  },
+  "/eng/app.js": {
+    "file": "source/eng/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": false
+  },
+  "/ml/apps/decision-tariff": {
+    "file": "source/ml/decision-tariff.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/apps/residual-pulse": {
+    "file": "source/ml/residual-pulse.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/apps/coalition-credit": {
+    "file": "source/ml/coalition-credit.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/apps/axis-rotate": {
+    "file": "source/ml/axis-rotate.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/style.css": {
+    "file": "source/ml/style.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/app.js": {
+    "file": "source/ml/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": true
+  },
+  "/ml/catalog": {
+    "file": "source/ml/catalog.json",
+    "type": "application/json; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/apps/container-loop": {
+    "file": "source/ops/container-loop.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/apps/queue-crew": {
+    "file": "source/ops/queue-crew.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/apps/slot-rank": {
+    "file": "source/ops/slot-rank.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/apps/case-pack-ledger": {
+    "file": "source/ops/case-pack-ledger.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/static/app.css": {
+    "file": "source/ops/static/app.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": false
+  },
+  "/ops/static/app.js": {
+    "file": "source/ops/static/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/apps/credit-equiv": {
+    "file": "source/learning/credit-equiv.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/apps/argument-lattice": {
+    "file": "source/learning/argument-lattice.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/apps/span-review": {
+    "file": "source/learning/span-review.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/apps/method-matrix": {
+    "file": "source/learning/method-matrix.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/static/style.css": {
+    "file": "source/learning/static/style.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": false
+  },
+  "/learning/static/app.js": {
+    "file": "source/learning/static/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/apps/printfold": {
+    "file": "source/design/printfold.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/apps/rasterpress": {
+    "file": "source/design/rasterpress.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/apps/captionspan": {
+    "file": "source/design/captionspan.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/apps/brandlexicon": {
+    "file": "source/design/brandlexicon.html",
+    "type": "text/html; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/style.css": {
+    "file": "source/design/style.css",
+    "type": "text/css; charset=utf-8",
+    "inline_style": false
+  },
+  "/design/app.js": {
+    "file": "source/design/app.js",
+    "type": "text/javascript; charset=utf-8",
+    "inline_style": false
+  }
+}

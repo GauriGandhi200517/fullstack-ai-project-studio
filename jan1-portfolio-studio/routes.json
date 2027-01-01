@@ -1,0 +1,3260 @@
+[
+  {
+    "group": "business",
+    "slug": "consent-ledger",
+    "name": "ConsentLedger",
+    "description": "Review dated consent-grant and withdrawal evidence by contact and purpose, with no-evidence gaps explicitly surfaced.",
+    "route": "/business/apps/consent-ledger",
+    "api": "/business/api/consent-ledger",
+    "fixture_route": "/business/sample/consent-ledger",
+    "fixture": {
+      "as_of": "2027-01-01",
+      "checks": [
+        {
+          "contact": "C-100",
+          "purpose": "Newsletter"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter"
+        },
+        {
+          "contact": "C-300",
+          "purpose": "Product updates"
+        }
+      ],
+      "events": [
+        {
+          "contact": "C-100",
+          "purpose": "Newsletter",
+          "date": "2026-12-01",
+          "event": "grant",
+          "evidence": "SYN-001"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter",
+          "date": "2026-12-01",
+          "event": "grant",
+          "evidence": "SYN-002"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter",
+          "date": "2026-12-30",
+          "event": "withdraw",
+          "evidence": "SYN-003"
+        }
+      ]
+    },
+    "sample_data": {
+      "as_of": "2027-01-01",
+      "checks": [
+        {
+          "contact": "C-100",
+          "purpose": "Newsletter"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter"
+        },
+        {
+          "contact": "C-300",
+          "purpose": "Product updates"
+        }
+      ],
+      "events": [
+        {
+          "contact": "C-100",
+          "purpose": "Newsletter",
+          "date": "2026-12-01",
+          "event": "grant",
+          "evidence": "SYN-001"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter",
+          "date": "2026-12-01",
+          "event": "grant",
+          "evidence": "SYN-002"
+        },
+        {
+          "contact": "C-200",
+          "purpose": "Newsletter",
+          "date": "2026-12-30",
+          "event": "withdraw",
+          "evidence": "SYN-003"
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Grant recorded": 1,
+        "Withdrawn": 1,
+        "No evidence": 1
+      },
+      "columns": [
+        "Contact",
+        "Purpose",
+        "Evidence state",
+        "Latest date",
+        "Reference"
+      ],
+      "rows": [
+        [
+          "C-100",
+          "Newsletter",
+          "Grant recorded",
+          "2026-12-01",
+          "SYN-001"
+        ],
+        [
+          "C-200",
+          "Newsletter",
+          "Withdrawn",
+          "2026-12-30",
+          "SYN-003"
+        ],
+        [
+          "C-300",
+          "Product updates",
+          "No evidence",
+          "—",
+          "—"
+        ]
+      ],
+      "note": "Evidence review only, not a legal consent determination or permission to contact anyone."
+    },
+    "limit": 65536,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "business",
+    "slug": "touchpoint-weight",
+    "name": "TouchpointWeight",
+    "description": "Compare deterministic first-touch, last-touch, linear and position-based attribution on ordered synthetic conversion paths.",
+    "route": "/business/apps/touchpoint-weight",
+    "api": "/business/api/touchpoint-weight",
+    "fixture_route": "/business/sample/touchpoint-weight",
+    "fixture": {
+      "method": "position",
+      "conversions": [
+        {
+          "id": "CV-01",
+          "value": "125.01",
+          "touches": [
+            "Search",
+            "Newsletter",
+            "Referral"
+          ]
+        },
+        {
+          "id": "CV-02",
+          "value": "80.00",
+          "touches": [
+            "Search",
+            "Search"
+          ]
+        },
+        {
+          "id": "CV-03",
+          "value": "45.05",
+          "touches": [
+            "Referral"
+          ]
+        }
+      ]
+    },
+    "sample_data": {
+      "method": "position",
+      "conversions": [
+        {
+          "id": "CV-01",
+          "value": "125.01",
+          "touches": [
+            "Search",
+            "Newsletter",
+            "Referral"
+          ]
+        },
+        {
+          "id": "CV-02",
+          "value": "80.00",
+          "touches": [
+            "Search",
+            "Search"
+          ]
+        },
+        {
+          "id": "CV-03",
+          "value": "45.05",
+          "touches": [
+            "Referral"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Conversions": 3,
+        "Conversion value": "250.06",
+        "Allocated value": "250.06"
+      },
+      "columns": [
+        "Channel",
+        "Allocated value",
+        "Recorded touches"
+      ],
+      "rows": [
+        [
+          "Search",
+          "130.01",
+          3
+        ],
+        [
+          "Referral",
+          "95.05",
+          2
+        ],
+        [
+          "Newsletter",
+          "25.00",
+          1
+        ]
+      ],
+      "note": "Heuristic attribution, not causal measurement. Position-based uses 40% each at first and last, 20% among middle; one/two touches share equally."
+    },
+    "limit": 65536,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "business",
+    "slug": "account-canopy",
+    "name": "AccountCanopy",
+    "description": "Validate an account hierarchy, aggregate probability-weighted opportunities through its parent chain and reveal unassigned account owners.",
+    "route": "/business/apps/account-canopy",
+    "api": "/business/api/account-canopy",
+    "fixture_route": "/business/sample/account-canopy",
+    "fixture": {
+      "accounts": [
+        {
+          "id": "ParentCo",
+          "parent": null,
+          "owner": "Team A"
+        },
+        {
+          "id": "North",
+          "parent": "ParentCo",
+          "owner": "Team B"
+        },
+        {
+          "id": "South",
+          "parent": "ParentCo",
+          "owner": null
+        },
+        {
+          "id": "North Retail",
+          "parent": "North",
+          "owner": "Team B"
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "OP-1",
+          "account": "North Retail",
+          "value": "20000",
+          "probability_percent": "40"
+        },
+        {
+          "id": "OP-2",
+          "account": "South",
+          "value": "15000",
+          "probability_percent": "60"
+        }
+      ]
+    },
+    "sample_data": {
+      "accounts": [
+        {
+          "id": "ParentCo",
+          "parent": null,
+          "owner": "Team A"
+        },
+        {
+          "id": "North",
+          "parent": "ParentCo",
+          "owner": "Team B"
+        },
+        {
+          "id": "South",
+          "parent": "ParentCo",
+          "owner": null
+        },
+        {
+          "id": "North Retail",
+          "parent": "North",
+          "owner": "Team B"
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "OP-1",
+          "account": "North Retail",
+          "value": "20000",
+          "probability_percent": "40"
+        },
+        {
+          "id": "OP-2",
+          "account": "South",
+          "value": "15000",
+          "probability_percent": "60"
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Accounts": 4,
+        "Weighted total": "17,000.00",
+        "Unassigned accounts": 1
+      },
+      "columns": [
+        "Account",
+        "Parent",
+        "Owner",
+        "Depth",
+        "Direct weighted",
+        "Rolled up",
+        "Opportunities"
+      ],
+      "rows": [
+        [
+          "ParentCo",
+          "Root",
+          "Team A",
+          0,
+          "0.00",
+          "17,000.00",
+          2
+        ],
+        [
+          "North",
+          "ParentCo",
+          "Team B",
+          1,
+          "0.00",
+          "8,000.00",
+          1
+        ],
+        [
+          "North Retail",
+          "North",
+          "Team B",
+          2,
+          "8,000.00",
+          "8,000.00",
+          1
+        ],
+        [
+          "South",
+          "ParentCo",
+          "Unassigned",
+          1,
+          "9,000.00",
+          "9,000.00",
+          1
+        ]
+      ],
+      "note": "Synthetic CRM hierarchy planning. Weighted values are arithmetic estimates, not guaranteed revenue. Do not sum roll-up rows together."
+    },
+    "limit": 65536,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "business",
+    "slug": "cost-center-split",
+    "name": "CostCenterSplit",
+    "description": "Allocate a shared expense pool across cost centers by explicit driver weights, preserving every cent with largest-remainder allocation.",
+    "route": "/business/apps/cost-center-split",
+    "api": "/business/api/cost-center-split",
+    "fixture_route": "/business/sample/cost-center-split",
+    "fixture": {
+      "shared_cost": "1000.01",
+      "driver": "Support hours",
+      "centers": [
+        {
+          "center": "Platform",
+          "units": "120"
+        },
+        {
+          "center": "Services",
+          "units": "90"
+        },
+        {
+          "center": "Operations",
+          "units": "40"
+        }
+      ]
+    },
+    "sample_data": {
+      "shared_cost": "1000.01",
+      "driver": "Support hours",
+      "centers": [
+        {
+          "center": "Platform",
+          "units": "120"
+        },
+        {
+          "center": "Services",
+          "units": "90"
+        },
+        {
+          "center": "Operations",
+          "units": "40"
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Pool": "1,000.01",
+        "Allocated": "1,000.01",
+        "Unallocated": "0.00"
+      },
+      "columns": [
+        "Cost center",
+        "Support hours",
+        "Driver share",
+        "Allocated cost"
+      ],
+      "rows": [
+        [
+          "Platform",
+          "120",
+          "48.00%",
+          "480.01"
+        ],
+        [
+          "Services",
+          "90",
+          "36.00%",
+          "360.00"
+        ],
+        [
+          "Operations",
+          "40",
+          "16.00%",
+          "160.00"
+        ]
+      ],
+      "note": "Illustrative driver allocation; largest-remainder rule preserves every cent, with input order breaking equal ties."
+    },
+    "limit": 65536,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "eng",
+    "slug": "page-chain",
+    "name": "PageChain",
+    "description": "Reconcile a captured cursor-paginated API response against expected record IDs, catching missing, repeated and unexpected records plus cursor loops.",
+    "route": "/eng/apps/page-chain",
+    "api": "/eng/api/page-chain",
+    "fixture_route": "/eng/sample/page-chain",
+    "fixture": {
+      "expected_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "pages": [
+        {
+          "cursor": null,
+          "next_cursor": "c2",
+          "ids": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "cursor": "c2",
+          "next_cursor": null,
+          "ids": [
+            "A2",
+            "A4",
+            "X9"
+          ]
+        }
+      ]
+    },
+    "sample_data": {
+      "expected_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "pages": [
+        {
+          "cursor": null,
+          "next_cursor": "c2",
+          "ids": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "cursor": "c2",
+          "next_cursor": null,
+          "ids": [
+            "A2",
+            "A4",
+            "X9"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Captured records": 5,
+        "Unique records": 4,
+        "Missing IDs": 1,
+        "Repeated IDs": 1,
+        "Unexpected IDs": 1,
+        "Cursor issues": 0
+      },
+      "columns": [
+        "Page",
+        "Request cursor",
+        "Next cursor",
+        "Records",
+        "Check"
+      ],
+      "rows": [
+        [
+          1,
+          "(start)",
+          "c2",
+          2,
+          "OK"
+        ],
+        [
+          2,
+          "c2",
+          "(end)",
+          3,
+          "OK"
+        ]
+      ],
+      "notes": [
+        "Missing: A3",
+        "Repeated: A2",
+        "Unexpected: X9",
+        "Audits supplied captures only; makes no network requests."
+      ]
+    },
+    "limit": 80000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "eng",
+    "slug": "struct-layout",
+    "name": "StructLayout",
+    "description": "Model sequential C-like struct alignment with explicit field sizes, power-of-two alignments and optional packed layout, exposing offsets and internal or trailing padding.",
+    "route": "/eng/apps/struct-layout",
+    "api": "/eng/api/struct-layout",
+    "fixture_route": "/eng/sample/struct-layout",
+    "fixture": {
+      "packed": false,
+      "fields": [
+        {
+          "name": "tag",
+          "size_bytes": 1,
+          "alignment_bytes": 1
+        },
+        {
+          "name": "value",
+          "size_bytes": 8,
+          "alignment_bytes": 8
+        },
+        {
+          "name": "count",
+          "size_bytes": 4,
+          "alignment_bytes": 4
+        },
+        {
+          "name": "flag",
+          "size_bytes": 1,
+          "alignment_bytes": 1
+        }
+      ]
+    },
+    "sample_data": {
+      "packed": false,
+      "fields": [
+        {
+          "name": "tag",
+          "size_bytes": 1,
+          "alignment_bytes": 1
+        },
+        {
+          "name": "value",
+          "size_bytes": 8,
+          "alignment_bytes": 8
+        },
+        {
+          "name": "count",
+          "size_bytes": 4,
+          "alignment_bytes": 4
+        },
+        {
+          "name": "flag",
+          "size_bytes": 1,
+          "alignment_bytes": 1
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Struct size bytes": 24,
+        "Padding bytes": 10,
+        "Alignment bytes": 8,
+        "Tail padding bytes": 3
+      },
+      "columns": [
+        "Field",
+        "Size bytes",
+        "Alignment bytes",
+        "Pad before",
+        "Offset",
+        "End offset"
+      ],
+      "rows": [
+        [
+          "tag",
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "value",
+          8,
+          8,
+          7,
+          8,
+          16
+        ],
+        [
+          "count",
+          4,
+          4,
+          0,
+          16,
+          20
+        ],
+        [
+          "flag",
+          1,
+          1,
+          0,
+          20,
+          21
+        ]
+      ],
+      "notes": [
+        "Illustrative sequential layout with explicitly supplied field size/alignment. Packed mode sets alignment to 1.",
+        "Not a compiler ABI guarantee; excludes bit-fields, unions and platform-specific rules."
+      ]
+    },
+    "limit": 80000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "eng",
+    "slug": "query-depth",
+    "name": "QueryDepth",
+    "description": "Estimate a nested API selection workload by multiplying list bounds down field branches and accumulating weighted cost against a stated budget.",
+    "route": "/eng/apps/query-depth",
+    "api": "/eng/api/query-depth",
+    "fixture_route": "/eng/sample/query-depth",
+    "fixture": {
+      "cost_budget": 250,
+      "selections": [
+        {
+          "field": "teams",
+          "weight": 2,
+          "list_bound": 5,
+          "children": [
+            {
+              "field": "name",
+              "weight": 1
+            },
+            {
+              "field": "members",
+              "weight": 2,
+              "list_bound": 10,
+              "children": [
+                {
+                  "field": "profile",
+                  "weight": 3
+                },
+                {
+                  "field": "projects",
+                  "weight": 2,
+                  "list_bound": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "field": "status",
+          "weight": 1
+        }
+      ]
+    },
+    "sample_data": {
+      "cost_budget": 250,
+      "selections": [
+        {
+          "field": "teams",
+          "weight": 2,
+          "list_bound": 5,
+          "children": [
+            {
+              "field": "name",
+              "weight": 1
+            },
+            {
+              "field": "members",
+              "weight": 2,
+              "list_bound": 10,
+              "children": [
+                {
+                  "field": "profile",
+                  "weight": 3
+                },
+                {
+                  "field": "projects",
+                  "weight": 2,
+                  "list_bound": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "field": "status",
+          "weight": 1
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Estimated cost": 666,
+        "Budget": 250,
+        "Status": "Over budget",
+        "Field count": 6,
+        "Maximum depth": 3
+      },
+      "columns": [
+        "Field path",
+        "Depth",
+        "Estimated visits",
+        "Weight",
+        "Cost"
+      ],
+      "rows": [
+        [
+          "teams",
+          1,
+          5,
+          2,
+          10
+        ],
+        [
+          "teams.name",
+          2,
+          5,
+          1,
+          5
+        ],
+        [
+          "teams.members",
+          2,
+          50,
+          2,
+          100
+        ],
+        [
+          "teams.members.profile",
+          3,
+          50,
+          3,
+          150
+        ],
+        [
+          "teams.members.projects",
+          3,
+          200,
+          2,
+          400
+        ],
+        [
+          "status",
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "notes": [
+        "GraphQL-like structured selection estimator; list bounds multiply descendant workload.",
+        "Does not parse or execute GraphQL or access an endpoint. Weights and list sizes are user-supplied assumptions."
+      ]
+    },
+    "limit": 80000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "eng",
+    "slug": "contract-diff",
+    "name": "ContractDiff",
+    "description": "Compare flat before/after API request or response field contracts for type, presence and nullability compatibility shifts.",
+    "route": "/eng/apps/contract-diff",
+    "api": "/eng/api/contract-diff",
+    "fixture_route": "/eng/sample/contract-diff",
+    "fixture": {
+      "direction": "request",
+      "old": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": false,
+          "nullable": true
+        },
+        {
+          "name": "level",
+          "type": "integer",
+          "required": false,
+          "nullable": false
+        }
+      ],
+      "new": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "required": false,
+          "nullable": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        }
+      ]
+    },
+    "sample_data": {
+      "direction": "request",
+      "old": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": false,
+          "nullable": true
+        },
+        {
+          "name": "level",
+          "type": "integer",
+          "required": false,
+          "nullable": false
+        }
+      ],
+      "new": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        {
+          "name": "level",
+          "type": "number",
+          "required": false,
+          "nullable": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": true,
+          "nullable": false
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Changed fields": 3,
+        "Breaking changes": 3,
+        "Review changes": 0,
+        "Direction": "request"
+      },
+      "columns": [
+        "Field",
+        "Before",
+        "After",
+        "Change",
+        "Assessment"
+      ],
+      "rows": [
+        [
+          "comment",
+          "string, optional, nullable",
+          "string, required, non-null",
+          "Required changed; Nullability changed",
+          "Breaking"
+        ],
+        [
+          "level",
+          "integer, optional, non-null",
+          "number, optional, non-null",
+          "Type changed",
+          "Breaking"
+        ],
+        [
+          "region",
+          "—",
+          "string, required, non-null",
+          "Field added",
+          "Breaking"
+        ]
+      ],
+      "notes": [
+        "Conservative flat-field compatibility heuristic. Request checks old clients against new server validation; response checks new server output against old clients.",
+        "Additional response fields require review for strict decoders; no schema parsing, nested contracts, enum constraints or network calls."
+      ]
+    },
+    "limit": 80000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "ml",
+    "slug": "decision-tariff",
+    "name": "DecisionTariff",
+    "description": "Compare maximum-probability choices with expected-loss-minimizing actions using supplied calibrated probabilities and cost matrix.",
+    "route": "/ml/apps/decision-tariff",
+    "api": "/ml/api/decision-tariff",
+    "fixture_route": "/ml/sample/decision-tariff",
+    "fixture": {
+      "classes": [
+        "Routine",
+        "Review",
+        "Urgent"
+      ],
+      "costs": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          5,
+          0,
+          2
+        ],
+        [
+          100,
+          15,
+          0
+        ]
+      ],
+      "predictions": [
+        {
+          "item": "Sample A",
+          "probabilities": [
+            0.82,
+            0.15,
+            0.03
+          ]
+        },
+        {
+          "item": "Sample B",
+          "probabilities": [
+            0.3,
+            0.6,
+            0.1
+          ]
+        },
+        {
+          "item": "Sample C",
+          "probabilities": [
+            0.03,
+            0.07,
+            0.9
+          ]
+        }
+      ]
+    },
+    "sample_data": {
+      "input": {
+        "classes": [
+          "Routine",
+          "Review",
+          "Urgent"
+        ],
+        "costs": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            5,
+            0,
+            2
+          ],
+          [
+            100,
+            15,
+            0
+          ]
+        ],
+        "predictions": [
+          {
+            "item": "Sample A",
+            "probabilities": [
+              0.82,
+              0.15,
+              0.03
+            ]
+          },
+          {
+            "item": "Sample B",
+            "probabilities": [
+              0.3,
+              0.6,
+              0.1
+            ]
+          },
+          {
+            "item": "Sample C",
+            "probabilities": [
+              0.03,
+              0.07,
+              0.9
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "metrics": {
+          "Items": 3,
+          "Different decision count": 1,
+          "Total expected cost avoided": 2.48
+        },
+        "table": {
+          "columns": [
+            "Item",
+            "Most likely class",
+            "Minimum cost action",
+            "Argmax cost",
+            "Minimum cost",
+            "Expected saving"
+          ],
+          "rows": [
+            [
+              "Sample A",
+              "Routine",
+              "Review",
+              3.75,
+              1.27,
+              2.48
+            ],
+            [
+              "Sample B",
+              "Review",
+              "Review",
+              1.8,
+              1.8,
+              0.0
+            ],
+            [
+              "Sample C",
+              "Urgent",
+              "Urgent",
+              0.26,
+              0.26,
+              0.0
+            ]
+          ]
+        },
+        "note": "Expected loss uses rows as actual classes and columns as actions. It assumes calibrated probabilities and supplied costs; it does not estimate true costs or train a classifier.",
+        "chart": [
+          [
+            "Routine",
+            0
+          ],
+          [
+            "Review",
+            2
+          ],
+          [
+            "Urgent",
+            1
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "metrics": {
+        "Items": 3,
+        "Different decision count": 1,
+        "Total expected cost avoided": 2.48
+      },
+      "table": {
+        "columns": [
+          "Item",
+          "Most likely class",
+          "Minimum cost action",
+          "Argmax cost",
+          "Minimum cost",
+          "Expected saving"
+        ],
+        "rows": [
+          [
+            "Sample A",
+            "Routine",
+            "Review",
+            3.75,
+            1.27,
+            2.48
+          ],
+          [
+            "Sample B",
+            "Review",
+            "Review",
+            1.8,
+            1.8,
+            0.0
+          ],
+          [
+            "Sample C",
+            "Urgent",
+            "Urgent",
+            0.26,
+            0.26,
+            0.0
+          ]
+        ]
+      },
+      "note": "Expected loss uses rows as actual classes and columns as actions. It assumes calibrated probabilities and supplied costs; it does not estimate true costs or train a classifier.",
+      "chart": [
+        [
+          "Routine",
+          0
+        ],
+        [
+          "Review",
+          2
+        ],
+        [
+          "Urgent",
+          1
+        ]
+      ]
+    },
+    "limit": 36000,
+    "registry": "FUNCTIONS"
+  },
+  {
+    "group": "ml",
+    "slug": "residual-pulse",
+    "name": "ResidualPulse",
+    "description": "Compute residual accuracy summaries and lag autocorrelations to spot serial dependence in supplied forecasts.",
+    "route": "/ml/apps/residual-pulse",
+    "api": "/ml/api/residual-pulse",
+    "fixture_route": "/ml/sample/residual-pulse",
+    "fixture": {
+      "observed": [
+        12,
+        11,
+        17,
+        15,
+        22,
+        20,
+        26,
+        24
+      ],
+      "predicted": [
+        10,
+        12,
+        14,
+        16,
+        20,
+        21,
+        24,
+        25
+      ],
+      "max_lag": 4
+    },
+    "sample_data": {
+      "input": {
+        "observed": [
+          12,
+          11,
+          17,
+          15,
+          22,
+          20,
+          26,
+          24
+        ],
+        "predicted": [
+          10,
+          12,
+          14,
+          16,
+          20,
+          21,
+          24,
+          25
+        ],
+        "max_lag": 4
+      },
+      "expected": {
+        "metrics": {
+          "Mean error": 0.625,
+          "MAE": 1.625,
+          "RMSE": 1.767767
+        },
+        "table": {
+          "columns": [
+            "Lag",
+            "Sample autocorrelation"
+          ],
+          "rows": [
+            [
+              1,
+              -0.863571
+            ],
+            [
+              2,
+              0.747143
+            ],
+            [
+              3,
+              -0.585
+            ],
+            [
+              4,
+              0.477143
+            ]
+          ]
+        },
+        "note": "Centered residual autocorrelation uses the whole-series variance denominator. Null correlation indicates constant residuals; a nonzero lag suggests dependence but is not a formal significance test.",
+        "chart": [
+          [
+            "Lag 1",
+            -0.863571
+          ],
+          [
+            "Lag 2",
+            0.747143
+          ],
+          [
+            "Lag 3",
+            -0.585
+          ],
+          [
+            "Lag 4",
+            0.477143
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "metrics": {
+        "Mean error": 0.625,
+        "MAE": 1.625,
+        "RMSE": 1.767767
+      },
+      "table": {
+        "columns": [
+          "Lag",
+          "Sample autocorrelation"
+        ],
+        "rows": [
+          [
+            1,
+            -0.863571
+          ],
+          [
+            2,
+            0.747143
+          ],
+          [
+            3,
+            -0.585
+          ],
+          [
+            4,
+            0.477143
+          ]
+        ]
+      },
+      "note": "Centered residual autocorrelation uses the whole-series variance denominator. Null correlation indicates constant residuals; a nonzero lag suggests dependence but is not a formal significance test.",
+      "chart": [
+        [
+          "Lag 1",
+          -0.863571
+        ],
+        [
+          "Lag 2",
+          0.747143
+        ],
+        [
+          "Lag 3",
+          -0.585
+        ],
+        [
+          "Lag 4",
+          0.477143
+        ]
+      ]
+    },
+    "limit": 36000,
+    "registry": "FUNCTIONS"
+  },
+  {
+    "group": "ml",
+    "slug": "coalition-credit",
+    "name": "CoalitionCredit",
+    "description": "Evaluate exact Shapley feature contributions for supplied complete coalition scores, using transparent enumeration.",
+    "route": "/ml/apps/coalition-credit",
+    "api": "/ml/api/coalition-credit",
+    "fixture_route": "/ml/sample/coalition-credit",
+    "fixture": {
+      "features": [
+        "Signal A",
+        "Signal B",
+        "Signal C"
+      ],
+      "coalition_scores": {
+        "000": 0,
+        "001": 1,
+        "010": 2,
+        "011": 3,
+        "100": 4,
+        "101": 5,
+        "110": 9,
+        "111": 10
+      }
+    },
+    "sample_data": {
+      "input": {
+        "features": [
+          "Signal A",
+          "Signal B",
+          "Signal C"
+        ],
+        "coalition_scores": {
+          "000": 0,
+          "001": 1,
+          "010": 2,
+          "011": 3,
+          "100": 4,
+          "101": 5,
+          "110": 9,
+          "111": 10
+        }
+      },
+      "expected": {
+        "metrics": {
+          "Baseline score": 0.0,
+          "All-feature score": 10.0,
+          "Total contribution": 10.0
+        },
+        "table": {
+          "columns": [
+            "Feature",
+            "Exact Shapley contribution"
+          ],
+          "rows": [
+            [
+              "Signal A",
+              5.5
+            ],
+            [
+              "Signal B",
+              3.5
+            ],
+            [
+              "Signal C",
+              1.0
+            ]
+          ]
+        },
+        "note": "Exact cooperative-game Shapley values for the supplied coalition scores, not SHAP inference on an arbitrary trained model. Score units are preserved.",
+        "chart": [
+          [
+            "Signal A",
+            5.5
+          ],
+          [
+            "Signal B",
+            3.5
+          ],
+          [
+            "Signal C",
+            1.0
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "metrics": {
+        "Baseline score": 0.0,
+        "All-feature score": 10.0,
+        "Total contribution": 10.0
+      },
+      "table": {
+        "columns": [
+          "Feature",
+          "Exact Shapley contribution"
+        ],
+        "rows": [
+          [
+            "Signal A",
+            5.5
+          ],
+          [
+            "Signal B",
+            3.5
+          ],
+          [
+            "Signal C",
+            1.0
+          ]
+        ]
+      },
+      "note": "Exact cooperative-game Shapley values for the supplied coalition scores, not SHAP inference on an arbitrary trained model. Score units are preserved.",
+      "chart": [
+        [
+          "Signal A",
+          5.5
+        ],
+        [
+          "Signal B",
+          3.5
+        ],
+        [
+          "Signal C",
+          1.0
+        ]
+      ]
+    },
+    "limit": 36000,
+    "registry": "FUNCTIONS"
+  },
+  {
+    "group": "ml",
+    "slug": "axis-rotate",
+    "name": "AxisRotate",
+    "description": "Perform closed-form two-dimensional covariance PCA and show loadings, variance share and projected coordinates.",
+    "route": "/ml/apps/axis-rotate",
+    "api": "/ml/api/axis-rotate",
+    "fixture_route": "/ml/sample/axis-rotate",
+    "fixture": {
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    "sample_data": {
+      "input": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "expected": {
+        "metrics": {
+          "PC1 variance ratio": 1,
+          "PC1 x loading": 0.707107,
+          "PC1 y loading": 0.707107
+        },
+        "table": {
+          "columns": [
+            "Point",
+            "Centered x",
+            "Centered y",
+            "PC1 score",
+            "PC2 score"
+          ],
+          "rows": [
+            [
+              1,
+              -2.0,
+              -2.0,
+              -2.828427,
+              -0.0
+            ],
+            [
+              2,
+              -1.0,
+              -1.0,
+              -1.414214,
+              -0.0
+            ],
+            [
+              3,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              4,
+              1.0,
+              1.0,
+              1.414214,
+              0.0
+            ],
+            [
+              5,
+              2.0,
+              2.0,
+              2.828427,
+              0.0
+            ]
+          ]
+        },
+        "note": "Sample covariance PCA for two numeric dimensions; features are centered, not automatically standardized. Axis orientation is arbitrary for isotropic points.",
+        "chart": [
+          [
+            "1",
+            -2.828427
+          ],
+          [
+            "2",
+            -1.414214
+          ],
+          [
+            "3",
+            0.0
+          ],
+          [
+            "4",
+            1.414214
+          ],
+          [
+            "5",
+            2.828427
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "metrics": {
+        "PC1 variance ratio": 1,
+        "PC1 x loading": 0.707107,
+        "PC1 y loading": 0.707107
+      },
+      "table": {
+        "columns": [
+          "Point",
+          "Centered x",
+          "Centered y",
+          "PC1 score",
+          "PC2 score"
+        ],
+        "rows": [
+          [
+            1,
+            -2.0,
+            -2.0,
+            -2.828427,
+            -0.0
+          ],
+          [
+            2,
+            -1.0,
+            -1.0,
+            -1.414214,
+            -0.0
+          ],
+          [
+            3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            4,
+            1.0,
+            1.0,
+            1.414214,
+            0.0
+          ],
+          [
+            5,
+            2.0,
+            2.0,
+            2.828427,
+            0.0
+          ]
+        ]
+      },
+      "note": "Sample covariance PCA for two numeric dimensions; features are centered, not automatically standardized. Axis orientation is arbitrary for isotropic points.",
+      "chart": [
+        [
+          "1",
+          -2.828427
+        ],
+        [
+          "2",
+          -1.414214
+        ],
+        [
+          "3",
+          0.0
+        ],
+        [
+          "4",
+          1.414214
+        ],
+        [
+          "5",
+          2.828427
+        ]
+      ]
+    },
+    "limit": 36000,
+    "registry": "FUNCTIONS"
+  },
+  {
+    "group": "ops",
+    "slug": "container-loop",
+    "name": "ContainerLoop",
+    "description": "Reconstruct completed and outstanding returnable-container circulation cycles from synthetic checkout and return events. Inspect duration and invalid transitions.",
+    "route": "/ops/apps/container-loop",
+    "api": "/ops/api/container-loop",
+    "fixture_route": "/ops/sample/container-loop",
+    "fixture": {
+      "as_of_day": 20,
+      "events": [
+        {
+          "container": "Crate-1",
+          "day": 1,
+          "event": "checkout"
+        },
+        {
+          "container": "Crate-1",
+          "day": 5,
+          "event": "return"
+        },
+        {
+          "container": "Crate-1",
+          "day": 8,
+          "event": "checkout"
+        },
+        {
+          "container": "Crate-1",
+          "day": 14,
+          "event": "return"
+        },
+        {
+          "container": "Crate-2",
+          "day": 10,
+          "event": "checkout"
+        },
+        {
+          "container": "Crate-3",
+          "day": 2,
+          "event": "return"
+        }
+      ]
+    },
+    "sample_data": {
+      "name": "ContainerLoop",
+      "tagline": "Returnable container cycle explorer",
+      "purpose": "Reconstruct completed and outstanding returnable-container circulation cycles from synthetic checkout and return events. Inspect duration and invalid transitions.",
+      "params": [
+        {
+          "key": "as_of_day",
+          "label": "Observation day",
+          "type": "number",
+          "step": 1
+        }
+      ],
+      "groups": [
+        {
+          "key": "events",
+          "label": "Circulation events",
+          "fields": [
+            {
+              "key": "container",
+              "label": "Container ID",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "day",
+              "label": "Day",
+              "type": "number",
+              "step": 1
+            },
+            {
+              "key": "event",
+              "label": "Event (checkout or return)",
+              "type": "text",
+              "step": 1
+            }
+          ]
+        }
+      ],
+      "sample": {
+        "as_of_day": 20,
+        "events": [
+          {
+            "container": "Crate-1",
+            "day": 1,
+            "event": "checkout"
+          },
+          {
+            "container": "Crate-1",
+            "day": 5,
+            "event": "return"
+          },
+          {
+            "container": "Crate-1",
+            "day": 8,
+            "event": "checkout"
+          },
+          {
+            "container": "Crate-1",
+            "day": 14,
+            "event": "return"
+          },
+          {
+            "container": "Crate-2",
+            "day": 10,
+            "event": "checkout"
+          },
+          {
+            "container": "Crate-3",
+            "day": 2,
+            "event": "return"
+          }
+        ]
+      },
+      "color": "indigo"
+    },
+    "expected": {
+      "summary": {
+        "Container IDs": 3,
+        "Completed cycles": 2,
+        "Average completed days": 5.0,
+        "Currently checked out": 1,
+        "Transition errors": 1
+      },
+      "columns": [
+        "Container ID",
+        "Completed cycles",
+        "Mean duration days",
+        "State",
+        "Open cycle age days",
+        "Invalid transitions"
+      ],
+      "rows": [
+        [
+          "Crate-1",
+          2,
+          5.0,
+          "Available",
+          "—",
+          0
+        ],
+        [
+          "Crate-2",
+          0,
+          "—",
+          "Out",
+          10,
+          0
+        ],
+        [
+          "Crate-3",
+          0,
+          "—",
+          "Available",
+          "—",
+          1
+        ]
+      ],
+      "note": "Fictional circulation event stream; stable same-day input order. Duplicate checkout or unmatched return flags are ignored, not silently repaired. No custody/location or external tracking."
+    },
+    "limit": 131072,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "ops",
+    "slug": "queue-crew",
+    "name": "QueueCrew",
+    "description": "Explore synthetic service demand and agent-count scenarios using Erlang C queueing probabilities, waiting times and target attainment.",
+    "route": "/ops/apps/queue-crew",
+    "api": "/ops/api/queue-crew",
+    "fixture_route": "/ops/sample/queue-crew",
+    "fixture": {
+      "arrivals": 24,
+      "service_minutes": 5,
+      "target_seconds": 30,
+      "target_percent": 85,
+      "max_agents": 8
+    },
+    "sample_data": {
+      "name": "QueueCrew",
+      "tagline": "Erlang C service capacity explorer",
+      "purpose": "Explore synthetic service demand and agent-count scenarios using Erlang C queueing probabilities, waiting times and target attainment.",
+      "params": [
+        {
+          "key": "arrivals",
+          "label": "Arrivals/hour",
+          "type": "number",
+          "step": 0.1
+        },
+        {
+          "key": "service_minutes",
+          "label": "Mean handling minutes",
+          "type": "number",
+          "step": 0.1
+        },
+        {
+          "key": "target_seconds",
+          "label": "Target wait seconds",
+          "type": "number",
+          "step": 1
+        },
+        {
+          "key": "target_percent",
+          "label": "Target service %",
+          "type": "number",
+          "step": 0.1
+        },
+        {
+          "key": "max_agents",
+          "label": "Max tested agents",
+          "type": "number",
+          "step": 1
+        }
+      ],
+      "groups": [],
+      "sample": {
+        "arrivals": 24,
+        "service_minutes": 5,
+        "target_seconds": 30,
+        "target_percent": 85,
+        "max_agents": 8
+      },
+      "color": "teal"
+    },
+    "expected": {
+      "summary": {
+        "Offered load (Erlangs)": 2.0,
+        "First stable count": 3,
+        "Minimum in tested range": 4,
+        "Target service %": 85.0
+      },
+      "columns": [
+        "Agents",
+        "Utilization %",
+        "Wait probability %",
+        "Mean wait min",
+        "Within target %"
+      ],
+      "rows": [
+        [
+          1,
+          200.0,
+          "Unstable",
+          "—",
+          "—"
+        ],
+        [
+          2,
+          100.0,
+          "Unstable",
+          "—",
+          "—"
+        ],
+        [
+          3,
+          66.67,
+          44.4444,
+          2.2222,
+          59.785
+        ],
+        [
+          4,
+          50.0,
+          17.3913,
+          0.4348,
+          85.7612
+        ],
+        [
+          5,
+          40.0,
+          5.9701,
+          0.0995,
+          95.5772
+        ],
+        [
+          6,
+          33.33,
+          1.8018,
+          0.0225,
+          98.7922
+        ],
+        [
+          7,
+          28.57,
+          0.4811,
+          0.0048,
+          99.7082
+        ],
+        [
+          8,
+          25.0,
+          0.1146,
+          0.001,
+          99.9371
+        ]
+      ],
+      "note": "Erlang C M/M/c stationary queue assumptions: Poisson arrivals, exponential service, identical agents, infinite queue, no abandonment. Scenario exploration only, not staffing instruction."
+    },
+    "limit": 131072,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "ops",
+    "slug": "slot-rank",
+    "name": "SlotRank",
+    "description": "Explore greedy storage assignment based on declared pick frequency, zone compatibility, slot capacity and distance, with transparent unassigned items.",
+    "route": "/ops/apps/slot-rank",
+    "api": "/ops/api/slot-rank",
+    "fixture_route": "/ops/sample/slot-rank",
+    "fixture": {
+      "items": [
+        {
+          "sku": "A-1",
+          "zone": "ambient",
+          "daily_picks": 25,
+          "required_capacity": 4
+        },
+        {
+          "sku": "A-2",
+          "zone": "ambient",
+          "daily_picks": 10,
+          "required_capacity": 3
+        },
+        {
+          "sku": "C-1",
+          "zone": "chill",
+          "daily_picks": 15,
+          "required_capacity": 2
+        },
+        {
+          "sku": "A-3",
+          "zone": "ambient",
+          "daily_picks": 5,
+          "required_capacity": 5
+        }
+      ],
+      "slots": [
+        {
+          "slot": "S1",
+          "zone": "ambient",
+          "distance": 5,
+          "capacity": 4
+        },
+        {
+          "slot": "S2",
+          "zone": "ambient",
+          "distance": 20,
+          "capacity": 5
+        },
+        {
+          "slot": "S3",
+          "zone": "chill",
+          "distance": 8,
+          "capacity": 2
+        }
+      ]
+    },
+    "sample_data": {
+      "name": "SlotRank",
+      "tagline": "Frequency-weighted storage slot explorer",
+      "purpose": "Explore greedy storage assignment based on declared pick frequency, zone compatibility, slot capacity and distance, with transparent unassigned items.",
+      "params": [],
+      "groups": [
+        {
+          "key": "items",
+          "label": "Inventory placement requests",
+          "fields": [
+            {
+              "key": "sku",
+              "label": "SKU",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "zone",
+              "label": "Zone",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "daily_picks",
+              "label": "Daily picks",
+              "type": "number",
+              "step": 0.1
+            },
+            {
+              "key": "required_capacity",
+              "label": "Required capacity",
+              "type": "number",
+              "step": 0.1
+            }
+          ]
+        },
+        {
+          "key": "slots",
+          "label": "Available slots",
+          "fields": [
+            {
+              "key": "slot",
+              "label": "Slot",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "zone",
+              "label": "Zone",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "distance",
+              "label": "One-way distance",
+              "type": "number",
+              "step": 0.1
+            },
+            {
+              "key": "capacity",
+              "label": "Capacity",
+              "type": "number",
+              "step": 0.1
+            }
+          ]
+        }
+      ],
+      "sample": {
+        "items": [
+          {
+            "sku": "A-1",
+            "zone": "ambient",
+            "daily_picks": 25,
+            "required_capacity": 4
+          },
+          {
+            "sku": "A-2",
+            "zone": "ambient",
+            "daily_picks": 10,
+            "required_capacity": 3
+          },
+          {
+            "sku": "C-1",
+            "zone": "chill",
+            "daily_picks": 15,
+            "required_capacity": 2
+          },
+          {
+            "sku": "A-3",
+            "zone": "ambient",
+            "daily_picks": 5,
+            "required_capacity": 5
+          }
+        ],
+        "slots": [
+          {
+            "slot": "S1",
+            "zone": "ambient",
+            "distance": 5,
+            "capacity": 4
+          },
+          {
+            "slot": "S2",
+            "zone": "ambient",
+            "distance": 20,
+            "capacity": 5
+          },
+          {
+            "slot": "S3",
+            "zone": "chill",
+            "distance": 8,
+            "capacity": 2
+          }
+        ]
+      },
+      "color": "amber"
+    },
+    "expected": {
+      "summary": {
+        "Items": 4,
+        "Assigned": 3,
+        "Unassigned": 1,
+        "Expected round-trip distance/day": 890.0
+      },
+      "columns": [
+        "SKU",
+        "Required zone",
+        "Daily picks",
+        "Assigned slot",
+        "One-way distance",
+        "Weighted round-trip distance/day"
+      ],
+      "rows": [
+        [
+          "A-1",
+          "ambient",
+          25.0,
+          "S1",
+          5.0,
+          250.0
+        ],
+        [
+          "C-1",
+          "chill",
+          15.0,
+          "S3",
+          8.0,
+          240.0
+        ],
+        [
+          "A-2",
+          "ambient",
+          10.0,
+          "S2",
+          20.0,
+          400.0
+        ],
+        [
+          "A-3",
+          "ambient",
+          5.0,
+          "Unassigned",
+          "—",
+          "—"
+        ]
+      ],
+      "note": "Greedy frequency-first placement into the nearest compatible unoccupied slot. Declared distance is an abstract proxy, no route planning or guarantee of global optimum; no operational instructions."
+    },
+    "limit": 131072,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "ops",
+    "slug": "case-pack-ledger",
+    "name": "CasePackLedger",
+    "description": "Reconcile integer unit-of-measure quantities with declared case and pallet counts, showing full-pallet/residual-case/loose decomposition and rounding extras.",
+    "route": "/ops/apps/case-pack-ledger",
+    "api": "/ops/api/case-pack-ledger",
+    "fixture_route": "/ops/sample/case-pack-ledger",
+    "fixture": {
+      "items": [
+        {
+          "sku": "P-01",
+          "each_units": 155,
+          "each_per_case": 12,
+          "cases_per_pallet": 10
+        },
+        {
+          "sku": "P-02",
+          "each_units": 96,
+          "each_per_case": 8,
+          "cases_per_pallet": 6
+        },
+        {
+          "sku": "P-03",
+          "each_units": 13,
+          "each_per_case": 6,
+          "cases_per_pallet": 8
+        }
+      ]
+    },
+    "sample_data": {
+      "name": "CasePackLedger",
+      "tagline": "Each • case • pallet conversion",
+      "purpose": "Reconcile integer unit-of-measure quantities with declared case and pallet counts, showing full-pallet/residual-case/loose decomposition and rounding extras.",
+      "params": [],
+      "groups": [
+        {
+          "key": "items",
+          "label": "Packaging count assumptions",
+          "fields": [
+            {
+              "key": "sku",
+              "label": "SKU",
+              "type": "text",
+              "step": 1
+            },
+            {
+              "key": "each_units",
+              "label": "Required each units",
+              "type": "number",
+              "step": 1
+            },
+            {
+              "key": "each_per_case",
+              "label": "Each/case",
+              "type": "number",
+              "step": 1
+            },
+            {
+              "key": "cases_per_pallet",
+              "label": "Cases/pallet",
+              "type": "number",
+              "step": 1
+            }
+          ]
+        }
+      ],
+      "sample": {
+        "items": [
+          {
+            "sku": "P-01",
+            "each_units": 155,
+            "each_per_case": 12,
+            "cases_per_pallet": 10
+          },
+          {
+            "sku": "P-02",
+            "each_units": 96,
+            "each_per_case": 8,
+            "cases_per_pallet": 6
+          },
+          {
+            "sku": "P-03",
+            "each_units": 13,
+            "each_per_case": 6,
+            "cases_per_pallet": 8
+          }
+        ]
+      },
+      "color": "rose"
+    },
+    "expected": {
+      "summary": {
+        "SKUs": 3,
+        "Requested each total": 264,
+        "Case-only overpack units": 6,
+        "Pallet-only overpack units": 120
+      },
+      "columns": [
+        "SKU",
+        "Each units",
+        "Full pallets",
+        "Residual full cases",
+        "Residual loose each",
+        "Case rounding extra",
+        "Pallet rounding extra"
+      ],
+      "rows": [
+        [
+          "P-01",
+          155,
+          1,
+          2,
+          11,
+          1,
+          85
+        ],
+        [
+          "P-02",
+          96,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "P-03",
+          13,
+          0,
+          2,
+          1,
+          5,
+          35
+        ]
+      ],
+      "note": "Integer unit-of-measure conversion from declared counts only; case-only and pallet-only extra compare independent rounded purchasing scenarios. Not a physical fit, weight or loading calculation."
+    },
+    "limit": 131072,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "learning",
+    "slug": "credit-equiv",
+    "name": "CreditEquiv",
+    "description": "Audit hypothetical curriculum bucket requirements using individually accepted, non-double-counted course credits.",
+    "route": "/learning/apps/credit-equiv",
+    "api": "/learning/api/credit-equiv",
+    "fixture_route": "/learning/sample/credit-equiv",
+    "fixture": {
+      "requirements": [
+        {
+          "bucket": "core",
+          "credits": 24
+        },
+        {
+          "bucket": "elective",
+          "credits": 12
+        }
+      ],
+      "courses": [
+        {
+          "id": "C1",
+          "bucket": "core",
+          "credits": 18,
+          "accepted": true
+        },
+        {
+          "id": "C2",
+          "bucket": "elective",
+          "credits": 15,
+          "accepted": true
+        },
+        {
+          "id": "C3",
+          "bucket": "core",
+          "credits": 6,
+          "accepted": false
+        }
+      ]
+    },
+    "sample_data": {
+      "requirements": [
+        {
+          "bucket": "core",
+          "credits": 24
+        },
+        {
+          "bucket": "elective",
+          "credits": 12
+        }
+      ],
+      "courses": [
+        {
+          "id": "C1",
+          "bucket": "core",
+          "credits": 18,
+          "accepted": true
+        },
+        {
+          "id": "C2",
+          "bucket": "elective",
+          "credits": 15,
+          "accepted": true
+        },
+        {
+          "id": "C3",
+          "bucket": "core",
+          "credits": 6,
+          "accepted": false
+        }
+      ]
+    },
+    "expected": {
+      "metrics": {
+        "Required credits": 36,
+        "Accepted mapped": 33,
+        "Bucket deficits": 6
+      },
+      "tables": [
+        {
+          "title": "Credit by bucket",
+          "columns": [
+            "Bucket",
+            "Required",
+            "Accepted",
+            "Deficit",
+            "Surplus"
+          ],
+          "rows": [
+            [
+              "core",
+              24,
+              18,
+              6,
+              0
+            ],
+            [
+              "elective",
+              12,
+              15,
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "Not applied",
+          "columns": [
+            "Course",
+            "Bucket",
+            "Credits",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "C3",
+              "core",
+              6,
+              "Not accepted"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Buckets cannot share credits. This is a hypothetical audit, not an official degree decision."
+      ]
+    },
+    "limit": 98304,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "learning",
+    "slug": "argument-lattice",
+    "name": "ArgumentLattice",
+    "description": "Inspect explicit supports/challenges links between synthetic claims and flag circular support paths without judging truth.",
+    "route": "/learning/apps/argument-lattice",
+    "api": "/learning/api/argument-lattice",
+    "fixture_route": "/learning/sample/argument-lattice",
+    "fixture": {
+      "claims": [
+        {
+          "id": "a",
+          "statement": "Pilot reduced processing time"
+        },
+        {
+          "id": "b",
+          "statement": "Sample was small"
+        },
+        {
+          "id": "c",
+          "statement": "Logs show a shorter median"
+        }
+      ],
+      "links": [
+        {
+          "from": "c",
+          "to": "a",
+          "kind": "supports"
+        },
+        {
+          "from": "b",
+          "to": "a",
+          "kind": "challenges"
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "kind": "supports"
+        }
+      ]
+    },
+    "sample_data": {
+      "claims": [
+        {
+          "id": "a",
+          "statement": "Pilot reduced processing time"
+        },
+        {
+          "id": "b",
+          "statement": "Sample was small"
+        },
+        {
+          "id": "c",
+          "statement": "Logs show a shorter median"
+        }
+      ],
+      "links": [
+        {
+          "from": "c",
+          "to": "a",
+          "kind": "supports"
+        },
+        {
+          "from": "b",
+          "to": "a",
+          "kind": "challenges"
+        },
+        {
+          "from": "a",
+          "to": "c",
+          "kind": "supports"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": {
+        "Claims": 3,
+        "Support links": 2,
+        "Challenge links": 1,
+        "Circular support nodes": 2
+      },
+      "tables": [
+        {
+          "title": "Claim review",
+          "columns": [
+            "ID",
+            "Statement",
+            "Incoming support",
+            "Incoming challenge",
+            "Circular support"
+          ],
+          "rows": [
+            [
+              "a",
+              "Pilot reduced processing time",
+              1,
+              1,
+              "Yes"
+            ],
+            [
+              "b",
+              "Sample was small",
+              0,
+              0,
+              "No"
+            ],
+            [
+              "c",
+              "Logs show a shorter median",
+              1,
+              0,
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "title": "Explicit links",
+          "columns": [
+            "Source",
+            "Kind",
+            "Target"
+          ],
+          "rows": [
+            [
+              "c",
+              "supports",
+              "a"
+            ],
+            [
+              "b",
+              "challenges",
+              "a"
+            ],
+            [
+              "a",
+              "supports",
+              "c"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Links are user-provided reasoning annotations. Counts do not establish truth."
+      ]
+    },
+    "limit": 98304,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "learning",
+    "slug": "span-review",
+    "name": "SpanReview",
+    "description": "Compare exact annotation ranges, label differences and unique covered Unicode characters for synthetic text.",
+    "route": "/learning/apps/span-review",
+    "api": "/learning/api/span-review",
+    "fixture_route": "/learning/sample/span-review",
+    "fixture": {
+      "text": "A short research memo reviews methods and practical constraints.",
+      "annotations": [
+        {
+          "id": "A",
+          "start": 2,
+          "end": 21,
+          "label": "Topic"
+        },
+        {
+          "id": "B",
+          "start": 10,
+          "end": 28,
+          "label": "Evidence"
+        },
+        {
+          "id": "C",
+          "start": 36,
+          "end": 43,
+          "label": "Topic"
+        }
+      ]
+    },
+    "sample_data": {
+      "text": "A short research memo reviews methods and practical constraints.",
+      "annotations": [
+        {
+          "id": "A",
+          "start": 2,
+          "end": 21,
+          "label": "Topic"
+        },
+        {
+          "id": "B",
+          "start": 10,
+          "end": 28,
+          "label": "Evidence"
+        },
+        {
+          "id": "C",
+          "start": 36,
+          "end": 43,
+          "label": "Topic"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": {
+        "Annotations": 3,
+        "Overlapping pairs": 1,
+        "Unique covered characters": 33
+      },
+      "tables": [
+        {
+          "title": "Spans",
+          "columns": [
+            "ID",
+            "Start",
+            "End",
+            "Label",
+            "Excerpt"
+          ],
+          "rows": [
+            [
+              "A",
+              2,
+              21,
+              "Topic",
+              "short research memo"
+            ],
+            [
+              "B",
+              10,
+              28,
+              "Evidence",
+              "search memo review"
+            ],
+            [
+              "C",
+              36,
+              43,
+              "Topic",
+              "s and p"
+            ]
+          ]
+        },
+        {
+          "title": "Overlap review",
+          "columns": [
+            "First",
+            "Second",
+            "Overlap chars",
+            "Label comparison"
+          ],
+          "rows": [
+            [
+              "A",
+              "B",
+              11,
+              "Different labels"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Offsets are zero-based Unicode code points, end-exclusive. No semantic annotation judgment."
+      ]
+    },
+    "limit": 98304,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "learning",
+    "slug": "method-matrix",
+    "name": "MethodMatrix",
+    "description": "Trace explicit research questions to measures, data sources and methods and identify incomplete mapping coverage.",
+    "route": "/learning/apps/method-matrix",
+    "api": "/learning/api/method-matrix",
+    "fixture_route": "/learning/sample/method-matrix",
+    "fixture": {
+      "questions": [
+        {
+          "id": "Q1",
+          "question": "How often do prototype users return?"
+        },
+        {
+          "id": "Q2",
+          "question": "Which features are confusing?"
+        }
+      ],
+      "measures": [
+        {
+          "id": "M1",
+          "measure": "Weekly return count",
+          "method": "Aggregate counts",
+          "source": "Synthetic usage table"
+        },
+        {
+          "id": "M2",
+          "measure": "Confusion notes",
+          "method": "",
+          "source": "Synthetic notes"
+        },
+        {
+          "id": "M3",
+          "measure": "Idle time",
+          "method": "Timing",
+          "source": "Synthetic logs"
+        }
+      ],
+      "links": [
+        {
+          "question": "Q1",
+          "measure": "M1"
+        },
+        {
+          "question": "Q2",
+          "measure": "M2"
+        }
+      ]
+    },
+    "sample_data": {
+      "questions": [
+        {
+          "id": "Q1",
+          "question": "How often do prototype users return?"
+        },
+        {
+          "id": "Q2",
+          "question": "Which features are confusing?"
+        }
+      ],
+      "measures": [
+        {
+          "id": "M1",
+          "measure": "Weekly return count",
+          "method": "Aggregate counts",
+          "source": "Synthetic usage table"
+        },
+        {
+          "id": "M2",
+          "measure": "Confusion notes",
+          "method": "",
+          "source": "Synthetic notes"
+        },
+        {
+          "id": "M3",
+          "measure": "Idle time",
+          "method": "Timing",
+          "source": "Synthetic logs"
+        }
+      ],
+      "links": [
+        {
+          "question": "Q1",
+          "measure": "M1"
+        },
+        {
+          "question": "Q2",
+          "measure": "M2"
+        }
+      ]
+    },
+    "expected": {
+      "metrics": {
+        "Questions": 2,
+        "Documented question coverage": 1,
+        "Unlinked measures": 1
+      },
+      "tables": [
+        {
+          "title": "Research question coverage",
+          "columns": [
+            "Question ID",
+            "Question",
+            "Documented measures",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Q1",
+              "How often do prototype users return?",
+              1,
+              "Mapped"
+            ],
+            [
+              "Q2",
+              "Which features are confusing?",
+              0,
+              "Needs documentation"
+            ]
+          ]
+        },
+        {
+          "title": "Measurement links",
+          "columns": [
+            "Question",
+            "ID",
+            "Measure",
+            "Method",
+            "Source",
+            "Review"
+          ],
+          "rows": [
+            [
+              "Q1",
+              "M1",
+              "Weekly return count",
+              "Aggregate counts",
+              "Synthetic usage table",
+              "Documented"
+            ],
+            [
+              "Q2",
+              "M2",
+              "Confusion notes",
+              "",
+              "Synthetic notes",
+              "Missing method/source"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Only completeness of explicit mappings is assessed, not validity, causality or research quality."
+      ]
+    },
+    "limit": 98304,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "design",
+    "slug": "printfold",
+    "name": "PrintFold",
+    "description": "Lay out signature sheet-front and sheet-back page numbers for folded booklets; account for blank padding and binding direction.",
+    "route": "/design/apps/printfold",
+    "api": "/design/api/printfold",
+    "fixture_route": "/design/sample/printfold",
+    "fixture": {
+      "pages": 10,
+      "signature_pages": 8,
+      "binding": "left"
+    },
+    "sample_data": {
+      "pages": 10,
+      "signature_pages": 8,
+      "binding": "left"
+    },
+    "expected": {
+      "summary": {
+        "Sheets": 3,
+        "Blank pages": 2,
+        "Signatures": 2
+      },
+      "columns": [
+        "Signature",
+        "Sheet",
+        "Front left",
+        "Front right",
+        "Back left",
+        "Back right"
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          8,
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          2,
+          6,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          1,
+          "Blank",
+          9,
+          10,
+          "Blank"
+        ]
+      ],
+      "notes": [
+        "For folded saddle-style signatures; check physical duplex orientation with a proof. No creep or press-specific imposition."
+      ]
+    },
+    "limit": 128000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "design",
+    "slug": "rasterpress",
+    "name": "RasterPress",
+    "description": "Calculate physical print bleed dimensions, required pixel sizes, and effective resolution for original versus rotated artwork.",
+    "route": "/design/apps/rasterpress",
+    "api": "/design/api/rasterpress",
+    "fixture_route": "/design/sample/rasterpress",
+    "fixture": {
+      "pixel_width": 2520,
+      "pixel_height": 3508,
+      "trim_width_mm": 210,
+      "trim_height_mm": 297,
+      "bleed_mm": 3,
+      "target_dpi": 300
+    },
+    "sample_data": {
+      "pixel_width": 2520,
+      "pixel_height": 3508,
+      "trim_width_mm": 210,
+      "trim_height_mm": 297,
+      "bleed_mm": 3,
+      "target_dpi": 300
+    },
+    "expected": {
+      "summary": {
+        "Full width mm": 216,
+        "Full height mm": 303,
+        "Required width px": 2552,
+        "Required height px": 3579
+      },
+      "columns": [
+        "Placement",
+        "X dpi",
+        "Y dpi",
+        "Effective dpi",
+        "Check"
+      ],
+      "rows": [
+        [
+          "Original",
+          296.3,
+          294.1,
+          294.1,
+          "Below target"
+        ],
+        [
+          "Rotated 90°",
+          412.5,
+          211.2,
+          211.2,
+          "Below target"
+        ]
+      ],
+      "notes": [
+        "Assumes artwork covers the bleed area; crop/scale or orientation can change resolution. Pixel counts supplied manually."
+      ]
+    },
+    "limit": 128000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "design",
+    "slug": "captionspan",
+    "name": "CaptionSpan",
+    "description": "Audit manually supplied subtitle timing for overlapped cues, durations and characters-per-second against chosen review thresholds.",
+    "route": "/design/apps/captionspan",
+    "api": "/design/api/captionspan",
+    "fixture_route": "/design/sample/captionspan",
+    "fixture": {
+      "max_chars_per_second": 18,
+      "min_duration_ms": 700,
+      "max_duration_ms": 6500,
+      "cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 1800,
+          "caption": "Meet our design team."
+        },
+        {
+          "start_ms": 1700,
+          "end_ms": 2100,
+          "caption": "Preview the new layout."
+        },
+        {
+          "start_ms": 2400,
+          "end_ms": 5000,
+          "caption": "Choose your favorite."
+        }
+      ]
+    },
+    "sample_data": {
+      "max_chars_per_second": 18,
+      "min_duration_ms": 700,
+      "max_duration_ms": 6500,
+      "cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 1800,
+          "caption": "Meet our design team."
+        },
+        {
+          "start_ms": 1700,
+          "end_ms": 2100,
+          "caption": "Preview the new layout."
+        },
+        {
+          "start_ms": 2400,
+          "end_ms": 5000,
+          "caption": "Choose your favorite."
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Cues": 3,
+        "Flagged": 1,
+        "Track end ms": 5000
+      },
+      "columns": [
+        "Cue",
+        "Caption",
+        "Start ms",
+        "End ms",
+        "Duration ms",
+        "Chars/s",
+        "Review"
+      ],
+      "rows": [
+        [
+          1,
+          "Meet our design team.",
+          0,
+          1800,
+          1800,
+          11.7,
+          "OK"
+        ],
+        [
+          2,
+          "Preview the new layout.",
+          1700,
+          2100,
+          400,
+          57.5,
+          "Overlap, Duration, Reading speed"
+        ],
+        [
+          3,
+          "Choose your favorite.",
+          2400,
+          5000,
+          2600,
+          8.1,
+          "OK"
+        ]
+      ],
+      "notes": [
+        "Unicode code points excluding newline, not grapheme clusters. Thresholds are reviewer-selected, not automatic accessibility certification."
+      ]
+    },
+    "limit": 128000,
+    "registry": "ENGINES"
+  },
+  {
+    "group": "design",
+    "slug": "brandlexicon",
+    "name": "BrandLexicon",
+    "description": "Inspect approved copy variants for literal occurrences of manually supplied deprecated terminology; suggest reviewer-approved preferred terms.",
+    "route": "/design/apps/brandlexicon",
+    "api": "/design/api/brandlexicon",
+    "fixture_route": "/design/sample/brandlexicon",
+    "fixture": {
+      "variants": [
+        {
+          "name": "Homepage",
+          "copy": "Enjoy the free trial of our workspace."
+        },
+        {
+          "name": "Email",
+          "copy": "Your old portal offers a Free Trial."
+        }
+      ],
+      "terms": [
+        {
+          "deprecated": "free trial",
+          "preferred": "preview access"
+        },
+        {
+          "deprecated": "old portal",
+          "preferred": "classic workspace"
+        }
+      ]
+    },
+    "sample_data": {
+      "variants": [
+        {
+          "name": "Homepage",
+          "copy": "Enjoy the free trial of our workspace."
+        },
+        {
+          "name": "Email",
+          "copy": "Your old portal offers a Free Trial."
+        }
+      ],
+      "terms": [
+        {
+          "deprecated": "free trial",
+          "preferred": "preview access"
+        },
+        {
+          "deprecated": "old portal",
+          "preferred": "classic workspace"
+        }
+      ]
+    },
+    "expected": {
+      "summary": {
+        "Variants": 2,
+        "Review hits": 3,
+        "Rules checked": 4
+      },
+      "columns": [
+        "Variant",
+        "Deprecated term",
+        "Preferred term",
+        "Hits",
+        "Check"
+      ],
+      "rows": [
+        [
+          "Homepage",
+          "free trial",
+          "preview access",
+          1,
+          "Review"
+        ],
+        [
+          "Email",
+          "free trial",
+          "preview access",
+          1,
+          "Review"
+        ],
+        [
+          "Homepage",
+          "old portal",
+          "classic workspace",
+          0,
+          "No hits"
+        ],
+        [
+          "Email",
+          "old portal",
+          "classic workspace",
+          1,
+          "Review"
+        ]
+      ],
+      "notes": [
+        "Literal case-insensitive whole-phrase matches only. Suggestions are manually provided; this does not rewrite or validate meaning."
+      ]
+    },
+    "limit": 128000,
+    "registry": "ENGINES"
+  }
+]
